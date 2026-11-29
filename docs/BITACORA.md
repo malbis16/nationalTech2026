@@ -369,3 +369,32 @@ lo cubrían; se corrigió y se agregó el caso.
   por datos cambiados, inglés, modo oscuro y móvil.
 - **Pendiente**: ejecutar la comparación con Gemini real. Los textos y tiempos del modo B vistos en esta
   verificación son simulados y no sirven como evidencia.
+
+## Paso 9 — Casos y métricas de la IA (2026-11-29)
+
+**Realizado**
+
+- `src/domain/evaluation`: casos IA-01 a IA-07 con datos ficticios fijos, evaluador, métricas e informe.
+- `npm run evaluar:ia`: una ejecución por caso; simulada por defecto, `--real` para Gemini.
+- `docs/EVALUACION.md`: protocolo, límites y medición del tiempo manual.
+
+**Decisiones**
+
+- Se guardan todas las respuestas, incluidas las rechazadas, y nunca se sobrescribe una ejecución.
+- Una falla del servicio no cuenta como respuesta válida; un rechazo no cuenta como detección.
+- IA-02 e IA-04 revisan también las propuestas que las reglas descartan.
+- Sin cuota, el script se detiene y el informe queda marcado como incompleto.
+- Los resultados simulados van a una carpeta temporal, para no confundirlos con evidencia.
+
+**Autoría**
+
+- Participante: casos, métricas y objetivos (documento de contexto), aprobación del paso y commits.
+- Claude Code: datos de cada caso, comprobaciones, script, informe, protocolo y pruebas.
+
+**Verificación**
+
+- `npm test`: 281 de 281. Lint, tipos y build: sin errores.
+- Los siete casos superan sus comprobaciones con respuestas coherentes, y el evaluador señala respuestas
+  malas en las siete condiciones. Se probó la ruta `--real` con la red interceptada: cuota agotada,
+  respuestas incorrectas y sin clave. Los archivos de esa prueba se borraron: no eran evidencia.
+- **Pendiente**: ejecutar con Gemini real, revisión humana y medición del tiempo manual.

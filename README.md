@@ -34,6 +34,11 @@ La clave de IA se configura copiando `.env.example` como `.env.local`, que no se
 
 Las reglas calculan, asignan y validan. La IA interpreta, compara y explica. El productor decide.
 
+## Evaluación de la IA
+
+Casos, métricas y pasos en [docs/EVALUACION.md](docs/EVALUACION.md). `npm run evaluar:ia` ensaya con un modelo
+simulado; con `-- --real` usa Gemini y guarda la evidencia en `docs/evidencia`.
+
 ## Fuentes de datos
 
 Pronóstico meteorológico: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Se envían solo

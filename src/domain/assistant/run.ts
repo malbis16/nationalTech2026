@@ -18,8 +18,11 @@ export const ASSISTANT_ERRORS = [
 export type AssistantErrorCode = (typeof ASSISTANT_ERRORS)[number];
 
 export class ModelError extends Error {
-  constructor(readonly code: AssistantErrorCode) {
+  readonly code: AssistantErrorCode;
+
+  constructor(code: AssistantErrorCode) {
     super(code);
+    this.code = code;
   }
 }
 
