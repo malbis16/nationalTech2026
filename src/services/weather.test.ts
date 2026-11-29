@@ -41,9 +41,10 @@ describe("reglas del clima", () => {
   const day = createDemoForecast("2026-11-29").days[0];
 
   it.each([
-    [5, 60, "alert"],
+    [5, 50, "alert"],
+    [12.9, 53, "alert"],
     [4.9, 100, "none"],
-    [50, 59, "none"],
+    [50, 49, "none"],
     [null, 90, "unknown"],
     [0, null, "unknown"],
   ])("%s mm y %s %% → %s", (mm, pct, expected) => {

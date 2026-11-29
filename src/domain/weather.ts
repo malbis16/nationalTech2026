@@ -4,7 +4,7 @@ import type { Coordinates, Forecast, ForecastDay } from "./models";
  * Supuesto del proyecto, no un criterio agronómico: un día se marca con alerta cuando se cumplen
  * ambos umbrales.
  */
-export const RAIN_ALERT = { precipitationMm: 5, probabilityPct: 60 } as const;
+export const RAIN_ALERT = { precipitationMm: 5, probabilityPct: 50 } as const;
 
 /** Antes de este tiempo no se vuelve a consultar, salvo que el usuario lo pida. */
 export const FRESH_MS = 60 * 60 * 1000;

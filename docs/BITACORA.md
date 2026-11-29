@@ -217,3 +217,13 @@ lo cubrían; se corrigió y se agregó el caso.
 - Lint, tipos y build: sin errores.
 - Navegador: claro con el sistema en oscuro, cambio y persistencia al recargar, formulario con errores,
   móvil sin desbordes y consola sin errores en una pestaña nueva.
+
+## Ajuste — Umbral de alerta de lluvia (2026-11-29)
+
+- Decisión del participante: 5 mm o más y probabilidad de 50 % o más (antes 60 %, propuesto por Claude
+  Code). Sigue siendo un supuesto del proyecto, sin validación agronómica.
+- Motivo: avisar cuando la lluvia es al menos tan probable como que no llueva. Con 60 %, un día con
+  12,9 mm previstos y 53 % quedaba sin alerta.
+- La probabilidad es la máxima entre las horas del día, según Open-Meteo. Si falta uno de los datos,
+  no se concluye nada.
+- Verificación: 149 de 149 pruebas; lint, tipos y build sin errores; alerta visible en el navegador.
