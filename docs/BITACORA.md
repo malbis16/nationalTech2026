@@ -1,0 +1,298 @@
+# Bitácora
+
+Registro de cada paso: qué se hizo, qué se decidió, quién lo hizo y cómo se verificó.
+
+## Paso 1 — Proyecto base (2026-11-29)
+
+**Realizado**
+
+- Proyecto Next.js, React, TypeScript y Tailwind generado con `create-next-app`.
+- Textos en español e inglés, selector de idioma y página inicial con los seis módulos, marcados
+  como pendientes.
+- README, `.env.example` y esta bitácora.
+
+**Decisiones**
+
+- El español define la forma del diccionario: si falta un texto en inglés, no compila.
+- Se usan fuentes del sistema en lugar de las de Google de la plantilla, para no depender de la red
+  al compilar.
+- Se desactivó `cacheComponents` (activo en la plantilla) para simplificar el MVP.
+- La clave de IA se leerá solo en el servidor, desde `.env.local`.
+
+**Autoría**
+
+- Participante: entrega del documento de contexto (problema, alcance y enfoque híbrido),
+  aprobación del paso y commits.
+- Claude Code: propuesta de pasos, generación de código y documentación, y verificación.
+
+**Verificación**
+
+- `npm run lint`, `npm run build` y `npx tsc --noEmit`: sin errores.
+- Navegador: la página carga en español, el cambio a inglés se conserva al recargar y en ancho móvil no
+  hay desplazamiento horizontal. Sin errores en consola.
+
+## Paso 1b — Prueba de acceso a Gemini (2026-11-29)
+
+**Realizado**
+
+- Script `scripts/probar-gemini.mjs` (`npm run probar:gemini -- MODELO`): lee la clave de `.env.local`
+  sin mostrarla y pide una respuesta JSON con datos simulados.
+
+**Resultados** (solicitud corta; límite de 30 s; muestra pequeña, no es una evaluación)
+
+| Modelo solicitado | Éxitos | Tiempo | Observación |
+|---|---|---|---|
+| `gemini-3.6-flash` | 2 de 2 | 3,5–4,0 s | Cifra y explicación correctas |
+| `gemini-3.5-flash` | 2 de 2 | 4,0–4,1 s | La API informó que respondió `gemini-3.6-flash` |
+| `gemini-3.5-flash-lite` | 3 de 3 | 1,0–1,2 s | Cifra correcta siempre; una explicación falsa |
+| `gemini-3.8-flash` | 0 de 3 | — | 2 tiempos agotados y 1 error 503 (alta demanda) |
+| `gemini-3.7-flash` | 0 de 2 | — | 1 tiempo agotado y 1 error 503 |
+| `gemini-flash-latest` | 0 de 1 | — | Error 503 |
+| `gemini-2.5-flash` | 0 de 1 | — | Error 404: no disponible para usuarios nuevos |
+
+La explicación falsa decía que la capacidad de 30 ha «supera» las 55 ha listas. Un JSON válido y un
+número correcto no garantizan que el texto sea correcto: hay que validar también su consistencia.
+
+**Pendiente:** confirmar la cuota de la cuenta en Google AI Studio; este script no la consulta.
+
+**Autoría**
+
+- Participante: obtención y configuración de la clave.
+- Claude Code: script, ejecución y registro.
+
+## Paso 2 — Modelos, validación y escenario de demostración (2026-11-29)
+
+**Realizado**
+
+- `src/domain/models.ts`: parcela, cosechadora, escenario y pronóstico, con validación Zod.
+- `src/domain/demoScenario.ts`: escenario y pronóstico ficticios, marcados como simulados.
+- Pruebas con Vitest en `src/domain/models.test.ts` (`npm test`).
+
+**Decisiones**
+
+- Modelo de IA principal aprobado: `gemini-3.6-flash`.
+- Cada parcela y cosechadora indica su origen: ingresado por el usuario o simulado.
+- Un dato meteorológico faltante es `null`, nunca cero: «no se sabe» no equivale a «no llueve».
+- Los errores de validación son códigos, para mostrarlos en español o inglés.
+- Se agregó `readySince` (fecha en que la parcela quedó lista), opcional. No está en el documento de
+  contexto; se propone como posible factor de prioridad.
+- Superficies, estados y capacidades son las del documento. Coordenadas, fechas y clima de la
+  demostración son inventados.
+- Vitest exige tipos de Node 22 o superior; se pasó `@types/node` de 20 a 24, la versión en uso.
+
+**Autoría**
+
+- Participante: ejemplo del escenario (documento de contexto), aprobación del paso y del modelo, y
+  commits.
+- Claude Code: modelos, validaciones, campo `readySince`, datos ficticios restantes y pruebas.
+
+**Verificación**
+
+- `npm test`: 31 de 31 pruebas. Lint, tipos y build: sin errores.
+
+## Paso 2b — Cambio de cultivo: de soya a caña de azúcar (2026-11-29)
+
+**Motivo:** el participante actualizó el documento de contexto. Las entradas anteriores se conservan
+como historia; donde dicen soya, describen el enfoque vigente en ese momento.
+
+**Realizado**
+
+- Estados de parcela: en seguimiento, habilitada y cosechada.
+- Datos opcionales de la parcela: fecha de habilitación (reemplaza a `readySince`), rendimiento
+  estimado (t/ha), edad (meses) y °Brix.
+- Transporte y recepción del ingenio como capacidades diarias en toneladas.
+- El módulo «Maquinaria» pasa a «Recursos». Textos, README, nombre del paquete y escenario adaptados.
+
+**Decisiones**
+
+- Maquinaria en ha/jornada; transporte y recepción en t/día. Se comparan solo si el productor declara
+  el rendimiento de la parcela; si falta, se avisará que la restricción no pudo evaluarse.
+- Capacidad no declarada (`null`) y sin capacidad (`0`) son casos distintos.
+- Edad y °Brix son informativos: no habilitan una parcela.
+- Son inventados para la demostración: rendimientos, edades, °Brix, transporte (1200 t/día),
+  recepción (1400 t/día), fechas, clima y coordenadas.
+
+**Autoría**
+
+- Participante: cambio de cultivo, documento actualizado, elección de unidades, estados y datos de
+  condición, y commits.
+- Claude Code: opciones propuestas, adaptación del código, datos ficticios y pruebas.
+
+**Verificación**
+
+- `npm test`: 39 de 39 pruebas. Lint, tipos y build: sin errores.
+
+## Paso 3 — Gestión de parcelas (2026-11-29)
+
+**Realizado**
+
+- Página `/parcelas`: agregar, editar, eliminar con confirmación y superficie por estado.
+- Carga del escenario de demostración, con confirmación si ya hay datos.
+- Guardado en el navegador (`localStorage`) y navegación entre secciones.
+- La lógica (`src/domain`, `src/services`) está separada de la interfaz (`src/components`).
+
+**Decisiones**
+
+- Un campo opcional vacío se guarda como «sin dato», no como cero.
+- Se acepta punto o coma solo como decimal; «1.200,5» se rechaza en vez de interpretarse.
+- Si una parcela deja de estar habilitada, se descarta su fecha de habilitación. No se admiten fechas
+  futuras ni nombres repetidos. «Hoy» se calcula con la hora de Bolivia.
+- Una parcela simulada sigue marcada como simulada aunque se edite.
+- Si los datos guardados son ilegibles, se avisa y se respaldan antes de sobrescribir. Si no se puede
+  guardar, se avisa y el cambio queda solo en memoria.
+- La interfaz pide no usar nombres de personas para las parcelas (privacidad).
+
+**Autoría**
+
+- Participante: requisitos (documento de contexto), aprobación del paso y commits.
+- Claude Code: diseño, código, textos, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 69 de 69 pruebas. Lint, tipos y build: sin errores.
+- Navegador: crear, editar, cancelar, eliminar, cargar demostración, errores de validación, guardado
+  tras recargar, español e inglés y ancho móvil.
+- El aviso de datos ilegibles o no guardados se probó con pruebas automáticas, no en el navegador.
+
+## Paso 4 — Paleta oficial y clima (2026-11-29)
+
+**Realizado**
+
+- Paleta oficial aplicada como tema oscuro (`src/app/globals.css`).
+- Página `/clima`: pronóstico real de 7 días de Open-Meteo por parcela no cosechada, con fuente, hora
+  de consulta, alerta de lluvia y avisos de datos incompletos, desactualizados o error.
+
+**Decisiones**
+
+- Se agregó un color fuera de la paleta, `#E5937F`, solo para errores y eliminación.
+- Alerta de lluvia: 5 mm o más y probabilidad de 60 % o más. Es un supuesto propuesto por Claude Code,
+  pendiente de confirmar. Si falta uno de los dos datos, no se concluye nada.
+- Caché de 1 hora; aviso de desactualizado a las 6 horas; se descarta a los 7 días. Si una consulta
+  falla, se conserva el último pronóstico.
+- Se envían solo coordenadas redondeadas a dos decimales (cerca de 1 km).
+
+**Error encontrado y corregido:** al verificar en el navegador, un pronóstico recién consultado se
+marcaba como desactualizado, porque la hora de la pantalla era anterior a la respuesta. Las pruebas no
+lo cubrían; se corrigió y se agregó el caso.
+
+**Autoría**
+
+- Participante: paleta oficial, requisitos, aprobación del paso y commits.
+- Claude Code: asignación de colores, umbrales propuestos, código, textos, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 93 de 93 pruebas. Lint, tipos y build: sin errores.
+- Navegador: consulta real (3 ubicaciones, cerca de 0,15 s cada una), falla de red simulada con
+  pronóstico guardado, aviso de desactualizado, español e inglés y ancho móvil.
+- Contraste calculado de los pares de color: entre 4,6 y 11,6 (mínimo WCAG AA para texto: 4,5).
+
+## Paso 4b — Modo claro y señales visuales (2026-11-29)
+
+**Realizado**
+
+- Modo claro por defecto y modo oscuro opcional, con selector que recuerda la elección. No depende del
+  tema del sistema operativo y no parpadea al cargar.
+- Señales visuales unificadas: cada tono de etiqueta tiene un solo significado y siempre lleva ícono y
+  texto.
+- Foco visible, enlace para saltar al contenido y botones de al menos 44 px en móvil.
+
+**Decisiones**
+
+- Claro: fondo crema (aclarado de `#D9C7A3`), textos y acciones en verdes, dorado solo para
+  advertencias. El encabezado es verde oscuro en ambos modos.
+- Los fondos claros son aclarados de la paleta. Fuera de ella solo quedan el rojo de error y el blanco
+  cálido de las tarjetas.
+- Antes «Simulado» y «Alerta de lluvia» compartían el dorado y podían confundirse. Ahora la
+  procedencia usa borde discontinuo e ícono de matraz; el dorado queda solo para riesgo.
+
+**Autoría**
+
+- Participante: requisito de modo claro por defecto, paleta y criterios de UI/UX; commits.
+- Claude Code: diseño de ambos temas, íconos, código, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 148 de 148. Incluye contraste WCAG AA en ambos modos (4,5 texto; 3 controles y foco).
+- Lint, tipos y build: sin errores.
+- Navegador: claro con el sistema en oscuro, cambio y persistencia al recargar, formulario con errores,
+  móvil sin desbordes y consola sin errores en una pestaña nueva.
+
+## Ajuste — Umbral de alerta de lluvia (2026-11-29)
+
+- Decisión del participante: 5 mm o más y probabilidad de 50 % o más (antes 60 %, propuesto por Claude
+  Code). Sigue siendo un supuesto del proyecto, sin validación agronómica.
+- Motivo: avisar cuando la lluvia es al menos tan probable como que no llueva. Con 60 %, un día con
+  12,9 mm previstos y 53 % quedaba sin alerta.
+- La probabilidad es la máxima entre las horas del día, según Open-Meteo. Si falta uno de los datos,
+  no se concluye nada.
+- Verificación: 149 de 149 pruebas; lint, tipos y build sin errores; alerta visible en el navegador.
+
+## Paso 5 — Recursos (2026-11-29)
+
+**Realizado**
+
+- Página `/recursos`: cosechadoras (agregar, editar, eliminar y cambiar disponibilidad), transporte y
+  recepción del ingenio.
+- Indicadores del documento: capacidad disponible, superficie habilitada y déficit para una jornada.
+
+**Decisiones**
+
+- Solo los equipos disponibles suman capacidad; en mantenimiento o no disponibles, no.
+- Transporte y recepción: vacío es «no declarada» y 0 es «sin capacidad».
+- Al editar transporte y recepción simulados, siguen como simulados salvo que el usuario marque que
+  son propios.
+- Se rechaza «1.200» en cantidades (también en parcelas), porque puede ser 1200 o 1,2. Los números se
+  muestran sin separador de miles para que coincidan con lo que piden los formularios.
+- El déficit se presenta como cálculo teórico que no equivale a una pérdida agrícola.
+
+**Autoría**
+
+- Participante: requisitos, fórmulas de capacidad y déficit (documento de contexto), aprobación del
+  paso y commits.
+- Claude Code: diseño, código, textos, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 177 de 177. Lint, tipos y build: sin errores.
+- Navegador: alta, baja, disponibilidad, errores de formulario, capacidad 0 y no declarada, cambio de
+  procedencia, inglés, modo oscuro y móvil. Con la cosechadora A en mantenimiento: 12 ha/jornada y
+  déficit de 43 ha.
+
+## Paso 6 — Prioridades y planificación deterministas (2026-11-29)
+
+**Realizado**
+
+- `src/domain/priority.ts` y página `/prioridades`: puntaje con desglose y lista de parcelas que no
+  compiten.
+- `src/domain/planner.ts` y página `/planificacion` (modo A, sin IA): hasta 7 jornadas, conflictos con
+  cifras y explicaciones predefinidas.
+- `src/domain/planValidation.ts`: validador que no reutiliza el planificador; servirá también para
+  comprobar propuestas de la IA.
+
+**Decisiones**
+
+- Fórmula aprobada por el participante: lluvia próxima 50 (3 días, tope 30 mm ponderados por
+  probabilidad), espera 35 (tope 10 días) y cabe en una jornada 15. Un dato faltante suma 0 y se avisa.
+  Pesos y topes son supuestos sin respaldo agronómico.
+- El plan empieza hoy y usa días corridos, incluidos domingos y feriados.
+- Supone jornadas completas, sin traslados, y que la caña se transporta y recibe el mismo día.
+- La lluvia se advierte, no bloquea. Más lluvia próxima se interpreta como más urgencia.
+- Sin rendimiento declarado se programa la parcela, se marca que no se comprobaron sus toneladas y no
+  se inventan. Con transporte o recepción en 0 no se programa nada.
+
+**Autoría**
+
+- Participante: aprobación de la fórmula y del paso; requisitos e indicadores del documento; commits.
+- Claude Code: propuesta de la fórmula, algoritmo de asignación, validador, interfaz y pruebas.
+
+**Verificación**
+
+- `npm test`: 211 de 211. Incluye 500 escenarios aleatorios reproducibles: 270 generan jornadas y
+  ninguno incumple restricciones según el validador. El resto no tiene equipos, parcelas habilitadas
+  o capacidad.
+- La primera versión de esa prueba solo generaba 140 planes con contenido; se mejoró el generador.
+- Lint, tipos y build: sin errores.
+- Navegador, con el escenario de demostración y pronóstico real: Norte 76,9 y Centro 62,8 puntos; 3
+  jornadas; limita el transporte. También: equipo en mantenimiento (5 jornadas), rendimiento faltante,
+  transporte en 0, ninguna habilitada, inglés y móvil.

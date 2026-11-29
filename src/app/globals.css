@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+ * Paleta oficial: #0B0F0D #1F2A1F #3E5A3F #8CA98C #D9C7A3 #B08D57.
+ * Los nombres describen el uso, no el color. Modo claro por defecto.
+ * Los contrastes se comprueban en theme.test.ts.
+ */
+:root {
+  color-scheme: light;
+
+  /* Aclarados de la paleta, para grandes superficies */
+  --background: #f7f3eb;
+  --surface: #fffdf9;
+  --surface-strong: #e6ece3;
+  --warning-surface: #f3e9d6;
+
+  --line: #d9c7a3;
+  --control: #3e5a3f;
+  --foreground: #1f2a1f;
+  --muted: #3e5a3f;
+
+  /* Verde: acción principal y «habilitada» */
+  --brand: #3e5a3f;
+  --brand-hover: #1f2a1f;
+  --on-brand: #f7f3eb;
+
+  /* Dorado: solo advertencias */
+  --accent: #b08d57;
+  --on-accent: #0b0f0d;
+
+  /* Fuera de la paleta: error y eliminación necesitan un rojo reconocible */
+  --danger: #a32a1c;
+  --on-danger: #fffdf9;
+
+  --focus: #3e5a3f;
+
+  /* El encabezado es igual en ambos modos: da identidad */
+  --header: #1f2a1f;
+  --header-foreground: #d9c7a3;
+  --header-muted: #8ca98c;
+  --header-hover: #3e5a3f;
+  --on-header-active: #0b0f0d;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0b0f0d;
+  --surface: #1f2a1f;
+  --surface-strong: #3e5a3f;
+  --warning-surface: #353927;
+
+  --line: #3e5a3f;
+  --control: #8ca98c;
+  --foreground: #d9c7a3;
+  --muted: #8ca98c;
+
+  --brand: #8ca98c;
+  --brand-hover: #d9c7a3;
+  --on-brand: #0b0f0d;
+
+  --danger: #e5937f;
+  --on-danger: #0b0f0d;
+
+  --focus: #b08d57;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-warning-surface: var(--warning-surface);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-muted: var(--header-muted);
+  --color-header-hover: var(--header-hover);
+  --color-on-header-active: var(--on-header-active);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: var(--header-foreground);
+}
