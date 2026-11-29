@@ -5,8 +5,8 @@ El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen
 - **Cultivo:** solo caña de azúcar.
 - **Cliente:** productores cañeros de la zona norte de Santa Cruz.
 - **Usuario:** supervisor de cosecha (cargo confirmado por el equipo).
-- **Diapositivas:** [presentación con notas](https://claude.ai/artifact/W3cUmGvJa9y8rkaQkCeAyX) (privada hasta
-  compartirla) y copia sin internet en [Canalytics-pitch.pdf](Canalytics-pitch.pdf).
+- **Diapositivas:** [Canalytics-pitch.pptx](Canalytics-pitch.pptx), con el video incrustado y este guion en las
+  notas. Es la versión válida. Copia sin video: [Canalytics-pitch.pdf](Canalytics-pitch.pdf).
 
 ## Propuesta de valor
 
@@ -32,30 +32,51 @@ spreadsheet.*
 
 ## Guion (3 minutos)
 
-| Tiempo | Se ve | Qué decir |
-|---|---|---|
-| 0:00–0:25 | Diapositivas 1 y 2 | «Trabajamos solo con caña de azúcar, en el norte de Santa Cruz. Un productor tiene varias parcelas, pocas máquinas y lluvia en camino. ¿Cuál corta primero? En octubre, el presidente de Concabol estimó que al menos el 20 % del área sembrada quedaría sin cosechar este año. No resolvemos el diésel. Ayudamos a decidir el orden.» |
-| 0:25–0:45 | Diapositiva 3 | «El cliente es el productor, que habilita cada parcela. Quien abre Cañalytics cada día es el supervisor de cosecha.» Propuesta de valor. |
-| 0:45–1:05 | **Aplicación: Prioridades** (respaldo: 4) | Tocar Parcela Norte. «Esta es la zona cañera desde el satélite. Cada parcela habilitada recibe de 0 a 100 puntos. Parcela Sur no compite, porque el productor no la habilitó. Eso nunca lo decide la máquina.» |
-| 1:05–1:30 | **Aplicación: porqué del puesto** (respaldo: 5) | «No es una caja negra: la lluvia suma hasta 50, la espera hasta 35 y cuánto cabe en una jornada hasta 15. Cada dibujo muestra sus puntos.» |
-| 1:30–2:00 | **Parcelas → Prioridades** (respaldo: 6) | Cambiar «Habilitada desde» de Parcela Centro a 12 días atrás. «Llevaba más tiempo esperando. El orden cambia al instante, y se ve por qué.» |
-| 2:00–2:15 | Planificación | «Esa prioridad se convierte en jornadas. Lo que más limita aquí es el transporte.» |
-| 2:15–2:40 | Diapositiva 7 | «Las reglas calculan. La IA explica y propone escenarios, que las reglas vuelven a calcular. Si contradice un hecho que comprobamos, no se muestra.» |
-| 2:40–2:50 | Diapositiva 8 | «Ordenar no cuesta por uso. La IA, menos de tres centavos de dólar por análisis. El siguiente paso es validar los pesos con técnicos cañeros.» |
-| 2:50–3:00 | Diapositiva 9 | «Los puntajes ordenan. La IA explica. El productor decide.» |
+Cada fila es una diapositiva, en orden. El texto es el mismo de las notas de PowerPoint.
 
-Los tiempos son una propuesta: **falta ensayarlos en voz alta**.
+| Tiempo | Diapositiva | Qué decir |
+|---|---|---|
+| 0:00–0:10 | 1. Portada | «Somos Cañalytics y respondemos una pregunta: ¿qué parcela de caña cosecho primero? Trabajamos solo con caña de azúcar, para productores del norte de Santa Cruz.» |
+| 0:10–0:28 | 2. Con lluvia en camino, cada corte cuenta | «Con lluvia en camino, cada corte cuenta. Concabol estima que al menos el 20 % del área de caña sembrada quedaría en el campo este año: cuatro de estos veinte cuadros. Cita lluvias y falta de diésel. El diésel queda fuera; nosotros ayudamos con el orden.» |
+| 0:28–0:50 | 3. Para quién es | «Nuestro cliente es el productor cañero del norte de Santa Cruz: tiene varias parcelas y habilita cada una. El usuario es el supervisor de cosecha. Les ayudamos a saber cuál parcela cosechar primero mediante prioridades que muestran el porqué, a diferencia de decidir de memoria o con una planilla.» |
+| 0:50–1:50 | 4. Video de 1 minuto | Voz sobre el video, en la tabla siguiente. |
+| 1:50–2:15 | 5. En vivo: el productor decide quién compite | «Ahora en vivo. Abro Parcelas, paso Parcela Centro a “En seguimiento” y guardo. En Prioridades, Centro deja de competir. La máquina ordena; habilitar es decisión del productor.» |
+| 2:15–2:38 | 6. La persona decide: cada parte tiene su papel | «Las reglas calculan: mismo dato, mismo resultado. La IA explica y propone escenarios que las reglas recalculan; si contradice parcelas, equipos o capacidades, se rechaza. El productor y el supervisor deciden. Sin IA, el orden y el plan siguen funcionando.» |
+| 2:38–2:53 | 7. Ordenar no cuesta por uso; la IA, centavos | «Ordenar no cuesta por uso. La IA, menos de 0,026 dólares por análisis, con el precio de 2027. El camino: validar los pesos con técnicos cañeros, probar una zafra y operar con licencias.» |
+| 2:53–3:00 | 8. Cierre | «Los puntajes ordenan. La IA explica. El productor decide.» |
+
+En la diapositiva 5 se cambia a la aplicación y se vuelve. Los tiempos son una propuesta: **falta ensayarlos en
+voz alta**.
+
+### Voz sobre el video (diapositiva 4)
+
+El video empieza solo, no tiene sonido y lleva subtítulos en español e inglés. Archivo:
+[Canalytics-video.mp4](Canalytics-video.mp4); subtítulos en [español](Canalytics-video.es.srt) e
+[inglés](Canalytics-video.en.srt).
+
+| Segundo | Pantalla | Qué decir |
+|---|---|---|
+| 0–4 | Título | «Así pasa de los datos del campo al orden de cosecha, solo en caña». |
+| 4–15 | Parcelas y Clima | «El supervisor de cosecha registra sus parcelas, y se suma el pronóstico real de lluvia». |
+| 15–25 | **Prioridades: mapa** | «Prioridades ordena en el mapa las parcelas que el productor habilitó». |
+| 25–35 | **Prioridades: porqué** | «Cada puesto muestra su porqué: Norte suma 50 por lluvia, 14 por espera y 12,9 por tamaño. Son 76,9; no es una caja negra». |
+| 35–47 | **Cambio de orden** | «Si Centro espera hace 12 días, el orden responde: sube a 94,3 y pasa al primer puesto». |
+| 47–57 | Planificación y Asistente | «El orden se convierte en jornadas. Y a pedido, la IA explica y propone; las reglas recalculan». |
+| 57–60 | Cierre del video | «Un orden claro, con su porqué». |
+
+Las diapositivas 9 a 11 (mapa, puntaje y cambio) están ocultas: son respaldo si el video falla o si preguntan.
+Los números del video son los del 29/11/2026; en vivo, leer los de la pantalla.
 
 ### Versión de 60 segundos
 
-Pregunta inicial → propuesta de valor → Prioridades con su desglose → cambio de fecha en vivo → frase
-final.
+Diapositivas 1, 3 y 8, en ese orden, con la propuesta de valor completa.
 
 ## Preparar la demostración
 
 1. Cargar el escenario de demostración y actualizar el clima. El pronóstico es real y cambia: **leer los
    puntajes de la pantalla, no memorizarlos**. El 29/11 eran Norte 76,9 y Centro 62,8.
-2. Ensayar el cambio de fecha. Con 10 días o más, Centro obtiene los 35 puntos de espera y 15 por caber en
+2. Ensayar la demostración en vivo: Parcela Centro a «En seguimiento». Si el jurado pide otro cambio, usar la
+   fecha. Con 10 días o más, Centro obtiene los 35 puntos de espera y 15 por caber en
    una jornada; Norte tiene 14 y 12,9. Con lluvia parecida en ambas, Centro pasa al primer puesto.
    Antes, abrir Prioridades con internet para comprobar el mapa; sin red aparece un croquis.
 3. Volver a cargar la demostración antes de presentar, y abrir Prioridades una vez con internet: el clima
@@ -64,7 +85,7 @@ final.
 
 ### Si la IA no tiene cuota
 
-Prioridades y Planificación no la necesitan: el guion se mantiene completo. Si piden ver la IA, en
+Prioridades y Planificación no la necesitan: el guion se mantiene completo, porque el video no muestra respuestas de la IA. Si piden ver la IA, en
 Comparación se muestra el modo A y se dice: «El plan gratuito permite 20 consultas por día y hoy las usamos probando. Sin IA, el
 productor igual tiene su plan». No mostrar respuestas simuladas como si fueran de Gemini.
 

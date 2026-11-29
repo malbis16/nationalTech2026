@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:04,000
+De los datos del campo al orden de cosecha. Solo caña de azúcar, norte de Santa Cruz.
+
+2
+00:00:04,000 --> 00:00:10,000
+El supervisor de cosecha registra sus parcelas de caña.
+
+3
+00:00:10,000 --> 00:00:15,000
+Se suma el pronóstico real de lluvia.
+
+4
+00:00:15,000 --> 00:00:25,000
+Prioridades ordena en el mapa las parcelas habilitadas por el productor.
+
+5
+00:00:25,000 --> 00:00:35,000
+Cada puesto muestra su porqué: lluvia, espera y tamaño.
+
+6
+00:00:35,000 --> 00:00:41,000
+Cambia un dato: Parcela Centro espera hace 12 días.
+
+7
+00:00:41,000 --> 00:00:47,000
+El orden responde: Centro pasa al primer puesto.
+
+8
+00:00:47,000 --> 00:00:53,000
+El orden se convierte en jornadas, según máquinas, camiones e ingenio.
+
+9
+00:00:53,000 --> 00:00:57,000
+A pedido, la IA explica y propone; las reglas recalculan.
+
+10
+00:00:57,000 --> 00:01:00,000
+Un orden claro, con su porqué.
+
