@@ -153,3 +153,36 @@ como historia; donde dicen soya, describen el enfoque vigente en ese momento.
 - Navegador: crear, editar, cancelar, eliminar, cargar demostración, errores de validación, guardado
   tras recargar, español e inglés y ancho móvil.
 - El aviso de datos ilegibles o no guardados se probó con pruebas automáticas, no en el navegador.
+
+## Paso 4 — Paleta oficial y clima (2026-11-29)
+
+**Realizado**
+
+- Paleta oficial aplicada como tema oscuro (`src/app/globals.css`).
+- Página `/clima`: pronóstico real de 7 días de Open-Meteo por parcela no cosechada, con fuente, hora
+  de consulta, alerta de lluvia y avisos de datos incompletos, desactualizados o error.
+
+**Decisiones**
+
+- Se agregó un color fuera de la paleta, `#E5937F`, solo para errores y eliminación.
+- Alerta de lluvia: 5 mm o más y probabilidad de 60 % o más. Es un supuesto propuesto por Claude Code,
+  pendiente de confirmar. Si falta uno de los dos datos, no se concluye nada.
+- Caché de 1 hora; aviso de desactualizado a las 6 horas; se descarta a los 7 días. Si una consulta
+  falla, se conserva el último pronóstico.
+- Se envían solo coordenadas redondeadas a dos decimales (cerca de 1 km).
+
+**Error encontrado y corregido:** al verificar en el navegador, un pronóstico recién consultado se
+marcaba como desactualizado, porque la hora de la pantalla era anterior a la respuesta. Las pruebas no
+lo cubrían; se corrigió y se agregó el caso.
+
+**Autoría**
+
+- Participante: paleta oficial, requisitos, aprobación del paso y commits.
+- Claude Code: asignación de colores, umbrales propuestos, código, textos, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 93 de 93 pruebas. Lint, tipos y build: sin errores.
+- Navegador: consulta real (3 ubicaciones, cerca de 0,15 s cada una), falla de red simulada con
+  pronóstico guardado, aviso de desactualizado, español e inglés y ancho móvil.
+- Contraste calculado de los pares de color: entre 4,6 y 11,6 (mínimo WCAG AA para texto: 4,5).

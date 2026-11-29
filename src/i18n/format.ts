@@ -21,3 +21,22 @@ export function errorText(code: string, t: Dictionary): string {
     ? t.errors[code as keyof Dictionary["errors"]]
     : t.errors.unknown;
 }
+
+/** Día corto, por ejemplo «dom, 29 nov». */
+export function formatDay(isoDate: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(TAGS[locale], {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+/** Fecha y hora en horario de Bolivia. */
+export function formatDateTime(isoDateTime: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(TAGS[locale], {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "America/La_Paz",
+  }).format(new Date(isoDateTime));
+}

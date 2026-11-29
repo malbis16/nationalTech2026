@@ -1,34 +1,41 @@
 @import "tailwindcss";
 
+/* Paleta oficial. Los nombres describen el uso, no el color. */
 :root {
-  color-scheme: light;
-  --background: #f7f8f4;
-  --foreground: #1d261c;
-  --surface: #ffffff;
-  --surface-strong: #e9eee2;
-  --line: #d5dccb;
-  --muted: #566152;
-  --brand: #2f6b34;
-  --danger: #a32a1c;
-  --warning: #7a4d00;
-  --warning-soft: #fdf1d8;
+  color-scheme: dark;
+  --background: #0b0f0d;
+  --surface: #1f2a1f;
+  --surface-strong: #3e5a3f;
+  --line: #3e5a3f;
+  --muted: #8ca98c;
+  --brand: #8ca98c;
+  --on-brand: #0b0f0d;
+  --foreground: #d9c7a3;
+  --accent: #b08d57;
+  /* Fuera de la paleta: los errores necesitan un rojo reconocible. */
+  --danger: #e5937f;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
   --color-line: var(--line);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
   --color-danger: var(--danger);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

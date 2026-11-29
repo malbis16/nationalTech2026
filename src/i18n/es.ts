@@ -107,6 +107,38 @@ export const es = {
       brix: "°Brix",
     },
   },
+  weather: {
+    refresh: "Actualizar pronóstico",
+    updating: "Actualizando…",
+    empty: "No hay parcelas por cosechar. Agrégalas en",
+    intro:
+      "Pronóstico diario estimado por ubicación. Puede diferir de lo que ocurra en campo.",
+    alertRule:
+      "Se marca alerta cuando se prevén al menos {mm} mm con probabilidad de {pct} % o más; es un supuesto del proyecto.",
+    simulatedPlot: "Ubicación simulada",
+    stale:
+      "Este pronóstico tiene más de 6 horas. Actualízalo antes de decidir.",
+    showingSaved: "Se muestra el último pronóstico guardado.",
+    noData: "No hay un pronóstico guardado para esta ubicación.",
+    noUpcomingDays:
+      "El pronóstico guardado ya no incluye días futuros. Actualízalo.",
+    tableCaption: "Pronóstico diario",
+    source: "Fuente",
+    fetchedAt: "Consultado",
+    columns: {
+      day: "Día",
+      rain: "Lluvia (mm)",
+      probability: "Prob. (%)",
+      temperature: "Máx. (°C)",
+      wind: "Viento (km/h)",
+    },
+    rain: { alert: "Alerta de lluvia", unknown: "Datos incompletos" },
+    errors: {
+      network: "No se pudo conectar con Open-Meteo.",
+      service: "Open-Meteo no pudo responder en este momento.",
+      format: "Open-Meteo envió datos que no se pudieron interpretar.",
+    },
+  },
   errors: {
     unknown: "Revisa este valor.",
     summary: "Revisa los campos marcados.",

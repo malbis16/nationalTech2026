@@ -1,9 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 
 const BUTTON_STYLES = {
-  primary: "bg-brand text-white hover:opacity-90",
+  primary: "bg-brand text-on-brand hover:opacity-90",
   secondary: "border border-line bg-surface hover:bg-surface-strong",
-  danger: "border border-danger text-danger hover:bg-danger hover:text-white",
+  danger: "border border-danger text-danger hover:bg-danger hover:text-on-brand",
 };
 
 export function Button({
@@ -14,7 +14,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={`rounded px-3 py-1.5 text-sm font-medium ${BUTTON_STYLES[variant]} ${className}`}
+      className={`rounded px-3 py-1.5 text-sm font-medium disabled:opacity-60 ${BUTTON_STYLES[variant]} ${className}`}
       {...props}
     />
   );
@@ -29,8 +29,8 @@ export function Badge({
 }) {
   const styles = {
     neutral: "bg-surface-strong text-foreground",
-    brand: "bg-brand text-white",
-    warning: "bg-warning-soft text-warning",
+    brand: "bg-brand text-on-brand",
+    warning: "bg-accent text-on-brand",
   };
   return (
     <span
@@ -45,7 +45,7 @@ export function Notice({ children }: { children: ReactNode }) {
   return (
     <p
       role="alert"
-      className="rounded border border-warning bg-warning-soft px-3 py-2 text-sm text-warning"
+      className="rounded border border-accent bg-surface px-3 py-2 text-sm"
     >
       {children}
     </p>
@@ -90,8 +90,8 @@ export function Field({
         id,
         "aria-invalid": Boolean(error),
         "aria-describedby": describedBy || undefined,
-        className: `mt-1 w-full rounded border bg-surface px-3 py-2 ${
-          error ? "border-danger" : "border-line"
+        className: `mt-1 w-full rounded border bg-background px-3 py-2 ${
+          error ? "border-danger" : "border-muted"
         }`,
       })}
       {hint && (

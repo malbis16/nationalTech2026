@@ -27,9 +27,14 @@ La clave de IA se configura copiando `.env.example` como `.env.local`, que no se
 | `src/components` | Componentes de interfaz | Iniciada |
 | `src/i18n` | Textos en español e inglés | Iniciada |
 | `src/domain` | Modelos, reglas, prioridades y planificador, sin dependencias de interfaz | Iniciada |
-| `src/services` | Persistencia local; más adelante, Open-Meteo y proveedor de IA | Iniciada |
+| `src/services` | Persistencia local y Open-Meteo; más adelante, proveedor de IA | Iniciada |
 | `docs` | Bitácora y documentación | Iniciada |
 
 ## Principio de diseño
 
 Las reglas calculan, asignan y validan. La IA interpreta, compara y explica. El productor decide.
+
+## Fuentes de datos
+
+Pronóstico meteorológico: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Se envían solo
+coordenadas redondeadas a dos decimales, nunca nombres.

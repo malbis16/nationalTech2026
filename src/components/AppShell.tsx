@@ -23,7 +23,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 pt-4 pb-2">
           <div>
-            <h1 className="text-xl font-semibold text-brand">{t.app.title}</h1>
+            <h1 className="text-xl font-semibold">{t.app.title}</h1>
             <p className="text-sm text-muted">{t.app.tagline}</p>
           </div>
           <LanguageSelector />
@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-current={active ? "page" : undefined}
                 className={`border-b-2 py-2 text-sm ${
                   active
-                    ? "border-brand font-semibold text-brand"
+                    ? "border-accent font-semibold text-foreground"
                     : "border-transparent text-muted hover:text-foreground"
                 }`}
               >

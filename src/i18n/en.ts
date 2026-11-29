@@ -108,6 +108,37 @@ export const en: Dictionary = {
       brix: "°Brix",
     },
   },
+  weather: {
+    refresh: "Refresh forecast",
+    updating: "Updating…",
+    empty: "There are no plots left to harvest. Add them in",
+    intro:
+      "Estimated daily forecast by location. Field conditions may differ.",
+    alertRule:
+      "An alert is shown when at least {mm} mm are expected with a probability of {pct}% or more; this is a project assumption.",
+    simulatedPlot: "Simulated location",
+    stale: "This forecast is over 6 hours old. Refresh it before deciding.",
+    showingSaved: "Showing the last saved forecast.",
+    noData: "There is no saved forecast for this location.",
+    noUpcomingDays:
+      "The saved forecast no longer includes upcoming days. Refresh it.",
+    tableCaption: "Daily forecast",
+    source: "Source",
+    fetchedAt: "Retrieved",
+    columns: {
+      day: "Day",
+      rain: "Rain (mm)",
+      probability: "Prob. (%)",
+      temperature: "Max. (°C)",
+      wind: "Wind (km/h)",
+    },
+    rain: { alert: "Rain alert", unknown: "Incomplete data" },
+    errors: {
+      network: "Could not connect to Open-Meteo.",
+      service: "Open-Meteo could not respond right now.",
+      format: "Open-Meteo sent data that could not be read.",
+    },
+  },
   errors: {
     unknown: "Check this value.",
     summary: "Check the highlighted fields.",
