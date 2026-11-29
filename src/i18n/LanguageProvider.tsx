@@ -51,7 +51,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     [locale],
   );
 
-  return <LanguageContext value={value}>{children}</LanguageContext>;
+  return (
+    <LanguageContext value={value}>
+      {/* React lo lleva a <head>: así el título sigue al idioma elegido. */}
+      <title>{value.t.app.title}</title>
+      {children}
+    </LanguageContext>
+  );
 }
 
 export function useLanguage(): LanguageContextValue {

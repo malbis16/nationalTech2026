@@ -6,7 +6,6 @@ import { THEME_SCRIPT } from "@/services/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: es.app.title,
   description: es.app.tagline,
 };
 

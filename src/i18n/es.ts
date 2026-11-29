@@ -264,7 +264,7 @@ export const es = {
     intro:
       "La IA explica el plan y propone alternativas. Las reglas comprueban sus afirmaciones principales y recalculan cada alternativa. Nada se aplica por sí solo: tú decides.",
     privacy:
-      "Se envía a Gemini la información del plan sin nombres ni ubicaciones. No escribas nombres de personas ni datos privados en la pregunta.",
+      "Se envía a Gemini la información del plan sin los nombres registrados ni ubicaciones. En el plan gratuito de Gemini, Google usa lo enviado para mejorar sus productos y puede leerlo una persona. No escribas nombres de personas ni datos privados en la pregunta.",
     presets: [
       "¿Qué está limitando el plan?",
       "¿Por qué este orden de parcelas?",
@@ -331,7 +331,7 @@ export const es = {
       timeout: "La IA tardó demasiado en responder.",
       network: "No se pudo conectar con el asistente.",
       rejected:
-        "La respuesta de la IA contradecía las reglas o estaba incompleta y se rechazó. No se muestra.",
+        "La respuesta de la IA contradecía las reglas o estaba incompleta y se rechazó, por lo que no se muestra.",
     },
   },
   comparison: {

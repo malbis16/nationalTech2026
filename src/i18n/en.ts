@@ -81,7 +81,7 @@ export const en: Dictionary = {
     conditionHint:
       "Declared by the grower or technician. Leave blank if unknown.",
     status: {
-      follow_up: "Under follow-up",
+      follow_up: "Being monitored",
       enabled: "Cleared for harvest",
       harvested: "Harvested",
     },
@@ -261,7 +261,7 @@ export const en: Dictionary = {
     intro:
       "AI explains the plan and proposes alternatives. The rules check its main claims and recalculate every alternative. Nothing is applied on its own: you decide.",
     privacy:
-      "Plan information is sent to Gemini without names or locations. Do not type people's names or private data in the question.",
+      "Plan information is sent to Gemini without registered names or locations. On Gemini's free plan, Google uses what is sent to improve its products and a person may read it. Do not type people's names or private data in the question.",
     presets: [
       "What is limiting the plan?",
       "Why this plot order?",
@@ -277,7 +277,7 @@ export const en: Dictionary = {
     cached: "Same query in this session: showing the earlier answer.",
     outdated:
       "Data or language changed after this analysis. Analyze again before deciding.",
-    outOfScope: "The assistant only answers about planning this harvest.",
+    outOfScope: "The assistant only answers questions about planning this harvest.",
     analysisTitle: "Analysis",
     generated: "AI generated",
     generatedHint:
@@ -325,7 +325,7 @@ export const en: Dictionary = {
       timeout: "AI took too long to answer.",
       network: "Could not connect to the assistant.",
       rejected:
-        "The AI answer contradicted the rules or was incomplete, so it was rejected. It is not shown.",
+        "The AI answer contradicted the rules or was incomplete, so it was rejected and is not shown.",
     },
   },
   comparison: {

@@ -398,3 +398,39 @@ lo cubrían; se corrigió y se agregó el caso.
   malas en las siete condiciones. Se probó la ruta `--real` con la red interceptada: cuota agotada,
   respuestas incorrectas y sin clave. Los archivos de esa prueba se borraron: no eran evidencia.
 - **Pendiente**: ejecutar con Gemini real, revisión humana y medición del tiempo manual.
+
+## Paso 10 — Pitch, documentación y cierre (2026-11-29)
+
+**Realizado**
+
+- `docs/PITCH.md`: propuesta de valor con el formato entregado, guion centrado en Prioridades, versión
+  corta, plan sin cuota y preguntas del jurado.
+- `docs/COSTOS.md`, `docs/DECLARACION_IA.md`, README final y glosario.
+- Revisión del inglés: «Being monitored», avisos más claros y título de la pestaña según el idioma.
+
+**Decisiones**
+
+- El pitch responde «¿qué parcela cosecho primero?»; la IA y el plan son respaldo.
+- La alternativa de la propuesta («de memoria o con una planilla») se marca como supuesto sin entrevistas.
+- Los datos del sector se citan con autor y fecha, y no se atribuye al producto resolver el diésel.
+- La declaración distingue lo propuesto por Claude Code de lo aportado por el participante.
+
+**Corrección de privacidad**
+
+- Los términos de Gemini indican que, en el plan gratuito, Google usa lo enviado para mejorar sus productos
+  y puede leerlo una persona. Se agregó el aviso en la aplicación.
+
+**Autoría**
+
+- Participante: enfoque del pitch, formato de la propuesta de valor, aprobación del paso y commits.
+- Claude Code: búsqueda y lectura de fuentes, redacción, correcciones y verificación.
+
+**Verificación**
+
+- `npm test`: 281 de 281. Lint, tipos y build: sin errores.
+- Guion ensayado en el navegador sin cuota: Norte 76,9 y Centro 62,8; con Centro habilitada 12 días atrás,
+  Centro 94,3 pasa al primer puesto. Comparación muestra solo el modo A.
+- Fuentes leídas: El Mundo, eju.tv, precios y términos de Gemini, precios de Open-Meteo y plan de Vercel. Una
+  nota de La Razón no se pudo leer y no se cita.
+- **Pendiente**: evaluación con Gemini, revisión humana, tiempo manual, entrevistas y confirmar el bono de
+  inglés.
