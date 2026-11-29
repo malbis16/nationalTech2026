@@ -1,78 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { AnalysisView } from "@/components/assistant/AnalysisView";
 import { SimulatedBadge } from "@/components/plots/badges";
 import { StorageNotices } from "@/components/StorageNotices";
 import { Button, Field, Notice } from "@/components/ui";
-import {
-  anonymizeRequest,
-  MAX_QUESTION,
-  type Aliases,
-  type AssistantRequest,
-} from "@/domain/assistant/request";
-import type { AssistantResult } from "@/domain/assistant/run";
+import { MAX_QUESTION } from "@/domain/assistant/request";
+import { hasSimulatedData } from "@/domain/scenario";
 import { fill } from "@/i18n/format";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { askAssistant } from "@/services/assistantClient";
-import { usePlanning } from "@/services/usePlanning";
-
-interface Outcome {
-  result: AssistantResult;
-  request: AssistantRequest;
-  aliases: Aliases;
-  cached: boolean;
-}
-
-/** Lo analizado, sin la pregunta: si cambia, el análisis quedó desactualizado. */
-const dataKey = (request: AssistantRequest, aliases: Aliases) =>
-  JSON.stringify([{ ...request, question: null }, aliases]);
+import { useAssistant } from "@/services/useAssistant";
 
 export default function AssistantPage() {
-  const { locale, t } = useLanguage();
-  const planning = usePlanning();
+  const { t } = useLanguage();
   const [question, setQuestion] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const assistant = useAssistant(question);
 
-  const scenario = planning?.scenario;
-  const forecasts = planning?.forecasts;
-  const today = planning?.today;
-  const current = useMemo(
-    () =>
-      scenario && forecasts && today
-        ? anonymizeRequest({
-            locale,
-            today,
-            question: question.trim() || null,
-            scenario,
-            forecasts,
-          })
-        : null,
-    [locale, question, scenario, forecasts, today],
-  );
-
-  if (!planning || !current) return <p>{t.common.loading}</p>;
-
-  async function analyze() {
-    if (!current) return;
-    setLoading(true);
-    setOutcome(null);
-    const reply = await askAssistant(current.request);
-    setOutcome({ ...reply, ...current });
-    setLoading(false);
-  }
-
-  const outdated =
-    outcome !== null &&
-    dataKey(outcome.request, outcome.aliases) !==
-      dataKey(current.request, current.aliases);
-  const hasSimulated = [
-    ...planning.scenario.plots,
-    ...planning.scenario.machines,
-    planning.scenario.logistics,
-  ].some((item) => item.origin === "simulated");
+  if (!assistant) return <p>{t.common.loading}</p>;
+  const { planning, current, loading, outcome, outdated, analyze } = assistant;
   // Al reemplazar nombres por alias la pregunta puede crecer más allá del límite.
   const tooLong = (current.request.question?.length ?? 0) > MAX_QUESTION;
 
@@ -82,7 +28,7 @@ export default function AssistantPage() {
         <h2 id="assistant-title" className="mr-auto text-lg font-semibold">
           {t.modules.assistant.name}
         </h2>
-        {hasSimulated && <SimulatedBadge label={t.planning.simulatedData} />}
+        {hasSimulatedData(planning.scenario) && <SimulatedBadge label={t.planning.simulatedData} />}
       </div>
       <StorageNotices state={planning.state} />
       <p className="text-sm text-muted">{t.assistant.intro}</p>

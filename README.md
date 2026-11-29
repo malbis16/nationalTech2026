@@ -39,6 +39,11 @@ Las reglas calculan, asignan y validan. La IA interpreta, compara y explica. El 
 Pronóstico meteorológico: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Se envían solo
 coordenadas redondeadas a dos decimales, nunca nombres.
 
+## Comparación de modos
+
+`/comparacion` ejecuta el modo A (sin IA) y el modo B (con IA) sobre la misma copia de los datos, muestra
+qué agrega cada uno por caso y registra la decisión de la persona en el navegador.
+
 ## Asistente de IA
 
 Usa Gemini (`gemini-3.6-flash`) solo desde el servidor. Las parcelas y cosechadoras se envían como P1, M1…,

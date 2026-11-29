@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { createDemoForecast, createDemoScenario } from "../demoScenario";
 import type { Scenario } from "../models";
+import { buildPlan } from "../planner";
+import { rankPlots } from "../priority";
 import { buildContext } from "./context";
 import {
   anonymizeRequest,
@@ -97,15 +99,63 @@ describe("privacidad", () => {
       "¿Por qué la parcela NORTE o Parcela Norte va antes que Parcela Centro?",
     );
     expect(sent.question).toBe(
-      "¿Por qué la [P1] o [P1] va antes que [P2]?",
+      "¿Por qué la [P2] o [P2] va antes que [P1]?",
     );
     expect(showNames("[P1] y P2 usan [M1]; [P9] no existe", aliases)).toBe(
-      "Parcela Norte y Parcela Centro usan Cosechadora A; [P9] no existe",
+      "Parcela Centro y Parcela Norte usan Cosechadora A; [P9] no existe",
     );
   });
 
   it("el contexto del modelo no incluye coordenadas", () => {
     expect(JSON.stringify(context.data)).not.toMatch(/latitude|longitude/);
+  });
+});
+
+describe("mismos datos en los dos modos", () => {
+  it("los empates se resuelven igual con alias que con nombres", () => {
+    const plot = demo.plots[0];
+    const machine = demo.machines[0];
+    const tied: Scenario = {
+      ...demo,
+      // Doce parcelas y cosechadoras iguales, en orden inverso al de desempate.
+      plots: Array.from({ length: 12 }, (_, i) => ({
+        ...plot,
+        id: `x${i}`,
+        name: `Lote ${String.fromCharCode(90 - i)}`,
+      })),
+      machines: Array.from({ length: 12 }, (_, i) => ({
+        ...machine,
+        id: `m${String.fromCharCode(122 - i)}`,
+        name: `Equipo ${i}`,
+      })),
+      logistics: { ...demo.logistics, transportTPerDay: 900 },
+    };
+    const forecasts = Object.fromEntries(tied.plots.map((p) => [p.id, forecast]));
+    const real = buildPlan(
+      tied,
+      rankPlots(tied, forecasts, TODAY).ranked,
+      forecasts,
+      TODAY,
+    );
+    const sent = prepare(tied);
+    const { plan } = buildContext(sent.request, NOW);
+
+    const names = new Map(
+      [...tied.plots, ...tied.machines].map((x) => [x.id, x.name]),
+    );
+    const named = (days: typeof plan.days, name: (id: string) => string) =>
+      days.map((d) => ({
+        ...d,
+        assignments: d.assignments.map((a) => ({
+          ...a,
+          plotId: name(a.plotId),
+          machineId: name(a.machineId),
+        })),
+      }));
+    expect(plan.days.length).toBeGreaterThan(0);
+    expect(named(plan.days, (id) => sent.aliases[id])).toEqual(
+      named(real.days, (id) => names.get(id)!),
+    );
   });
 });
 
@@ -273,9 +323,11 @@ describe("alternativas recalculadas por las reglas", () => {
 
   it("cambia el orden de las parcelas habilitadas", async () => {
     const { alternatives } = await compute(
-      change({ type: "plot_order", plotIds: ["P2"] }),
+      change({ type: "plot_order", plotIds: ["P1"] }),
     );
-    expect(alternatives[0].plan.days[0].assignments[0].plotId).toBe("P2");
+    // Sin el cambio, la primera es P2 (Parcela Norte).
+    expect(context.plan.days[0].assignments[0].plotId).toBe("P2");
+    expect(alternatives[0].plan.days[0].assignments[0].plotId).toBe("P1");
     expect(alternatives[0]).toMatchObject({
       hypothetical: false,
       metrics: { plannedHa: 55, pendingHa: 0 },

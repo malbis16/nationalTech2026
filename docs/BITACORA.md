@@ -334,3 +334,38 @@ lo cubrían; se corrigió y se agregó el caso.
   cuota gratuita de 20 solicitudes diarias.
 - Navegador, con un Gemini simulado fuera del proyecto: análisis, cuota, caída, tiempo agotado, respuesta
   falsa, cifra inventada, pregunta ajena, sin conexión, caché, privacidad, inglés, modo oscuro y móvil.
+
+## Paso 8 — Comparación sin IA y con IA (2026-11-29)
+
+**Realizado**
+
+- Página `/comparacion`: resumen medido (conflictos, alternativas, tiempo, tokens, riesgos) y los siete
+  casos del documento, uno junto al otro. Los casos que no ocurren en los datos se listan aparte.
+- `src/domain/comparison.ts` y registro de la decisión humana (`src/services/decisionStore.ts`).
+- `useAssistant`, `changeText` y `AlternativeList`: compartidos con la página del asistente.
+
+**Decisiones**
+
+- Los dos modos parten de la misma copia de los datos. El modo B no cambia el plan base.
+- Se muestra también cuando la IA no agrega nada, y que los conflictos los detectan las reglas.
+- El tiempo del modo A se mide en el navegador; el del modo B incluye red y modelo.
+- Registrar una decisión no modifica parcelas, recursos ni el plan. Las alternativas hipotéticas no se
+  pueden elegir, porque suponen recursos no registrados.
+
+**Corrección del paso 7**
+
+- Los empates se resuelven por nombre e id, y al usar alias podían quedar en otro orden: la IA habría
+  analizado un plan distinto. Ahora los alias conservan el orden. La prueba agregada falla sin el cambio.
+
+**Autoría**
+
+- Participante: requisitos de los dos modos (documento de contexto), aprobación del paso y commits.
+- Claude Code: diseño, código, interfaz, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 266 de 266. Lint, tipos y build: sin errores.
+- Navegador, con un Gemini simulado: comparación, registro de decisiones, bloqueo de hipotéticas, aviso
+  por datos cambiados, inglés, modo oscuro y móvil.
+- **Pendiente**: ejecutar la comparación con Gemini real. Los textos y tiempos del modo B vistos en esta
+  verificación son simulados y no sirven como evidencia.

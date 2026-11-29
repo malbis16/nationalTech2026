@@ -78,6 +78,12 @@ export function areaByStatus(plots: Plot[]): Record<PlotStatus, number> {
  * Indicadores de capacidad del documento de contexto. Son teóricos: suponen una jornada completa de
  * cada equipo disponible y no consideran clima, transporte ni recepción.
  */
+export function hasSimulatedData(scenario: Scenario): boolean {
+  return [...scenario.plots, ...scenario.machines, scenario.logistics].some(
+    (item) => item.origin === "simulated",
+  );
+}
+
 export function harvestCapacity(scenario: Scenario) {
   const availableHaPerDay = scenario.machines
     .filter((machine) => machine.status === "available")

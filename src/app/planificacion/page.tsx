@@ -5,6 +5,7 @@ import { PlanView } from "@/components/planning/PlanView";
 import { SimulatedBadge } from "@/components/plots/badges";
 import { StorageNotices } from "@/components/StorageNotices";
 import { Notice } from "@/components/ui";
+import { hasSimulatedData } from "@/domain/scenario";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { usePlanning } from "@/services/usePlanning";
 
@@ -14,11 +15,6 @@ export default function PlanningPage() {
 
   if (!planning) return <p>{t.common.loading}</p>;
   const { scenario, plan, forecasts, ranking } = planning;
-  const hasSimulated = [
-    ...scenario.plots,
-    ...scenario.machines,
-    scenario.logistics,
-  ].some((item) => item.origin === "simulated");
 
   return (
     <section aria-labelledby="planning-title" className="space-y-5">
@@ -26,7 +22,7 @@ export default function PlanningPage() {
         <h2 id="planning-title" className="mr-auto text-lg font-semibold">
           {t.modules.planning.name}
         </h2>
-        {hasSimulated && <SimulatedBadge label={t.planning.simulatedData} />}
+        {hasSimulatedData(scenario) && <SimulatedBadge label={t.planning.simulatedData} />}
       </div>
       <StorageNotices state={planning.state} />
       <p className="text-sm text-muted">{t.planning.intro}</p>

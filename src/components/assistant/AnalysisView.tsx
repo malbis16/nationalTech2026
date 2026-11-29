@@ -3,6 +3,7 @@
 import { conflictText } from "@/components/planning/conflictText";
 import { PlanView } from "@/components/planning/PlanView";
 import { Badge, Notice } from "@/components/ui";
+import { changeText } from "./changeText";
 import {
   applyChanges,
   planMetrics,
@@ -10,46 +11,25 @@ import {
   type AlternativeMetrics,
 } from "@/domain/assistant/alternatives";
 import {
+  restoreNames,
   showNames,
   type Aliases,
   type AssistantRequest,
 } from "@/domain/assistant/request";
-import type { Change } from "@/domain/assistant/response";
 import type { AssistantResult } from "@/domain/assistant/run";
 import type { Scenario } from "@/domain/models";
 import { buildPlan } from "@/domain/planner";
-import { rankPlots } from "@/domain/priority";
-import type { Dictionary, Locale } from "@/i18n";
+import { rankPlots, type RankedPlot } from "@/domain/priority";
 import { fill, formatDay, formatNumber } from "@/i18n/format";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 type Success = Extract<AssistantResult, { ok: true }>;
 
-function changeText(
-  change: Change,
-  aliases: Aliases,
-  t: Dictionary,
-  locale: Locale,
-): string {
-  const texts = t.assistant.changes;
-  const name = (id: string) => aliases[id] ?? id;
-  const tonnes = formatNumber(change.tonnesPerDay ?? 0, locale);
-  switch (change.type) {
-    case "plot_order":
-      return fill(texts.plot_order, {
-        plots: (change.plotIds ?? []).map(name).join(" → "),
-      });
-    case "skip_dates":
-      return fill(texts.skip_dates, {
-        dates: (change.dates ?? []).map((d) => formatDay(d, locale)).join("; "),
-      });
-    case "machine_unavailable":
-      return fill(texts.machine_unavailable, {
-        machine: name(change.machineId ?? ""),
-      });
-    default:
-      return fill(texts[change.type], { tonnes });
-  }
+interface AlternativeContext {
+  base: AlternativeMetrics;
+  aliases: Aliases;
+  scenario: Scenario;
+  request: AssistantRequest;
 }
 
 function AlternativeCard({
@@ -58,15 +38,8 @@ function AlternativeCard({
   aliases,
   scenario,
   request,
-  lang,
-}: {
-  alternative: Alternative;
-  base: AlternativeMetrics;
-  aliases: Aliases;
-  scenario: Scenario;
-  request: AssistantRequest;
-  lang: Locale;
-}) {
+}: AlternativeContext & { alternative: Alternative }) {
+  const lang = request.locale;
   const { locale, t } = useLanguage();
   const { metrics } = alternative;
   const n = (value: number) => formatNumber(value, locale);
@@ -151,6 +124,33 @@ function AlternativeCard({
   );
 }
 
+export function AlternativeList({
+  alternatives,
+  ranked,
+  scenario,
+  ...context
+}: AlternativeContext & { alternatives: Alternative[]; ranked: RankedPlot[] }) {
+  return (
+    <ul className="space-y-4">
+      {alternatives.map((alternative, index) => (
+        <AlternativeCard
+          key={index}
+          alternative={alternative}
+          scenario={
+            applyChanges(
+              alternative.changes,
+              scenario,
+              ranked,
+              context.request.today,
+            )?.scenario ?? scenario
+          }
+          {...context}
+        />
+      ))}
+    </ul>
+  );
+}
+
 export function AnalysisView({
   result,
   request,
@@ -167,14 +167,7 @@ export function AnalysisView({
   if (!analysis.inScope) return <Notice>{t.assistant.outOfScope}</Notice>;
 
   // Los datos analizados con sus nombres reales: solo se reponen en el navegador.
-  const scenario: Scenario = {
-    ...request.scenario,
-    plots: request.scenario.plots.map((p) => ({ ...p, name: aliases[p.id] })),
-    machines: request.scenario.machines.map((m) => ({
-      ...m,
-      name: aliases[m.id],
-    })),
-  };
+  const scenario = restoreNames(request, aliases);
   const { ranked } = rankPlots(scenario, request.forecasts, request.today);
   const base = buildPlan(scenario, ranked, request.forecasts, request.today);
   const baseMetrics = planMetrics(base);
@@ -261,26 +254,14 @@ export function AnalysisView({
         {result.alternatives.length === 0 ? (
           <p className="text-sm">{t.assistant.noAlternatives}</p>
         ) : (
-          <ul className="space-y-4">
-            {result.alternatives.map((alternative, index) => (
-              <AlternativeCard
-                key={index}
-                alternative={alternative}
-                base={baseMetrics}
-                aliases={aliases}
-                scenario={
-                  applyChanges(
-                    alternative.changes,
-                    scenario,
-                    ranked,
-                    request.today,
-                  )?.scenario ?? scenario
-                }
-                request={request}
-                lang={lang}
-              />
-            ))}
-          </ul>
+          <AlternativeList
+            alternatives={result.alternatives}
+            ranked={ranked}
+            scenario={scenario}
+            base={baseMetrics}
+            aliases={aliases}
+            request={request}
+          />
         )}
       </section>
 
