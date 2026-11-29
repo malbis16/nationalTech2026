@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { DemoLoader } from "@/components/DemoLoader";
+import { FieldMap } from "@/components/field/FieldMap";
 import { Icon } from "@/components/icons";
 import { STATUS_ICONS } from "@/components/plots/badges";
 import { PlotCard } from "@/components/plots/PlotCard";
 import { PlotForm } from "@/components/plots/PlotForm";
 import { StorageNotices } from "@/components/StorageNotices";
-import { Button } from "@/components/ui";
+import { Button, PageHeader } from "@/components/ui";
 import { PLOT_STATUSES, type Plot } from "@/domain/models";
 import { areaByStatus, removePlot, savePlot } from "@/domain/scenario";
 import { formatNumber } from "@/i18n/format";
@@ -53,22 +54,25 @@ export default function PlotsPage() {
   }
 
   return (
-    <section aria-labelledby="plots-title" className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="plots-title" className="mr-auto text-lg font-semibold">
-          {t.modules.plots.name}
-        </h2>
-        <Button variant="primary" onClick={() => edit(null)}>
-          {t.plots.add}
-        </Button>
-        <DemoLoader
-          scenario={scenario}
-          onLoaded={() => {
-            setEditing(null);
-            setMessage("demo");
-          }}
-        />
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title={t.modules.plots.name}
+        description={t.modules.plots.description}
+        aside={
+          <>
+            <Button variant="primary" onClick={() => edit(null)}>
+              {t.plots.add}
+            </Button>
+            <DemoLoader
+              scenario={scenario}
+              onLoaded={() => {
+                setEditing(null);
+                setMessage("demo");
+              }}
+            />
+          </>
+        }
+      />
 
       <StorageNotices state={state} />
       <p
@@ -96,26 +100,25 @@ export default function PlotsPage() {
         <>
           <dl
             aria-label={t.plots.summaryLabel}
-            className="grid grid-cols-3 gap-3"
+            className="panel grid grid-cols-3 divide-x divide-line"
           >
             {PLOT_STATUSES.map((status) => (
               <div
                 key={status}
-                className={`rounded-lg border border-line bg-surface p-3 shadow-sm ${
-                  status === "enabled" ? "border-l-4 border-l-brand" : ""
-                }`}
+                className="p-4 sm:p-5"
               >
                 <dt className="flex items-center gap-1 text-xs text-muted">
                   <Icon name={STATUS_ICONS[status]} className="size-3.5" />
                   {t.plots.status[status]}
                 </dt>
-                <dd className="text-lg font-semibold">
+                <dd className="mt-1 tabular-nums text-xl font-medium">
                   {formatNumber(totals[status], locale)} ha
                 </dd>
               </div>
             ))}
           </dl>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <ul className="panel divide-y divide-line">
             {scenario.plots.map((plot) => (
               <PlotCard
                 key={plot.id}
@@ -125,6 +128,8 @@ export default function PlotsPage() {
               />
             ))}
           </ul>
+          <FieldMap plots={scenario.plots} />
+          </div>
         </>
       )}
     </section>

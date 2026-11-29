@@ -45,6 +45,13 @@ const TEXT: [string, string][] = [
   ["header-muted", "header"],
   ["header-foreground", "header-hover"],
   ["on-header-active", "header-muted"],
+  ["header-strong", "header"],
+  ["header-strong", "header-hover"],
+  ["header-muted", "header-hover"],
+  ["header", "header-foreground"],
+  ["foreground", "field"],
+  ["muted", "field"],
+  ["muted", "warning-surface"],
 ];
 
 /** Bordes de campos y foco: basta 3:1. */
@@ -53,6 +60,13 @@ const CONTROLS: [string, string][] = [
   ["control", "surface"],
   ["focus", "background"],
   ["focus", "surface"],
+  ["growth", "surface"],
+  ["growth", "surface-strong"],
+  ["growth", "field"],
+  ["water", "surface"],
+  ["water", "surface-strong"],
+  ["warning", "background"],
+  ["header", "brand-mark"],
   ["header-foreground", "header"],
 ];
 

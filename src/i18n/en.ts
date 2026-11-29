@@ -2,13 +2,30 @@ import type { Dictionary } from "./es";
 
 export const en: Dictionary = {
   app: {
+    shortName: "Harvest planner",
+    crop: "Sugarcane",
     title: "Smart sugarcane harvest planner",
     tagline: "From farm data to AI-assisted decisions.",
     disclaimer:
       "Decision-support tool. The final decision always belongs to the grower.",
   },
   language: { label: "Language" },
-  nav: { label: "Sections", home: "Home", skip: "Skip to content" },
+  map: {
+    title: "Plot sketch",
+    note: "Placed by coordinates. Size shows area; the shape is not the boundary.",
+  },
+  nav: {
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    label: "Sections",
+    home: "Home",
+    skip: "Skip to content",
+    groups: {
+      data: "Field data",
+      decide: "Decision",
+      analyze: "AI analysis",
+    },
+  },
   theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
   common: {
     loading: "Loading…",
@@ -34,9 +51,19 @@ export const en: Dictionary = {
     loaded: "Demo scenario loaded. Its data is simulated.",
   },
   home: {
-    modulesTitle: "Modules",
-    statusPending: "Pending",
-    statusAvailable: "Available",
+    question: "Which plot do I harvest first?",
+    welcome:
+      "Register your plots and machines. You will get a harvest order that shows why each plot ranks where it does, with the weather for the coming days.",
+    first: "Harvest first",
+    seePriorities: "See all priorities",
+    week: "Your week",
+    weekSummary:
+      "{days} workdays · {planned} ha planned · {capacity} ha/workday available",
+    weekNote:
+      "Green bars: planned hectares. Blue bars: highest rain expected across cleared plots.",
+    alert: "Alert",
+    attention: "Needs your attention",
+    seePlan: "See the plan and its {count} notices",
   },
   modules: {
     plots: {
@@ -63,6 +90,10 @@ export const en: Dictionary = {
       name: "AI assistant",
       description: "Conflict analysis and scenario comparison.",
     },
+    comparison: {
+      name: "Comparison",
+      description: "Modes without and with AI on the same data.",
+    },
   },
   plots: {
     add: "Add plot",
@@ -77,7 +108,7 @@ export const en: Dictionary = {
     conditionHint:
       "Declared by the grower or technician. Leave blank if unknown.",
     status: {
-      follow_up: "Under follow-up",
+      follow_up: "Being monitored",
       enabled: "Cleared for harvest",
       harvested: "Harvested",
     },
@@ -184,6 +215,8 @@ export const en: Dictionary = {
     },
   },
   priorities: {
+    lead: "Which plot to harvest first, and why. Every point can be checked.",
+    methodTitle: "How it is calculated",
     intro:
       "Score from 0 to 100 for plots cleared for harvest: upcoming rain ({rain} points; {days} days, capped at {mm} mm weighted by probability), waiting time ({wait}; capped at {cap} days) and how much fits in one workday ({fit}). Weights and caps are project assumptions.",
     outOf: "out of 100 points",
@@ -251,6 +284,146 @@ export const en: Dictionary = {
       rain_alert: "{plot}: rain alert on planned days ({dates}).",
       weather_unknown: "{plot}: no weather data on planned days ({dates}).",
       pending_area: "{plot}: {ha} ha remain unplanned within 7 workdays.",
+    },
+  },
+  assistant: {
+    intro:
+      "AI explains the plan and proposes alternatives. The rules check its main claims and recalculate every alternative. Nothing is applied on its own: you decide.",
+    privacy:
+      "Plan information is sent to Gemini without registered names or locations. On Gemini's free plan, Google uses what is sent to improve its products and a person may read it. Do not type people's names or private data in the question.",
+    presets: [
+      "What is limiting the plan?",
+      "Why this plot order?",
+      "What if there is less transport?",
+      "What data is missing to decide better?",
+    ],
+    question: "Question",
+    questionHint: "{used} of {max} characters.",
+    questionTooLong: "The question is too long. Shorten it a little.",
+    analyze: "Analyze plan",
+    analyzing: "Analyzing…",
+    loadingHint: "AI may take up to a minute.",
+    cached: "Same query in this session: showing the earlier answer.",
+    outdated:
+      "Data or language changed after this analysis. Analyze again before deciding.",
+    outOfScope: "The assistant only answers questions about planning this harvest.",
+    analysisTitle: "Analysis",
+    generated: "AI generated",
+    generatedHint:
+      "Eligibility, machines and capacities were checked. The wording may contain errors: if they differ, the calculated figure prevails.",
+    unverifiedNumbers:
+      "These figures in the text are not in the data sent: {numbers}. Do not use them without checking.",
+    prioritiesTitle: "Priorities explained",
+    conflictsTitle: "Conflicts interpreted",
+    interpretation: "AI interpretation",
+    alternativesTitle: "Alternatives",
+    alternativesHint: "AI proposes the change; the rules calculate the result.",
+    noAlternatives: "There are no valid alternatives to show.",
+    dropped: "AI proposals discarded for breaking the rules: {count}.",
+    hypothetical: "Hypothetical",
+    calculated: "Calculated with rules",
+    metric: "Indicator",
+    basePlan: "Base plan",
+    alternative: "Alternative",
+    sameMetrics: "These indicators do not change from the base plan.",
+    showPlan: "See this alternative's workdays",
+    uncertaintiesTitle: "What is not known",
+    meta: "Model {model} · {seconds} s · {tokens} tokens · attempts: {attempts}",
+    metrics: {
+      workdays: "Workdays",
+      lastDate: "Last workday",
+      plannedHa: "Planned",
+      pendingHa: "Pending",
+      rainAlertDays: "Plot-days with rain alert",
+    },
+    changes: {
+      plot_order: "Order: {plots}",
+      skip_dates: "No work: {dates}",
+      machine_unavailable: "Not used: {machine}",
+      transport_t_per_day: "Assumed transport: {tonnes} t/day",
+      reception_t_per_day: "Assumed reception: {tonnes} t/day",
+    },
+    fallback: "The rule-based plan is still available in",
+    errors: {
+      not_configured: "The AI key is not configured on the server.",
+      invalid_request:
+        "The query could not be processed. Check the registered data.",
+      too_many_requests: "Too many queries in a row. Wait a minute.",
+      quota: "The AI quota is exhausted for now.",
+      unavailable: "AI is unavailable right now.",
+      timeout: "AI took too long to answer.",
+      network: "Could not connect to the assistant.",
+      rejected:
+        "The AI answer contradicted the rules or was incomplete, so it was rejected and is not shown.",
+    },
+  },
+  comparison: {
+    intro:
+      "Both modes use exactly the same data and the same base plan. It shows what AI adds and what it costs, including when it adds nothing.",
+    compare: "Compare modes",
+    modeA: "Mode A: without AI",
+    modeB: "Mode B: with AI",
+    modeBGenerated: "Mode B: AI generated",
+    onlyA: "Only mode A is shown.",
+    notAnalyzed: "Not run",
+    nothingShown: "Shows nothing",
+    nothingAdded: "Added nothing",
+    absent: "Not present in this data: {cases}.",
+    aspect: "Aspect",
+    summaryTitle: "Result of this run",
+    casesTitle: "Case by case",
+    rows: {
+      plan: "Base plan",
+      conflicts: "Conflict types",
+      alternatives: "Alternatives",
+      time: "Time",
+      cost: "Usage",
+      network: "Connection",
+      repeat: "If repeated",
+      risk: "Risk",
+    },
+    values: {
+      plan: "{days} workdays; {planned} ha planned; {pending} ha pending",
+      samePlan: "The same base plan",
+      detected: "{count} detected",
+      explained: "Interprets {count} of {total}; the rules detect them",
+      none: "Proposes none",
+      alternatives: "{count} recalculated by rules; {dropped} discarded",
+      underMs: "Under 1 ms in this browser",
+      noTokens: "No tokens",
+      tokens: "{tokens} tokens; attempts: {attempts}",
+      forecastOnly: "Only to update the forecast",
+      needsAi: "Required, with quota available",
+      identical: "Same result",
+      mayVary: "Text and alternatives may vary",
+      ruleRisk: "Predefined texts; assumed weights",
+      aiRisk: "The wording may contain errors",
+    },
+    cases: {
+      priority: "High-priority plot",
+      machinery: "Insufficient machinery",
+      transport: "Transport shortage",
+      reception: "Limited mill reception",
+      rain: "Rain forecast",
+      availability: "Availability change",
+      missing_data: "Incomplete data",
+    },
+    decision: {
+      title: "Grower's decision",
+      hint: "Recorded in this browser. It does not change plots, resources or the calculated plan.",
+      keepBase: "Keep the base plan",
+      hypothetical:
+        "Cannot be chosen: it assumes resources other than those registered. If they are real, update them in Resources.",
+      reason: "Reason",
+      reasonHint: "Do not type people's names or private data.",
+      register: "Record decision",
+      saved: "Decision recorded.",
+      history: "Recorded decisions",
+      withAi: "with AI analysis in view",
+      withoutAi: "without AI analysis",
+      metrics: "{days} workdays; {planned} ha planned; {pending} ha pending.",
+      clear: "Clear record",
+      clearQuestion: "Clear all decisions? This cannot be undone.",
     },
   },
   errors: {

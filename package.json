@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "evaluar:ia": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/evaluar-ia.mjs",
     "probar:gemini": "node --env-file=.env.local scripts/probar-gemini.mjs"
   },
   "dependencies": {

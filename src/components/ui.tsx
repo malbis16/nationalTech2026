@@ -1,9 +1,32 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Icon, type IconName } from "./icons";
 
+/** Encabezado común de las páginas. */
+export function PageHeader({
+  title,
+  description,
+  aside,
+}: {
+  title: string;
+  description?: ReactNode;
+  aside?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
+      <div className="mr-auto max-w-2xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+          {title}
+        </h1>
+        {description && <p className="mt-2 text-muted">{description}</p>}
+      </div>
+      {aside && <div className="flex flex-wrap items-center gap-2">{aside}</div>}
+    </div>
+  );
+}
+
 const BUTTON_STYLES = {
   primary: "bg-brand text-on-brand enabled:hover:bg-brand-hover",
-  secondary: "border border-control enabled:hover:bg-surface-strong",
+  secondary: "border border-control bg-transparent enabled:hover:bg-surface-strong",
   danger:
     "border border-danger text-danger enabled:hover:bg-danger enabled:hover:text-on-danger",
 };
@@ -16,7 +39,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={`min-h-11 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60 sm:min-h-10 ${BUTTON_STYLES[variant]} ${className}`}
+      className={`min-h-11 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60 sm:min-h-10 ${BUTTON_STYLES[variant]} ${className}`}
       {...props}
     />
   );
@@ -45,7 +68,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium ${BADGE_STYLES[tone]}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${BADGE_STYLES[tone]}`}
     >
       <Icon name={icon} className="size-3.5" />
       {children}
@@ -69,7 +92,7 @@ export function Notice({
   return (
     <div
       role="alert"
-      className={`flex gap-2 rounded-md border-l-4 px-3 py-2 text-sm ${box}`}
+      className={`flex gap-2 rounded-lg border px-4 py-3 text-sm ${box}`}
     >
       <Icon
         name={icon}
@@ -118,7 +141,7 @@ export function Field({
         id,
         "aria-invalid": Boolean(error),
         "aria-describedby": describedBy || undefined,
-        className: `mt-1 min-h-11 w-full rounded-md border bg-background px-3 py-2 ${
+        className: `mt-1 min-h-11 w-full rounded-lg border bg-surface px-3 py-2 ${
           error ? "border-2 border-danger" : "border-control"
         }`,
       })}

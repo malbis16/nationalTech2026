@@ -1,12 +1,29 @@
 export const es = {
   app: {
+    shortName: "Planificador de cosecha",
+    crop: "Caña de azúcar",
     title: "Planificador inteligente de cosecha de caña de azúcar",
     tagline: "De la información agrícola a las decisiones asistidas por IA.",
     disclaimer:
       "Herramienta de apoyo. La decisión final corresponde siempre al productor.",
   },
   language: { label: "Idioma" },
-  nav: { label: "Secciones", home: "Inicio", skip: "Ir al contenido" },
+  map: {
+    title: "Croquis de parcelas",
+    note: "Ubicación por coordenadas. El tamaño indica la superficie; la forma no es el lindero.",
+  },
+  nav: {
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    label: "Secciones",
+    home: "Inicio",
+    skip: "Ir al contenido",
+    groups: {
+      data: "Datos de campo",
+      decide: "Decisión",
+      analyze: "Análisis con IA",
+    },
+  },
   theme: {
     light: "Cambiar a modo claro",
     dark: "Cambiar a modo oscuro",
@@ -35,9 +52,19 @@ export const es = {
     loaded: "Escenario de demostración cargado. Sus datos son simulados.",
   },
   home: {
-    modulesTitle: "Módulos",
-    statusPending: "Pendiente",
-    statusAvailable: "Disponible",
+    question: "¿Qué parcela cosecho primero?",
+    welcome:
+      "Registra tus parcelas y equipos. Verás un orden de cosecha que muestra el porqué de cada puesto, con el clima de los próximos días.",
+    first: "Cosecha primero",
+    seePriorities: "Ver todas las prioridades",
+    week: "Tu semana",
+    weekSummary:
+      "{days} jornadas · {planned} ha programadas · {capacity} ha/jornada disponibles",
+    weekNote:
+      "Barras verdes: hectáreas programadas. Barras azules: mayor lluvia prevista entre las parcelas habilitadas.",
+    alert: "Alerta",
+    attention: "Requiere tu atención",
+    seePlan: "Ver el plan y sus {count} avisos",
   },
   modules: {
     plots: {
@@ -63,6 +90,10 @@ export const es = {
     assistant: {
       name: "Asistente IA",
       description: "Análisis de conflictos y comparación de escenarios.",
+    },
+    comparison: {
+      name: "Comparación",
+      description: "Modos sin IA y con IA sobre los mismos datos.",
     },
   },
   plots: {
@@ -187,6 +218,8 @@ export const es = {
     },
   },
   priorities: {
+    lead: "Qué parcela cosechar primero y por qué. Cada punto se puede comprobar.",
+    methodTitle: "Cómo se calcula",
     intro:
       "Puntaje de 0 a 100 para las parcelas habilitadas: lluvia próxima ({rain} puntos; {days} días, tope de {mm} mm ponderados por probabilidad), tiempo de espera ({wait}; tope de {cap} días) y cuánto cabe en una jornada ({fit}). Pesos y topes son supuestos del proyecto.",
     outOf: "de 100 puntos",
@@ -254,6 +287,150 @@ export const es = {
       rain_alert: "{plot}: alerta de lluvia en días programados ({dates}).",
       weather_unknown: "{plot}: clima sin dato en días programados ({dates}).",
       pending_area: "{plot}: quedan {ha} ha sin programar en 7 jornadas.",
+    },
+  },
+  assistant: {
+    intro:
+      "La IA explica el plan y propone alternativas. Las reglas comprueban sus afirmaciones principales y recalculan cada alternativa. Nada se aplica por sí solo: tú decides.",
+    privacy:
+      "Se envía a Gemini la información del plan sin los nombres registrados ni ubicaciones. En el plan gratuito de Gemini, Google usa lo enviado para mejorar sus productos y puede leerlo una persona. No escribas nombres de personas ni datos privados en la pregunta.",
+    presets: [
+      "¿Qué está limitando el plan?",
+      "¿Por qué este orden de parcelas?",
+      "¿Qué pasaría si hay menos transporte?",
+      "¿Qué datos faltan para decidir mejor?",
+    ],
+    question: "Pregunta",
+    questionHint: "{used} de {max} caracteres.",
+    questionTooLong: "La pregunta es demasiado larga. Acórtala un poco.",
+    analyze: "Analizar plan",
+    analyzing: "Analizando…",
+    loadingHint: "La IA puede tardar hasta un minuto.",
+    cached: "Misma consulta de esta sesión: se muestra la respuesta anterior.",
+    outdated:
+      "Los datos o el idioma cambiaron después de este análisis. Vuelve a analizar antes de decidir.",
+    outOfScope:
+      "El asistente solo responde sobre la planificación de esta cosecha.",
+    analysisTitle: "Análisis",
+    generated: "Generado por IA",
+    generatedHint:
+      "Se comprobaron elegibilidad, equipos y capacidades. La redacción puede contener errores: ante una diferencia, vale el dato calculado.",
+    unverifiedNumbers:
+      "Estas cifras del texto no aparecen en los datos enviados: {numbers}. No las uses sin comprobarlas.",
+    prioritiesTitle: "Prioridades explicadas",
+    conflictsTitle: "Conflictos interpretados",
+    interpretation: "Interpretación de la IA",
+    alternativesTitle: "Alternativas",
+    alternativesHint:
+      "La IA propone el cambio; las reglas calculan el resultado.",
+    noAlternatives: "No hay alternativas válidas para mostrar.",
+    dropped:
+      "Propuestas de la IA descartadas por no cumplir las reglas: {count}.",
+    hypothetical: "Hipotético",
+    calculated: "Calculado con reglas",
+    metric: "Indicador",
+    basePlan: "Plan base",
+    alternative: "Alternativa",
+    sameMetrics: "Estos indicadores no cambian frente al plan base.",
+    showPlan: "Ver jornadas de esta alternativa",
+    uncertaintiesTitle: "Qué no se sabe",
+    meta: "Modelo {model} · {seconds} s · {tokens} tokens · intentos: {attempts}",
+    metrics: {
+      workdays: "Jornadas",
+      lastDate: "Última jornada",
+      plannedHa: "Programada",
+      pendingHa: "Pendiente",
+      rainAlertDays: "Parcela-día con alerta de lluvia",
+    },
+    changes: {
+      plot_order: "Orden: {plots}",
+      skip_dates: "Sin trabajo: {dates}",
+      machine_unavailable: "Sin usar: {machine}",
+      transport_t_per_day: "Transporte supuesto: {tonnes} t/día",
+      reception_t_per_day: "Recepción supuesta: {tonnes} t/día",
+    },
+    fallback: "El plan calculado con reglas sigue disponible en",
+    errors: {
+      not_configured: "La clave de IA no está configurada en el servidor.",
+      invalid_request:
+        "La consulta no se pudo procesar. Revisa los datos registrados.",
+      too_many_requests: "Demasiadas consultas seguidas. Espera un minuto.",
+      quota: "Se agotó la cuota de la IA por ahora.",
+      unavailable: "La IA no está disponible en este momento.",
+      timeout: "La IA tardó demasiado en responder.",
+      network: "No se pudo conectar con el asistente.",
+      rejected:
+        "La respuesta de la IA contradecía las reglas o estaba incompleta y se rechazó, por lo que no se muestra.",
+    },
+  },
+  comparison: {
+    intro:
+      "Los dos modos usan exactamente los mismos datos y el mismo plan base. Se muestra qué agrega la IA y qué cuesta, también cuando no agrega nada.",
+    compare: "Comparar modos",
+    modeA: "Modo A: sin IA",
+    modeB: "Modo B: con IA",
+    modeBGenerated: "Modo B: generado por IA",
+    onlyA: "Se muestra solo el modo A.",
+    notAnalyzed: "Sin ejecutar",
+    nothingShown: "No muestra nada",
+    nothingAdded: "No agregó nada",
+    absent: "No se presentan en estos datos: {cases}.",
+    aspect: "Aspecto",
+    summaryTitle: "Resultado de esta ejecución",
+    casesTitle: "Caso por caso",
+    rows: {
+      plan: "Plan base",
+      conflicts: "Tipos de conflicto",
+      alternatives: "Alternativas",
+      time: "Tiempo",
+      cost: "Consumo",
+      network: "Conexión",
+      repeat: "Si se repite",
+      risk: "Riesgo",
+    },
+    values: {
+      plan: "{days} jornadas; {planned} ha programadas; {pending} ha pendientes",
+      samePlan: "El mismo plan base",
+      detected: "{count} detectados",
+      explained: "Interpreta {count} de {total}; los detectan las reglas",
+      none: "No propone",
+      alternatives: "{count} recalculadas por reglas; {dropped} descartadas",
+      underMs: "Menos de 1 ms en este navegador",
+      noTokens: "Sin tokens",
+      tokens: "{tokens} tokens; intentos: {attempts}",
+      forecastOnly: "Solo para actualizar el pronóstico",
+      needsAi: "Necesaria, con cuota disponible",
+      identical: "Mismo resultado",
+      mayVary: "El texto y las alternativas pueden variar",
+      ruleRisk: "Textos predefinidos; pesos supuestos",
+      aiRisk: "La redacción puede contener errores",
+    },
+    cases: {
+      priority: "Parcela con prioridad alta",
+      machinery: "Maquinaria insuficiente",
+      transport: "Falta de transporte",
+      reception: "Recepción limitada",
+      rain: "Pronóstico de lluvia",
+      availability: "Cambio de disponibilidad",
+      missing_data: "Datos incompletos",
+    },
+    decision: {
+      title: "Decisión del productor",
+      hint: "Queda registrada en este navegador. No cambia parcelas, recursos ni el plan calculado.",
+      keepBase: "Mantener el plan base",
+      hypothetical:
+        "No se puede elegir: supone recursos distintos de los registrados. Si son reales, actualízalos en Recursos.",
+      reason: "Motivo",
+      reasonHint: "No escribas nombres de personas ni datos privados.",
+      register: "Registrar decisión",
+      saved: "Decisión registrada.",
+      history: "Decisiones registradas",
+      withAi: "con análisis de IA a la vista",
+      withoutAi: "sin análisis de IA",
+      metrics:
+        "{days} jornadas; {planned} ha programadas; {pending} ha pendientes.",
+      clear: "Borrar registro",
+      clearQuestion: "¿Borrar todas las decisiones? No se puede deshacer.",
     },
   },
   errors: {

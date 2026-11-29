@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { Badge, Notice } from "@/components/ui";
 import type { Scenario } from "@/domain/models";
 import type { Plan, PlanDay } from "@/domain/planner";
@@ -43,12 +44,12 @@ function DayCard({
   ];
 
   return (
-    <li className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm">
+    <li className="space-y-3 panel p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h4 className="mr-auto font-semibold">
+        <h3 className="mr-auto font-semibold">
           {fill(t.planning.day, { number: index + 1 })} ·{" "}
           {formatDay(day.date, locale)}
-        </h4>
+        </h3>
         {day.limitedBy.map((limit) => (
           <Badge key={limit} tone="warning" icon="warning">
             {t.planning.limitedBy[limit]}
@@ -99,7 +100,7 @@ function DayCard({
         {totals.map(([label, value]) => (
           <div key={label}>
             <dt className="text-xs text-muted">{label}</dt>
-            <dd className="font-medium">{value}</dd>
+            <dd className="font-mono text-xs font-medium sm:text-sm">{value}</dd>
           </div>
         ))}
       </dl>
@@ -119,6 +120,7 @@ export function PlanView({
 }) {
   const { locale, t } = useLanguage();
   const n = (value: number) => formatNumber(value, locale);
+  const id = useId();
   const plannedHa = plan.days.reduce((sum, day) => sum + day.totalHa, 0);
   const pendingHa = plan.pending.reduce((sum, item) => sum + item.ha, 0);
 
@@ -132,20 +134,20 @@ export function PlanView({
         ].map(([label, value]) => (
           <div
             key={label}
-            className="rounded-lg border border-line bg-surface p-3 shadow-sm"
+            className="panel p-4"
           >
             <dt className="text-xs text-muted">{label}</dt>
-            <dd className="text-lg font-semibold">{value}</dd>
+            <dd className="mt-1 tabular-nums text-xl font-medium">{value}</dd>
           </div>
         ))}
       </dl>
 
       {plan.conflicts.length > 0 && (
-        <section aria-labelledby="conflicts-title" className="space-y-2">
-          <h3 id="conflicts-title" className="font-semibold">
+        <section aria-labelledby={`${id}-conflicts`} className="space-y-2">
+          <h2 id={`${id}-conflicts`} className="font-semibold">
             {t.planning.conflictsTitle}
-          </h3>
-          <ul className="list-disc space-y-1 rounded-md border-l-4 border-accent bg-warning-surface py-3 pr-3 pl-8 text-sm">
+          </h2>
+          <ul className="list-disc space-y-1 rounded-[0.875rem] border border-accent bg-warning-surface py-3 pr-3 pl-8 text-sm">
             {plan.conflicts.map((conflict) => (
               <li key={JSON.stringify(conflict)}>
                 {conflictText(conflict, scenario, t, locale)}
@@ -155,10 +157,10 @@ export function PlanView({
         </section>
       )}
 
-      <section aria-labelledby="days-title" className="space-y-3">
-        <h3 id="days-title" className="font-semibold">
+      <section aria-labelledby={`${id}-days`} className="space-y-3">
+        <h2 id={`${id}-days`} className="font-semibold">
           {t.planning.daysTitle}
-        </h3>
+        </h2>
         {plan.days.length === 0 ? (
           <p className="text-muted">{t.planning.noDays}</p>
         ) : (

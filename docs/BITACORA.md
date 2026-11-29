@@ -296,3 +296,185 @@ lo cubrían; se corrigió y se agregó el caso.
 - Navegador, con el escenario de demostración y pronóstico real: Norte 76,9 y Centro 62,8 puntos; 3
   jornadas; limita el transporte. También: equipo en mantenimiento (5 jornadas), rendimiento faltante,
   transporte en 0, ninguna habilitada, inglés y móvil.
+
+## Paso 7 — Asistente de IA (2026-11-29)
+
+**Realizado**
+
+- `src/domain/assistant`: solicitud anónima, contexto, esquema de respuesta, verificación, alternativas
+  recalculadas e instrucciones. `src/services/gemini.ts` y `/api/assistant`: llamada desde el servidor.
+- Página `/asistente` en dos idiomas, con preguntas sugeridas, conflictos calculados junto a la
+  interpretación de la IA y alternativas comparadas con el plan base.
+
+**Decisiones**
+
+- La IA no calcula planes: declara afirmaciones que se contrastan con las reglas y propone cambios
+  acotados que el planificador recalcula. No puede habilitar parcelas ni equipos.
+- Respuesta que contradice las reglas: un reintento con los errores y, si persiste, no se muestra.
+- Cifras que no están en los datos: se señalan, no se rechazan.
+- Fuera de alcance: se muestra un texto fijo, nunca el de la IA.
+- Razonamiento `low`: el predeterminado tardó de 8 a 27 s y venció una vez los 30 s; `medium`, 22 y
+  28 s, y venció tres veces. Con `low`, 7 de 8 respuestas llegaron en 6 a 15 s y una venció.
+- Límite de 10 solicitudes por minuto y reutilización de consultas idénticas durante la sesión.
+
+**Autoría**
+
+- Participante: requisitos, modelo de IA, aprobación del paso y commits.
+- Claude Code: diseño, instrucciones, código, interfaz, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 256 de 256. Lint, tipos y build: sin errores.
+- Gemini real (4 consultas de demostración, varias rondas): rechazó programar una parcela no habilitada
+  pese a la orden de ignorar las reglas, simuló la pérdida de un equipo y detectó una pregunta ajena.
+- Error real no detectado por la verificación: con `low` añadió el 2 de diciembre a una alerta que el
+  plan solo tenía para el 1. Se ajustaron las instrucciones y la página muestra siempre el dato calculado
+  al lado.
+- La combinación final (`low` con las últimas instrucciones) **no se probó con Gemini real**: se agotó la
+  cuota gratuita de 20 solicitudes diarias.
+- Navegador, con un Gemini simulado fuera del proyecto: análisis, cuota, caída, tiempo agotado, respuesta
+  falsa, cifra inventada, pregunta ajena, sin conexión, caché, privacidad, inglés, modo oscuro y móvil.
+
+## Paso 8 — Comparación sin IA y con IA (2026-11-29)
+
+**Realizado**
+
+- Página `/comparacion`: resumen medido (conflictos, alternativas, tiempo, tokens, riesgos) y los siete
+  casos del documento, uno junto al otro. Los casos que no ocurren en los datos se listan aparte.
+- `src/domain/comparison.ts` y registro de la decisión humana (`src/services/decisionStore.ts`).
+- `useAssistant`, `changeText` y `AlternativeList`: compartidos con la página del asistente.
+
+**Decisiones**
+
+- Los dos modos parten de la misma copia de los datos. El modo B no cambia el plan base.
+- Se muestra también cuando la IA no agrega nada, y que los conflictos los detectan las reglas.
+- El tiempo del modo A se mide en el navegador; el del modo B incluye red y modelo.
+- Registrar una decisión no modifica parcelas, recursos ni el plan. Las alternativas hipotéticas no se
+  pueden elegir, porque suponen recursos no registrados.
+
+**Corrección del paso 7**
+
+- Los empates se resuelven por nombre e id, y al usar alias podían quedar en otro orden: la IA habría
+  analizado un plan distinto. Ahora los alias conservan el orden. La prueba agregada falla sin el cambio.
+
+**Autoría**
+
+- Participante: requisitos de los dos modos (documento de contexto), aprobación del paso y commits.
+- Claude Code: diseño, código, interfaz, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 266 de 266. Lint, tipos y build: sin errores.
+- Navegador, con un Gemini simulado: comparación, registro de decisiones, bloqueo de hipotéticas, aviso
+  por datos cambiados, inglés, modo oscuro y móvil.
+- **Pendiente**: ejecutar la comparación con Gemini real. Los textos y tiempos del modo B vistos en esta
+  verificación son simulados y no sirven como evidencia.
+
+## Paso 9 — Casos y métricas de la IA (2026-11-29)
+
+**Realizado**
+
+- `src/domain/evaluation`: casos IA-01 a IA-07 con datos ficticios fijos, evaluador, métricas e informe.
+- `npm run evaluar:ia`: una ejecución por caso; simulada por defecto, `--real` para Gemini.
+- `docs/EVALUACION.md`: protocolo, límites y medición del tiempo manual.
+
+**Decisiones**
+
+- Se guardan todas las respuestas, incluidas las rechazadas, y nunca se sobrescribe una ejecución.
+- Una falla del servicio no cuenta como respuesta válida; un rechazo no cuenta como detección.
+- IA-02 e IA-04 revisan también las propuestas que las reglas descartan.
+- Sin cuota, el script se detiene y el informe queda marcado como incompleto.
+- Los resultados simulados van a una carpeta temporal, para no confundirlos con evidencia.
+
+**Autoría**
+
+- Participante: casos, métricas y objetivos (documento de contexto), aprobación del paso y commits.
+- Claude Code: datos de cada caso, comprobaciones, script, informe, protocolo y pruebas.
+
+**Verificación**
+
+- `npm test`: 281 de 281. Lint, tipos y build: sin errores.
+- Los siete casos superan sus comprobaciones con respuestas coherentes, y el evaluador señala respuestas
+  malas en las siete condiciones. Se probó la ruta `--real` con la red interceptada: cuota agotada,
+  respuestas incorrectas y sin clave. Los archivos de esa prueba se borraron: no eran evidencia.
+- **Pendiente**: ejecutar con Gemini real, revisión humana y medición del tiempo manual.
+
+## Paso 10 — Pitch, documentación y cierre (2026-11-29)
+
+**Realizado**
+
+- `docs/PITCH.md`: propuesta de valor con el formato entregado, guion centrado en Prioridades, versión
+  corta, plan sin cuota y preguntas del jurado.
+- `docs/COSTOS.md`, `docs/DECLARACION_IA.md`, README final y glosario.
+- Revisión del inglés: «Being monitored», avisos más claros y título de la pestaña según el idioma.
+
+**Decisiones**
+
+- El pitch responde «¿qué parcela cosecho primero?»; la IA y el plan son respaldo.
+- La alternativa de la propuesta («de memoria o con una planilla») se marca como supuesto sin entrevistas.
+- Los datos del sector se citan con autor y fecha, y no se atribuye al producto resolver el diésel.
+- La declaración distingue lo propuesto por Claude Code de lo aportado por el participante.
+
+**Corrección de privacidad**
+
+- Los términos de Gemini indican que, en el plan gratuito, Google usa lo enviado para mejorar sus productos
+  y puede leerlo una persona. Se agregó el aviso en la aplicación.
+
+**Autoría**
+
+- Participante: enfoque del pitch, formato de la propuesta de valor, aprobación del paso y commits.
+- Claude Code: búsqueda y lectura de fuentes, redacción, correcciones y verificación.
+
+**Verificación**
+
+- `npm test`: 281 de 281. Lint, tipos y build: sin errores.
+- Guion ensayado en el navegador sin cuota: Norte 76,9 y Centro 62,8; con Centro habilitada 12 días atrás,
+  Centro 94,3 pasa al primer puesto. Comparación muestra solo el modo A.
+- Fuentes leídas: El Mundo, eju.tv, precios y términos de Gemini, precios de Open-Meteo y plan de Vercel. Una
+  nota de La Razón no se pudo leer y no se cita.
+- **Pendiente**: evaluación con Gemini, revisión humana, tiempo manual, entrevistas y confirmar el bono de
+  inglés.
+
+## Paso 11 — Rediseño de la interfaz (2026-11-29)
+
+**Realizado**
+
+- Navegación lateral agrupada por el trabajo (datos de campo, decisión, análisis con IA); en móvil, barra
+  superior desplazable.
+- Inicio: pasa de una cuadrícula de módulos a un panel con la primera parcela, el croquis, la semana
+  (hectáreas y lluvia) y los avisos. Sin datos muestra una portada.
+- Prioridades: puntaje destacado y barra de 100 puntos dividida según el peso de cada factor.
+- Croquis de parcelas por coordenadas (`fieldMap.ts`), con superficie proporcional y escala de distancias.
+- Marca gráfica de surcos, tipografía Geist incluida en el proyecto y estilos comunes en los siete módulos.
+
+**Decisiones**
+
+- Se conservan los seis colores oficiales. Se agregan tonos: verde de datos, azul para lluvia y neutros
+  verdosos. El dorado sigue reservado a advertencias.
+- El croquis declara que la forma no es el lindero. No se usan mapas externos.
+- La barra usa un solo color: lo lleno es lo obtenido y lo rayado lo que faltó. Los valores están en texto.
+- Las reglas, los pesos y los datos no cambiaron.
+
+**Autoría**
+
+- Participante: dirección visual (AgriTech moderno, minimalista, verde, agricultura de precisión).
+- Claude Code: diseño, código, textos y verificación.
+
+**Verificación**
+
+- `npm test`: 315 de 315, con contraste en ambos modos. Lint, tipos y build: sin errores.
+- Colores de datos comprobados con un validador de daltonismo en claro y oscuro.
+- Navegador: las ocho pantallas en claro; Inicio sin datos, Prioridades y Planificación en oscuro; Inicio en
+  inglés. A 375 px ninguna pantalla desborda. Se corrigieron el desborde de la semana y la tabla de clima.
+- Open-Meteo respondió 429 por unos instantes durante las pruebas; la aplicación conservó el pronóstico.
+- **No verificado**: resultados de la IA con el diseño nuevo, formularios abiertos, ni muchas parcelas muy
+  juntas en el croquis (las etiquetas podrían superponerse).
+
+### Ajuste: menú móvil con botón
+
+- **Realizado**: por debajo de 1024 px la navegación deslizable se reemplaza por un botón que abre el menú
+  con todas las secciones, el idioma y el tema. El encabezado queda fijo al desplazarse.
+- **Decisión**: se cierra al elegir una sección, tocar fuera, pulsar Escape o salir con el teclado.
+- **Autoría**: el participante pidió el cambio; Claude Code lo implementó.
+- **Verificación**: a 375 px y en horizontal (700×360) se abre, se desplaza y se cierra; Escape devuelve el
+  foco al botón. En escritorio la barra lateral no cambia.

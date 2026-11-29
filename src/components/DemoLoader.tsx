@@ -28,7 +28,7 @@ export function DemoLoader({
 
   if (confirming) {
     return (
-      <div className="w-full rounded border border-line bg-surface p-3">
+      <div className="w-full panel p-4 text-foreground">
         <p className="mb-2 text-sm">{t.demo.replaceWarning}</p>
         <div className="flex gap-2">
           <Button variant="danger" onClick={load}>

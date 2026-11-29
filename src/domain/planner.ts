@@ -132,6 +132,8 @@ export function buildPlan(
   ranked: RankedPlot[],
   forecasts: ForecastsByPlot,
   startDate: string,
+  /** Días en los que no se trabaja (escenarios alternativos). */
+  skipDates: readonly string[] = [],
 ): Plan {
   const { transportTPerDay, millReceptionTPerDay } = scenario.logistics;
   const limits: [LimitName, number][] = [];
@@ -159,6 +161,7 @@ export function buildPlan(
   const queue = newQueue();
   const days: PlanDay[] = [];
   for (let offset = 0; offset < PLAN_DAYS; offset++) {
+    if (skipDates.includes(addDays(startDate, offset))) continue;
     const { assignments, limited } = allocateDay(queue, machines, limitT);
     if (assignments.length === 0) break;
     days.push({

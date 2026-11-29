@@ -72,11 +72,11 @@ export function MachineForm({
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="machine-form-title"
-      className="space-y-4 rounded-lg border border-line bg-surface p-4 shadow-sm"
+      className="space-y-4 panel p-5"
     >
-      <h4 id="machine-form-title" className="font-semibold">
+      <h3 id="machine-form-title" className="font-semibold">
         {machine ? t.resources.editTitle : t.resources.addTitle}
-      </h4>
+      </h3>
       <div className="grid gap-4 sm:grid-cols-3">
         <TextField
           id="machine-name"

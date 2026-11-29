@@ -7,7 +7,7 @@ import { LogisticsPanel } from "@/components/resources/LogisticsPanel";
 import { MachineCard } from "@/components/resources/MachineCard";
 import { MachineForm } from "@/components/resources/MachineForm";
 import { StorageNotices } from "@/components/StorageNotices";
-import { Button } from "@/components/ui";
+import { Button, PageHeader } from "@/components/ui";
 import type { Machine } from "@/domain/models";
 import {
   harvestCapacity,
@@ -60,15 +60,18 @@ export default function ResourcesPage() {
   }
 
   return (
-    <section aria-labelledby="resources-title" className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="resources-title" className="mr-auto text-lg font-semibold">
-          {t.modules.resources.name}
-        </h2>
-        {isEmptyScenario(scenario) && (
-          <DemoLoader scenario={scenario} onLoaded={() => setMessage("demo")} />
-        )}
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title={t.modules.resources.name}
+        description={t.modules.resources.description}
+        aside={
+          <>
+            {isEmptyScenario(scenario) && (
+              <DemoLoader scenario={scenario} onLoaded={() => setMessage("demo")} />
+            )}
+          </>
+        }
+      />
 
       <StorageNotices state={state} />
       <p
@@ -87,9 +90,9 @@ export default function ResourcesPage() {
           {tiles.map(({ label, value, warning }) => (
             <div
               key={label}
-              className={`rounded-lg border p-3 shadow-sm ${
+              className={`rounded-[0.875rem] border p-4 ${
                 warning
-                  ? "border-l-4 border-accent bg-warning-surface"
+                  ? "border-accent bg-warning-surface"
                   : "border-line bg-surface"
               }`}
             >
@@ -97,7 +100,7 @@ export default function ResourcesPage() {
                 {warning && <Icon name="warning" className="size-3.5" />}
                 {label}
               </dt>
-              <dd className="text-lg font-semibold">{value}</dd>
+              <dd className="mt-1 tabular-nums text-xl font-medium">{value}</dd>
             </div>
           ))}
         </dl>
@@ -106,9 +109,9 @@ export default function ResourcesPage() {
 
       <section aria-labelledby="machines-title" className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 id="machines-title" className="mr-auto font-semibold">
+          <h2 id="machines-title" className="mr-auto font-semibold">
             {t.resources.machinesTitle}
-          </h3>
+          </h2>
           <Button variant="primary" onClick={() => edit(null)}>
             {t.resources.add}
           </Button>

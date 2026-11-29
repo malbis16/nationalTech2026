@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { StorageNotices } from "@/components/StorageNotices";
-import { Button } from "@/components/ui";
+import { Button, PageHeader } from "@/components/ui";
 import { ForecastCard } from "@/components/weather/ForecastCard";
 import { forecastKey, RAIN_ALERT } from "@/domain/weather";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -30,21 +30,24 @@ export default function WeatherPage() {
   );
 
   return (
-    <section aria-labelledby="weather-title" className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="weather-title" className="mr-auto text-lg font-semibold">
-          {t.modules.weather.name}
-        </h2>
-        {plots.length > 0 && (
-          <Button
-            variant="primary"
-            disabled={loading}
-            onClick={() => refreshForecasts(scenario, true)}
-          >
-            {loading ? t.weather.updating : t.weather.refresh}
-          </Button>
-        )}
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title={t.modules.weather.name}
+        description={t.weather.intro}
+        aside={
+          <>
+            {plots.length > 0 && (
+              <Button
+                variant="primary"
+                disabled={loading}
+                onClick={() => refreshForecasts(scenario, true)}
+              >
+                {loading ? t.weather.updating : t.weather.refresh}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       <StorageNotices state={state} />
 
@@ -58,12 +61,11 @@ export default function WeatherPage() {
       ) : (
         <>
           <p className="text-sm text-muted">
-            {t.weather.intro}{" "}
             {t.weather.alertRule
               .replace("{mm}", String(RAIN_ALERT.precipitationMm))
               .replace("{pct}", String(RAIN_ALERT.probabilityPct))}
           </p>
-          <ul className="grid gap-4 lg:grid-cols-2">
+          <ul className="grid gap-4 min-[1400px]:grid-cols-2">
             {plots.map((plot) => (
               <ForecastCard
                 key={plot.id}
