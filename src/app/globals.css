@@ -125,6 +125,127 @@
   );
 }
 
+@utility crop-rows {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--surface) 45%, transparent) 9px 11px
+  );
+}
+
+/* Mapa: la imagen satelital es igual en ambos modos, y sus controles también */
+.leaflet-container.satellite {
+  background: var(--header);
+  font-family: var(--font-sans);
+}
+
+.satellite .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  background: var(--header);
+  border-color: var(--header-hover);
+  color: var(--header-strong);
+}
+
+.satellite .leaflet-bar a:hover {
+  background: var(--header-hover);
+}
+
+.satellite .leaflet-tile-pane {
+  filter: brightness(1.35) saturate(1.1);
+}
+
+.leaflet-container.satellite .leaflet-control-attribution,
+.satellite .leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--header) 85%, transparent);
+  border-color: var(--header-muted);
+  color: var(--header-strong);
+  text-shadow: none;
+}
+
+.leaflet-container.satellite .leaflet-control-attribution a {
+  color: var(--header-foreground);
+}
+
+.map-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  transform: translate(-22px, -50%);
+}
+
+.map-pin-mark {
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 3px solid var(--header-strong);
+  border-radius: 50%;
+  background: var(--header);
+  color: var(--header-strong);
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+
+.map-pin-first .map-pin-mark {
+  background: var(--header-strong);
+  color: var(--header);
+}
+
+.map-pin-idle .map-pin-mark {
+  width: 20px;
+  height: 20px;
+  margin: 0 12px;
+  border-color: var(--header-muted);
+}
+
+/* Elegida: el rótulo sube para no tapar la parcela */
+.map-pin-selected {
+  transform: translate(-22px, calc(-50% - 68px));
+}
+
+@media (width < 40rem) {
+  .satellite .leaflet-control-scale {
+    display: none;
+  }
+}
+
+.map-pin-selected .map-pin-mark {
+  outline: 3px solid var(--header-strong);
+  outline-offset: 3px;
+}
+
+.map-pin-label {
+  display: flex;
+  flex-direction: column;
+  max-width: 150px;
+  margin-left: -10px;
+  padding: 4px 12px 4px 18px;
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--header) 90%, transparent);
+  color: var(--header-strong);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.map-pin-idle .map-pin-label {
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
+.map-pin-label strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Portada: marca el color de foco; los surcos se dibujan en Brand.tsx */
 @utility field-cover {
   background-color: var(--header);

@@ -11,7 +11,14 @@ export const en: Dictionary = {
   },
   language: { label: "Language" },
   map: {
-    title: "Plot sketch",
+    title: "Plot map",
+    points: "points",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    showAll: "Show all plots",
+    offline: "No satellite image: showing a sketch.",
+    satelliteNote:
+      "Satellite image from 2024, not the current state. The square shows area to scale, not the boundary.",
     note: "Placed by coordinates. Size shows area; the shape is not the boundary.",
   },
   nav: {
@@ -215,7 +222,19 @@ export const en: Dictionary = {
     },
   },
   priorities: {
-    lead: "Which plot to harvest first, and why. Every point can be checked.",
+    lead: "Select a plot to see it from the satellite and understand its position.",
+    plot: "Plot",
+    notCompeting: "Not competing",
+    whyTitle: "Why is {name} in position {position}?",
+    sum: "{rain} for rain + {wait} for waiting + {fit} for size = {score} points.",
+    adds: "Adds to the score",
+    ofArea: "of {value} ha in one workday",
+    oneDay: "1 day",
+    why: {
+      rain: "Forecast rain times its probability. The more is coming, the more urgent it is.",
+      wait: "The longer it has been cleared, the more urgent it is.",
+      fit: "The more that fits in one workday, the better it ranks.",
+    },
     methodTitle: "How it is calculated",
     intro:
       "Score from 0 to 100 for plots cleared for harvest: upcoming rain ({rain} points; {days} days, capped at {mm} mm weighted by probability), waiting time ({wait}; capped at {cap} days) and how much fits in one workday ({fit}). Weights and caps are project assumptions.",

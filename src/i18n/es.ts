@@ -9,7 +9,14 @@ export const es = {
   },
   language: { label: "Idioma" },
   map: {
-    title: "Croquis de parcelas",
+    title: "Mapa de parcelas",
+    points: "puntos",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    showAll: "Ver todas las parcelas",
+    offline: "Sin imagen satelital: se muestra un croquis.",
+    satelliteNote:
+      "Imagen satelital de 2024, no es el estado actual. El cuadro muestra la superficie a escala, no el lindero.",
     note: "Ubicación por coordenadas. El tamaño indica la superficie; la forma no es el lindero.",
   },
   nav: {
@@ -218,7 +225,19 @@ export const es = {
     },
   },
   priorities: {
-    lead: "Qué parcela cosechar primero y por qué. Cada punto se puede comprobar.",
+    lead: "Toca una parcela para verla desde el satélite y entender su puesto.",
+    plot: "Parcela",
+    notCompeting: "No compite",
+    whyTitle: "¿Por qué {name} va en el puesto {position}?",
+    sum: "{rain} por lluvia + {wait} por espera + {fit} por tamaño = {score} puntos.",
+    adds: "Suma al puntaje",
+    ofArea: "de {value} ha en una jornada",
+    oneDay: "1 día",
+    why: {
+      rain: "Lluvia prevista por su probabilidad. Cuanta más se acerca, más urge.",
+      wait: "Cuanto más tiempo lleva habilitada, más urge.",
+      fit: "Cuanto más cabe en una jornada, mejor puesto.",
+    },
     methodTitle: "Cómo se calcula",
     intro:
       "Puntaje de 0 a 100 para las parcelas habilitadas: lluvia próxima ({rain} puntos; {days} días, tope de {mm} mm ponderados por probabilidad), tiempo de espera ({wait}; tope de {cap} días) y cuánto cabe en una jornada ({fit}). Pesos y topes son supuestos del proyecto.",

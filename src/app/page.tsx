@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { FurrowField } from "@/components/Brand";
 import { DemoLoader } from "@/components/DemoLoader";
-import { FieldMap } from "@/components/field/FieldMap";
+import { SatelliteMap } from "@/components/field/SatelliteMap";
 import { ScoreMeter } from "@/components/field/ScoreMeter";
 import { WeekStrip } from "@/components/field/WeekStrip";
 import { Icon } from "@/components/icons";
@@ -21,6 +22,7 @@ const MAX_CONFLICTS = 4;
 export default function HomePage() {
   const { locale, t } = useLanguage();
   const planning = usePlanning();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   if (!planning) return <p>{t.common.loading}</p>;
   const { scenario, ranking, plan, forecasts, today } = planning;
@@ -138,11 +140,12 @@ export default function HomePage() {
             </p>
           </div>
         )}
-        <FieldMap
+        <SatelliteMap
           plots={scenario.plots}
-          positions={Object.fromEntries(
-            ranking.ranked.map((item, i) => [item.plot.id, i + 1]),
-          )}
+          ranked={ranking.ranked}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          className="h-80 xl:h-96"
         />
       </div>
 

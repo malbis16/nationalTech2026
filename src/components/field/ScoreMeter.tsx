@@ -24,6 +24,7 @@ export function ScoreMeter({
   function measure(name: FactorName) {
     const { value } = factors[name];
     if (value === null) return t.common.unknown;
+    if (name === "wait" && value === 1) return t.priorities.oneDay;
     return fill(t.priorities.values[name], {
       value: n(
         name === "fit" ? Math.round(value * 100) : Math.round(value * 10) / 10,

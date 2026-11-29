@@ -478,3 +478,34 @@ lo cubrían; se corrigió y se agregó el caso.
 - **Autoría**: el participante pidió el cambio; Claude Code lo implementó.
 - **Verificación**: a 375 px y en horizontal (700×360) se abre, se desplaza y se cierra; Escape devuelve el
   foco al botón. En escritorio la barra lateral no cambia.
+
+## Paso 12 — Prioridades visual con mapa satelital (2026-11-29)
+
+**Realizado**
+
+- Mapa satelital interactivo (Leaflet, BSD-2) en Prioridades, Inicio y Parcelas: puesto y puntaje sobre cada
+  parcela, acercamiento al elegirla y cuadro con la superficie a escala.
+- Prioridades: lista seleccionable y tres tarjetas dibujadas (lluvia por día, días de espera y parte de la
+  parcela que cabe en una jornada), con la suma que forma el puntaje. Desglose de todas en una tabla.
+
+**Decisiones**
+
+- Imagen EOxCloudless 2024 (Sentinel-2, 10 m): no pide clave. CC BY-NC-SA 4.0, uso no comercial; un producto
+  comercial necesita licencia. Se aclara el brillo solo para la vista.
+- La imagen es de 2024 y el cuadro no es el lindero: ambos avisos están bajo el mapa.
+- Sin imágenes se muestra el croquis anterior.
+- Las coordenadas ficticias se movieron unos cientos de metros para quedar sobre cultivos. Redondeadas a dos
+  decimales son las mismas, así que no cambian el pronóstico ni los puntajes.
+- La fórmula no cambió.
+
+**Autoría**
+
+- Participante: pidió un mapa más realista y una explicación más visual para el jurado.
+- Claude Code: elección de la fuente, diseño, código y verificación.
+
+**Verificación**
+
+- `npm test`: 316 de 316. Lint, tipos y build: sin errores.
+- Navegador: Prioridades en claro y oscuro, a 375 y 1440 px, en español e inglés; mapa en Inicio y Parcelas;
+  selección desde la lista y el mapa; croquis al bloquear las imágenes. Norte 76,9 y Centro 62,8.
+- **No verificado**: los gestos táctiles en un teléfono real ni la disponibilidad del servicio en la sede.

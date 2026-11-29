@@ -5,6 +5,7 @@ Precios en USD consultados el 29/11/2026. Pueden cambiar.
 | Servicio | Hoy, en la hackathon | Para uso real |
 |---|---|---|
 | Gemini 3.6 Flash | Gratis; 20 solicitudes diarias observadas | Por 1 M de tokens: entrada 0,75 y salida 3,75 hasta el 31/12/2026; 1,50 y 7,50 desde el 1/1/2027. La salida incluye el razonamiento ([fuente](https://ai.google.dev/gemini-api/docs/pricing)) |
+| Imagen satelital (EOxCloudless) | Gratis, uso no comercial (CC BY-NC-SA 4.0); sin garantía de servicio | Requiere licencia comercial de EOX; no se averiguó el precio ([fuente](https://cloudless.eox.at/documentation/license)) |
 | Open-Meteo | Gratis, uso no comercial, 10 000 consultas diarias | Requiere plan comercial; su página no publica el precio ([fuente](https://open-meteo.com/en/pricing)) |
 | Alojamiento | Local | Por definir. Referencia: Vercel Pro, 20 por desarrollador y mes ([fuente](https://vercel.com/docs/plans/hobby)) |
 | Datos | Navegador del usuario, sin servidor | Una base de datos, si se comparten entre equipos: sin estimar |
