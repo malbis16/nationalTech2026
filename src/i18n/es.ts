@@ -256,6 +256,80 @@ export const es = {
       pending_area: "{plot}: quedan {ha} ha sin programar en 7 jornadas.",
     },
   },
+  assistant: {
+    intro:
+      "La IA explica el plan y propone alternativas. Las reglas comprueban sus afirmaciones principales y recalculan cada alternativa. Nada se aplica por sí solo: tú decides.",
+    privacy:
+      "Se envía a Gemini la información del plan sin nombres ni ubicaciones. No escribas nombres de personas ni datos privados en la pregunta.",
+    presets: [
+      "¿Qué está limitando el plan?",
+      "¿Por qué este orden de parcelas?",
+      "¿Qué pasaría si hay menos transporte?",
+      "¿Qué datos faltan para decidir mejor?",
+    ],
+    question: "Pregunta",
+    questionHint: "{used} de {max} caracteres.",
+    questionTooLong: "La pregunta es demasiado larga. Acórtala un poco.",
+    analyze: "Analizar plan",
+    analyzing: "Analizando…",
+    loadingHint: "La IA puede tardar hasta un minuto.",
+    cached: "Misma consulta de esta sesión: se muestra la respuesta anterior.",
+    outdated:
+      "Los datos o el idioma cambiaron después de este análisis. Vuelve a analizar antes de decidir.",
+    outOfScope:
+      "El asistente solo responde sobre la planificación de esta cosecha.",
+    analysisTitle: "Análisis",
+    generated: "Generado por IA",
+    generatedHint:
+      "Se comprobaron elegibilidad, equipos y capacidades. La redacción puede contener errores: ante una diferencia, vale el dato calculado.",
+    unverifiedNumbers:
+      "Estas cifras del texto no aparecen en los datos enviados: {numbers}. No las uses sin comprobarlas.",
+    prioritiesTitle: "Prioridades explicadas",
+    conflictsTitle: "Conflictos interpretados",
+    interpretation: "Interpretación de la IA",
+    alternativesTitle: "Alternativas",
+    alternativesHint:
+      "La IA propone el cambio; las reglas calculan el resultado.",
+    noAlternatives: "No hay alternativas válidas para mostrar.",
+    dropped:
+      "Propuestas de la IA descartadas por no cumplir las reglas: {count}.",
+    hypothetical: "Hipotético",
+    calculated: "Calculado con reglas",
+    metric: "Indicador",
+    basePlan: "Plan base",
+    alternative: "Alternativa",
+    sameMetrics: "Estos indicadores no cambian frente al plan base.",
+    showPlan: "Ver jornadas de esta alternativa",
+    uncertaintiesTitle: "Qué no se sabe",
+    meta: "Modelo {model} · {seconds} s · {tokens} tokens · intentos: {attempts}",
+    metrics: {
+      workdays: "Jornadas",
+      lastDate: "Última jornada",
+      plannedHa: "Programada",
+      pendingHa: "Pendiente",
+      rainAlertDays: "Parcela-día con alerta de lluvia",
+    },
+    changes: {
+      plot_order: "Orden: {plots}",
+      skip_dates: "Sin trabajo: {dates}",
+      machine_unavailable: "Sin usar: {machine}",
+      transport_t_per_day: "Transporte supuesto: {tonnes} t/día",
+      reception_t_per_day: "Recepción supuesta: {tonnes} t/día",
+    },
+    fallback: "El plan calculado con reglas sigue disponible en",
+    errors: {
+      not_configured: "La clave de IA no está configurada en el servidor.",
+      invalid_request:
+        "La consulta no se pudo procesar. Revisa los datos registrados.",
+      too_many_requests: "Demasiadas consultas seguidas. Espera un minuto.",
+      quota: "Se agotó la cuota de la IA por ahora.",
+      unavailable: "La IA no está disponible en este momento.",
+      timeout: "La IA tardó demasiado en responder.",
+      network: "No se pudo conectar con el asistente.",
+      rejected:
+        "La respuesta de la IA contradecía las reglas o estaba incompleta y se rechazó. No se muestra.",
+    },
+  },
   errors: {
     unknown: "Revisa este valor.",
     summary: "Revisa los campos marcados.",

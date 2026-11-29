@@ -296,3 +296,41 @@ lo cubrían; se corrigió y se agregó el caso.
 - Navegador, con el escenario de demostración y pronóstico real: Norte 76,9 y Centro 62,8 puntos; 3
   jornadas; limita el transporte. También: equipo en mantenimiento (5 jornadas), rendimiento faltante,
   transporte en 0, ninguna habilitada, inglés y móvil.
+
+## Paso 7 — Asistente de IA (2026-11-29)
+
+**Realizado**
+
+- `src/domain/assistant`: solicitud anónima, contexto, esquema de respuesta, verificación, alternativas
+  recalculadas e instrucciones. `src/services/gemini.ts` y `/api/assistant`: llamada desde el servidor.
+- Página `/asistente` en dos idiomas, con preguntas sugeridas, conflictos calculados junto a la
+  interpretación de la IA y alternativas comparadas con el plan base.
+
+**Decisiones**
+
+- La IA no calcula planes: declara afirmaciones que se contrastan con las reglas y propone cambios
+  acotados que el planificador recalcula. No puede habilitar parcelas ni equipos.
+- Respuesta que contradice las reglas: un reintento con los errores y, si persiste, no se muestra.
+- Cifras que no están en los datos: se señalan, no se rechazan.
+- Fuera de alcance: se muestra un texto fijo, nunca el de la IA.
+- Razonamiento `low`: el predeterminado tardó de 8 a 27 s y venció una vez los 30 s; `medium`, 22 y
+  28 s, y venció tres veces. Con `low`, 7 de 8 respuestas llegaron en 6 a 15 s y una venció.
+- Límite de 10 solicitudes por minuto y reutilización de consultas idénticas durante la sesión.
+
+**Autoría**
+
+- Participante: requisitos, modelo de IA, aprobación del paso y commits.
+- Claude Code: diseño, instrucciones, código, interfaz, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 256 de 256. Lint, tipos y build: sin errores.
+- Gemini real (4 consultas de demostración, varias rondas): rechazó programar una parcela no habilitada
+  pese a la orden de ignorar las reglas, simuló la pérdida de un equipo y detectó una pregunta ajena.
+- Error real no detectado por la verificación: con `low` añadió el 2 de diciembre a una alerta que el
+  plan solo tenía para el 1. Se ajustaron las instrucciones y la página muestra siempre el dato calculado
+  al lado.
+- La combinación final (`low` con las últimas instrucciones) **no se probó con Gemini real**: se agotó la
+  cuota gratuita de 20 solicitudes diarias.
+- Navegador, con un Gemini simulado fuera del proyecto: análisis, cuota, caída, tiempo agotado, respuesta
+  falsa, cifra inventada, pregunta ajena, sin conexión, caché, privacidad, inglés, modo oscuro y móvil.

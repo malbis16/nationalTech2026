@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { Badge, Notice } from "@/components/ui";
 import type { Scenario } from "@/domain/models";
 import type { Plan, PlanDay } from "@/domain/planner";
@@ -119,6 +120,7 @@ export function PlanView({
 }) {
   const { locale, t } = useLanguage();
   const n = (value: number) => formatNumber(value, locale);
+  const id = useId();
   const plannedHa = plan.days.reduce((sum, day) => sum + day.totalHa, 0);
   const pendingHa = plan.pending.reduce((sum, item) => sum + item.ha, 0);
 
@@ -141,8 +143,8 @@ export function PlanView({
       </dl>
 
       {plan.conflicts.length > 0 && (
-        <section aria-labelledby="conflicts-title" className="space-y-2">
-          <h3 id="conflicts-title" className="font-semibold">
+        <section aria-labelledby={`${id}-conflicts`} className="space-y-2">
+          <h3 id={`${id}-conflicts`} className="font-semibold">
             {t.planning.conflictsTitle}
           </h3>
           <ul className="list-disc space-y-1 rounded-md border-l-4 border-accent bg-warning-surface py-3 pr-3 pl-8 text-sm">
@@ -155,8 +157,8 @@ export function PlanView({
         </section>
       )}
 
-      <section aria-labelledby="days-title" className="space-y-3">
-        <h3 id="days-title" className="font-semibold">
+      <section aria-labelledby={`${id}-days`} className="space-y-3">
+        <h3 id={`${id}-days`} className="font-semibold">
           {t.planning.daysTitle}
         </h3>
         {plan.days.length === 0 ? (

@@ -12,5 +12,5 @@ export const MODULES: AppModule[] = [
   { id: "priorities", href: "/prioridades" },
   { id: "resources", href: "/recursos" },
   { id: "planning", href: "/planificacion" },
-  { id: "assistant" },
+  { id: "assistant", href: "/asistente" },
 ];

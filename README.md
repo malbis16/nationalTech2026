@@ -23,11 +23,11 @@ La clave de IA se configura copiando `.env.example` como `.env.local`, que no se
 
 | Carpeta | Contenido | Estado |
 |---|---|---|
-| `src/app` | Páginas y, más adelante, rutas de servidor | Iniciada |
+| `src/app` | Páginas y ruta de servidor del asistente | Iniciada |
 | `src/components` | Componentes de interfaz | Iniciada |
 | `src/i18n` | Textos en español e inglés | Iniciada |
-| `src/domain` | Modelos, reglas, prioridades y planificador, sin dependencias de interfaz | Iniciada |
-| `src/services` | Persistencia local y Open-Meteo; más adelante, proveedor de IA | Iniciada |
+| `src/domain` | Modelos, reglas, prioridades, planificador y verificación de la IA, sin dependencias de interfaz | Iniciada |
+| `src/services` | Persistencia local, Open-Meteo y Gemini | Iniciada |
 | `docs` | Bitácora y documentación | Iniciada |
 
 ## Principio de diseño
@@ -38,3 +38,16 @@ Las reglas calculan, asignan y validan. La IA interpreta, compara y explica. El 
 
 Pronóstico meteorológico: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Se envían solo
 coordenadas redondeadas a dos decimales, nunca nombres.
+
+## Asistente de IA
+
+Usa Gemini (`gemini-3.6-flash`) solo desde el servidor. Las parcelas y cosechadoras se envían como P1, M1…,
+sin nombres ni coordenadas; la pregunta se envía con los nombres registrados reemplazados.
+
+1. Las reglas calculan prioridades, plan y conflictos.
+2. La IA los explica, declara afirmaciones comprobables y propone cambios acotados.
+3. Las reglas comprueban esas afirmaciones (si fallan, un reintento y luego rechazo) y recalculan cada
+   alternativa. Se descartan las que no cumplen y se señalan las cifras que no están en los datos.
+
+Límites: la redacción libre puede contener errores que esta verificación no detecta, y el plan gratuito
+admitió solo 20 solicitudes diarias con este modelo (29/11/2026). Sin IA, el plan sigue disponible.
