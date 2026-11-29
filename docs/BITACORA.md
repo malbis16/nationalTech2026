@@ -59,3 +59,33 @@ número correcto no garantizan que el texto sea correcto: hay que validar tambi�
 
 - Participante: obtención y configuración de la clave.
 - Claude Code: script, ejecución y registro.
+
+## Paso 2 — Modelos, validación y escenario de demostración (2026-11-29)
+
+**Realizado**
+
+- `src/domain/models.ts`: parcela, cosechadora, escenario y pronóstico, con validación Zod.
+- `src/domain/demoScenario.ts`: escenario y pronóstico ficticios, marcados como simulados.
+- Pruebas con Vitest en `src/domain/models.test.ts` (`npm test`).
+
+**Decisiones**
+
+- Modelo de IA principal aprobado: `gemini-3.6-flash`.
+- Cada parcela y cosechadora indica su origen: ingresado por el usuario o simulado.
+- Un dato meteorológico faltante es `null`, nunca cero: «no se sabe» no equivale a «no llueve».
+- Los errores de validación son códigos, para mostrarlos en español o inglés.
+- Se agregó `readySince` (fecha en que la parcela quedó lista), opcional. No está en el documento de
+  contexto; se propone como posible factor de prioridad.
+- Superficies, estados y capacidades son las del documento. Coordenadas, fechas y clima de la
+  demostración son inventados.
+- Vitest exige tipos de Node 22 o superior; se pasó `@types/node` de 20 a 24, la versión en uso.
+
+**Autoría**
+
+- Participante: ejemplo del escenario (documento de contexto), aprobación del paso y del modelo, y
+  commits.
+- Claude Code: modelos, validaciones, campo `readySince`, datos ficticios restantes y pruebas.
+
+**Verificación**
+
+- `npm test`: 31 de 31 pruebas. Lint, tipos y build: sin errores.

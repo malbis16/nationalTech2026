@@ -8,16 +8,16 @@ reglas determinista con un asistente de IA.
 
 ## Ejecutar
 
-Requiere Node.js 20.9 o superior.
+Requiere Node.js 24 (22.12 o superior también cumple los requisitos de las dependencias).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abrir http://localhost:3000. Otros comandos: `npm run lint`, `npm run build`.
+Abrir http://localhost:3000. Otros comandos: `npm test`, `npm run lint`, `npm run build`.
 
-La clave de IA se configurará copiando `.env.example` como `.env.local`, que no se sube a git.
+La clave de IA se configura copiando `.env.example` como `.env.local`, que no se sube a git.
 
 ## Estructura
 
@@ -26,7 +26,7 @@ La clave de IA se configurará copiando `.env.example` como `.env.local`, que no
 | `src/app` | Páginas y, más adelante, rutas de servidor | Iniciada |
 | `src/components` | Componentes de interfaz | Iniciada |
 | `src/i18n` | Textos en español e inglés | Iniciada |
-| `src/domain` | Modelos, reglas, prioridades y planificador, sin dependencias de interfaz | Prevista |
+| `src/domain` | Modelos, reglas, prioridades y planificador, sin dependencias de interfaz | Iniciada |
 | `src/services` | Open-Meteo, proveedor de IA y persistencia local | Prevista |
 | `docs` | Bitácora y documentación | Iniciada |
 
