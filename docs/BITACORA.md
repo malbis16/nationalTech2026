@@ -469,3 +469,12 @@ lo cubrían; se corrigió y se agregó el caso.
 - Open-Meteo respondió 429 por unos instantes durante las pruebas; la aplicación conservó el pronóstico.
 - **No verificado**: resultados de la IA con el diseño nuevo, formularios abiertos, ni muchas parcelas muy
   juntas en el croquis (las etiquetas podrían superponerse).
+
+### Ajuste: menú móvil con botón
+
+- **Realizado**: por debajo de 1024 px la navegación deslizable se reemplaza por un botón que abre el menú
+  con todas las secciones, el idioma y el tema. El encabezado queda fijo al desplazarse.
+- **Decisión**: se cierra al elegir una sección, tocar fuera, pulsar Escape o salir con el teclado.
+- **Autoría**: el participante pidió el cambio; Claude Code lo implementó.
+- **Verificación**: a 375 px y en horizontal (700×360) se abre, se desplaza y se cierra; Escape devuelve el
+  foco al botón. En escritorio la barra lateral no cambia.

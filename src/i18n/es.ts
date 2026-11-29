@@ -12,7 +12,18 @@ export const es = {
     title: "Croquis de parcelas",
     note: "Ubicación por coordenadas. El tamaño indica la superficie; la forma no es el lindero.",
   },
-  nav: { label: "Secciones", home: "Inicio", skip: "Ir al contenido", groups: { data: "Datos de campo", decide: "Decisión", analyze: "Análisis con IA" } },
+  nav: {
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    label: "Secciones",
+    home: "Inicio",
+    skip: "Ir al contenido",
+    groups: {
+      data: "Datos de campo",
+      decide: "Decisión",
+      analyze: "Análisis con IA",
+    },
+  },
   theme: {
     light: "Cambiar a modo claro",
     dark: "Cambiar a modo oscuro",

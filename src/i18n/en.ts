@@ -14,7 +14,18 @@ export const en: Dictionary = {
     title: "Plot sketch",
     note: "Placed by coordinates. Size shows area; the shape is not the boundary.",
   },
-  nav: { label: "Sections", home: "Home", skip: "Skip to content", groups: { data: "Field data", decide: "Decision", analyze: "AI analysis" } },
+  nav: {
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    label: "Sections",
+    home: "Home",
+    skip: "Skip to content",
+    groups: {
+      data: "Field data",
+      decide: "Decision",
+      analyze: "AI analysis",
+    },
+  },
   theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
   common: {
     loading: "Loading…",
