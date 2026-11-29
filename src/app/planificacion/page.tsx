@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PlanView } from "@/components/planning/PlanView";
 import { SimulatedBadge } from "@/components/plots/badges";
 import { StorageNotices } from "@/components/StorageNotices";
-import { Notice } from "@/components/ui";
+import { Notice, PageHeader } from "@/components/ui";
 import { hasSimulatedData } from "@/domain/scenario";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { usePlanning } from "@/services/usePlanning";
@@ -17,15 +17,17 @@ export default function PlanningPage() {
   const { scenario, plan, forecasts, ranking } = planning;
 
   return (
-    <section aria-labelledby="planning-title" className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="planning-title" className="mr-auto text-lg font-semibold">
-          {t.modules.planning.name}
-        </h2>
-        {hasSimulatedData(scenario) && <SimulatedBadge label={t.planning.simulatedData} />}
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title={t.modules.planning.name}
+        description={t.planning.intro}
+        aside={
+          <>
+            {hasSimulatedData(scenario) && <SimulatedBadge label={t.planning.simulatedData} />}
+          </>
+        }
+      />
       <StorageNotices state={planning.state} />
-      <p className="text-sm text-muted">{t.planning.intro}</p>
       {planning.weatherLoading && (
         <p className="text-sm text-muted">{t.planning.weatherLoading}</p>
       )}

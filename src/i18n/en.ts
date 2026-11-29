@@ -2,13 +2,19 @@ import type { Dictionary } from "./es";
 
 export const en: Dictionary = {
   app: {
+    shortName: "Harvest planner",
+    crop: "Sugarcane",
     title: "Smart sugarcane harvest planner",
     tagline: "From farm data to AI-assisted decisions.",
     disclaimer:
       "Decision-support tool. The final decision always belongs to the grower.",
   },
   language: { label: "Language" },
-  nav: { label: "Sections", home: "Home", skip: "Skip to content" },
+  map: {
+    title: "Plot sketch",
+    note: "Placed by coordinates. Size shows area; the shape is not the boundary.",
+  },
+  nav: { label: "Sections", home: "Home", skip: "Skip to content", groups: { data: "Field data", decide: "Decision", analyze: "AI analysis" } },
   theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
   common: {
     loading: "Loading…",
@@ -34,9 +40,19 @@ export const en: Dictionary = {
     loaded: "Demo scenario loaded. Its data is simulated.",
   },
   home: {
-    modulesTitle: "Modules",
-    statusPending: "Pending",
-    statusAvailable: "Available",
+    question: "Which plot do I harvest first?",
+    welcome:
+      "Register your plots and machines. You will get a harvest order that shows why each plot ranks where it does, with the weather for the coming days.",
+    first: "Harvest first",
+    seePriorities: "See all priorities",
+    week: "Your week",
+    weekSummary:
+      "{days} workdays · {planned} ha planned · {capacity} ha/workday available",
+    weekNote:
+      "Green bars: planned hectares. Blue bars: highest rain expected across cleared plots.",
+    alert: "Alert",
+    attention: "Needs your attention",
+    seePlan: "See the plan and its {count} notices",
   },
   modules: {
     plots: {
@@ -188,6 +204,8 @@ export const en: Dictionary = {
     },
   },
   priorities: {
+    lead: "Which plot to harvest first, and why. Every point can be checked.",
+    methodTitle: "How it is calculated",
     intro:
       "Score from 0 to 100 for plots cleared for harvest: upcoming rain ({rain} points; {days} days, capped at {mm} mm weighted by probability), waiting time ({wait}; capped at {cap} days) and how much fits in one workday ({fit}). Weights and caps are project assumptions.",
     outOf: "out of 100 points",

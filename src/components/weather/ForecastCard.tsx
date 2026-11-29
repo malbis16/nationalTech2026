@@ -27,10 +27,12 @@ export function ForecastCard({
   const value = (n: number | null) =>
     n === null ? t.common.unknown : formatNumber(n, locale);
 
+  const maxRain = Math.max(1, ...days.map((d) => d.precipitationMm ?? 0));
+
   return (
-    <li className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm">
+    <li className="space-y-3 panel p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="mr-auto font-semibold break-words">{plot.name}</h3>
+        <h2 className="mr-auto font-semibold break-words">{plot.name}</h2>
         <StatusBadge status={plot.status} />
         {plot.origin === "simulated" && (
           <SimulatedBadge label={t.weather.simulatedPlot} />
@@ -99,8 +101,21 @@ export function ForecastCard({
                         </span>
                       )}
                     </th>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">
-                      {value(day.precipitationMm)}
+                    <td className="py-1.5 pr-3 text-right">
+                      <span className="flex items-center justify-end gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="hidden h-1.5 w-14 rounded bg-surface-strong sm:block"
+                        >
+                          <span
+                            className="block h-full rounded bg-water"
+                            style={{
+                              width: `${((day.precipitationMm ?? 0) / maxRain) * 100}%`,
+                            }}
+                          />
+                        </span>
+                        <span className="min-w-9">{value(day.precipitationMm)}</span>
+                      </span>
                     </td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">
                       {value(day.precipitationProbabilityPct)}

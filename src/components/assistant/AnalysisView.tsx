@@ -55,11 +55,11 @@ function AlternativeCard({
   const same = rows.every(([, before, after]) => before === after);
 
   return (
-    <li className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm">
+    <li className="space-y-3 panel p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h4 lang={lang} className="mr-auto font-semibold">
+        <h3 lang={lang} className="mr-auto font-semibold">
           {showNames(alternative.title, aliases)}
-        </h4>
+        </h3>
         {alternative.hypothetical && (
           <Badge tone="outline" icon="question">
             {t.assistant.hypothetical}
@@ -177,7 +177,7 @@ export function AnalysisView({
     <div className="space-y-6">
       <section className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-semibold">{t.assistant.analysisTitle}</h3>
+          <h2 className="font-semibold">{t.assistant.analysisTitle}</h2>
           <Badge tone="outline" icon="spark">
             {t.assistant.generated}
           </Badge>
@@ -192,7 +192,7 @@ export function AnalysisView({
         )}
         <div
           lang={lang}
-          className="space-y-2 rounded-lg border border-line bg-surface p-4 shadow-sm"
+          className="space-y-2 panel p-5"
         >
           {analysis.answer && (
             <p className="font-medium">{ai(analysis.answer)}</p>
@@ -203,7 +203,7 @@ export function AnalysisView({
 
       {analysis.priorities.length > 0 && (
         <section className="space-y-2">
-          <h3 className="font-semibold">{t.assistant.prioritiesTitle}</h3>
+          <h2 className="font-semibold">{t.assistant.prioritiesTitle}</h2>
           <dl className="space-y-2 text-sm">
             {analysis.priorities.map((item) => (
               <div key={item.plotId}>
@@ -217,12 +217,12 @@ export function AnalysisView({
 
       {analysis.conflicts.length > 0 && (
         <section className="space-y-2">
-          <h3 className="font-semibold">{t.assistant.conflictsTitle}</h3>
+          <h2 className="font-semibold">{t.assistant.conflictsTitle}</h2>
           <ul className="space-y-2 text-sm">
             {analysis.conflicts.map((item, index) => (
               <li
                 key={index}
-                className="space-y-1 rounded-md border-l-4 border-accent bg-warning-surface p-3"
+                className="space-y-1 rounded-[0.875rem] border border-accent bg-warning-surface p-4"
               >
                 {base.conflicts
                   .filter((conflict) => conflict.type === item.type)
@@ -244,7 +244,7 @@ export function AnalysisView({
       )}
 
       <section className="space-y-2">
-        <h3 className="font-semibold">{t.assistant.alternativesTitle}</h3>
+        <h2 className="font-semibold">{t.assistant.alternativesTitle}</h2>
         <p className="text-sm text-muted">{t.assistant.alternativesHint}</p>
         {result.droppedAlternatives > 0 && (
           <Notice>
@@ -267,7 +267,7 @@ export function AnalysisView({
 
       {analysis.uncertainties.length > 0 && (
         <section className="space-y-2">
-          <h3 className="font-semibold">{t.assistant.uncertaintiesTitle}</h3>
+          <h2 className="font-semibold">{t.assistant.uncertaintiesTitle}</h2>
           <ul lang={lang} className="list-disc space-y-1 pl-5 text-sm">
             {analysis.uncertainties.map((text, index) => (
               <li key={index}>{ai(text)}</li>

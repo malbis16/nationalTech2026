@@ -56,14 +56,14 @@ export function ComparisonTable({
           return (
             <li
               key={row.id}
-              className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm"
+              className="space-y-3 panel p-5"
             >
-              <h4 className="font-semibold">{t.comparison.cases[row.id]}</h4>
+              <h3 className="font-semibold">{t.comparison.cases[row.id]}</h3>
               <div className="grid gap-4 text-sm md:grid-cols-2">
                 <div className="space-y-1">
-                  <h5 className="text-xs font-medium text-muted">
+                  <h4 className="text-xs font-medium text-muted">
                     {t.comparison.modeA}
-                  </h5>
+                  </h4>
                   {rules.length === 0 ? (
                     <p className="text-muted">{t.comparison.nothingShown}</p>
                   ) : (
@@ -71,9 +71,9 @@ export function ComparisonTable({
                   )}
                 </div>
                 <div className="space-y-1 border-t border-line pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-4">
-                  <h5 className="text-xs font-medium text-muted">
+                  <h4 className="text-xs font-medium text-muted">
                     {t.comparison.modeB}
-                  </h5>
+                  </h4>
                   {row.aiTexts.length === 0 ? (
                     <p className="text-muted">
                       {analyzed

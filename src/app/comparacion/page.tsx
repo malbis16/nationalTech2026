@@ -7,7 +7,7 @@ import { ComparisonTable } from "@/components/comparison/ComparisonTable";
 import { DecisionPanel } from "@/components/comparison/DecisionPanel";
 import { SimulatedBadge } from "@/components/plots/badges";
 import { StorageNotices } from "@/components/StorageNotices";
-import { Badge, Button, Notice } from "@/components/ui";
+import { Badge, Button, Notice, PageHeader } from "@/components/ui";
 import { planMetrics } from "@/domain/assistant/alternatives";
 import { restoreNames } from "@/domain/assistant/request";
 import { compareModes } from "@/domain/comparison";
@@ -119,15 +119,17 @@ export default function ComparisonPage() {
   ];
 
   return (
-    <section aria-labelledby="comparison-title" className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="comparison-title" className="mr-auto text-lg font-semibold">
-          {t.modules.comparison.name}
-        </h2>
-        {simulatedData && <SimulatedBadge label={t.planning.simulatedData} />}
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title={t.modules.comparison.name}
+        description={t.comparison.intro}
+        aside={
+          <>
+            {simulatedData && <SimulatedBadge label={t.planning.simulatedData} />}
+          </>
+        }
+      />
       <StorageNotices state={planning.state} />
-      <p className="text-sm text-muted">{texts.intro}</p>
 
       {ranking.ranked.length === 0 ? (
         <p className="text-muted">
@@ -176,7 +178,7 @@ export default function ComparisonPage() {
           </div>
 
           <section className="space-y-2">
-            <h3 className="font-semibold">{texts.summaryTitle}</h3>
+            <h2 className="font-semibold">{texts.summaryTitle}</h2>
             <div className="overflow-x-auto">
               <table className="w-full min-w-xl text-sm">
                 <thead>
@@ -212,7 +214,7 @@ export default function ComparisonPage() {
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-semibold">{texts.casesTitle}</h3>
+              <h2 className="font-semibold">{texts.casesTitle}</h2>
               {result && (
                 <Badge tone="outline" icon="spark">
                   {texts.modeBGenerated}
@@ -230,7 +232,7 @@ export default function ComparisonPage() {
 
           {result && result.alternatives.length > 0 && (
             <section className="space-y-2">
-              <h3 className="font-semibold">{t.assistant.alternativesTitle}</h3>
+              <h2 className="font-semibold">{t.assistant.alternativesTitle}</h2>
               <p className="text-sm text-muted">
                 {t.assistant.alternativesHint}
               </p>
@@ -246,7 +248,7 @@ export default function ComparisonPage() {
           )}
 
           <section className="space-y-3">
-            <h3 className="font-semibold">{texts.decision.title}</h3>
+            <h2 className="font-semibold">{texts.decision.title}</h2>
             <p className="text-sm text-muted">{texts.decision.hint}</p>
             <DecisionPanel
               // Un análisis nuevo reinicia la elección: los índices ya no valen.

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AnalysisView } from "@/components/assistant/AnalysisView";
 import { SimulatedBadge } from "@/components/plots/badges";
 import { StorageNotices } from "@/components/StorageNotices";
-import { Button, Field, Notice } from "@/components/ui";
+import { Button, Field, Notice, PageHeader } from "@/components/ui";
 import { MAX_QUESTION } from "@/domain/assistant/request";
 import { hasSimulatedData } from "@/domain/scenario";
 import { fill } from "@/i18n/format";
@@ -23,15 +23,17 @@ export default function AssistantPage() {
   const tooLong = (current.request.question?.length ?? 0) > MAX_QUESTION;
 
   return (
-    <section aria-labelledby="assistant-title" className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id="assistant-title" className="mr-auto text-lg font-semibold">
-          {t.modules.assistant.name}
-        </h2>
-        {hasSimulatedData(planning.scenario) && <SimulatedBadge label={t.planning.simulatedData} />}
-      </div>
+    <section className="space-y-6">
+      <PageHeader
+        title={t.modules.assistant.name}
+        description={t.assistant.intro}
+        aside={
+          <>
+            {hasSimulatedData(planning.scenario) && <SimulatedBadge label={t.planning.simulatedData} />}
+          </>
+        }
+      />
       <StorageNotices state={planning.state} />
-      <p className="text-sm text-muted">{t.assistant.intro}</p>
       <p className="text-sm text-muted">{t.assistant.privacy}</p>
 
       {planning.ranking.ranked.length === 0 ? (

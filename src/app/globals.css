@@ -8,56 +8,70 @@
 :root {
   color-scheme: light;
 
-  /* Aclarados de la paleta, para grandes superficies */
-  --background: #f7f3eb;
-  --surface: #fffdf9;
-  --surface-strong: #e6ece3;
-  --warning-surface: #f3e9d6;
+  /* Superficies: blancos con un matiz verde */
+  --background: #f3f6f2;
+  --surface: #ffffff;
+  --surface-strong: #e2eae0;
+  --warning-surface: #f6ecd9;
+  --field: #eaf0e8;
 
-  --line: #d9c7a3;
-  --control: #3e5a3f;
+  --line: #d6dfd4;
+  --control: #5f7a60;
   --foreground: #1f2a1f;
-  --muted: #3e5a3f;
+  --muted: #4b614c;
 
   /* Verde: acción principal y «habilitada» */
   --brand: #3e5a3f;
   --brand-hover: #1f2a1f;
-  --on-brand: #f7f3eb;
+  --on-brand: #ffffff;
+
+  /* Datos: crecimiento (puntos, hectáreas) y agua (lluvia) */
+  --growth: #4a8046;
+  --water: #2a6fb0;
 
   /* Dorado: solo advertencias */
   --accent: #b08d57;
   --on-accent: #0b0f0d;
+  --warning: #87652f;
 
   /* Fuera de la paleta: error y eliminación necesitan un rojo reconocible */
   --danger: #a32a1c;
-  --on-danger: #fffdf9;
+  --on-danger: #ffffff;
 
   --focus: #3e5a3f;
 
-  /* El encabezado es igual en ambos modos: da identidad */
+  /* La navegación es igual en ambos modos: da identidad */
   --header: #1f2a1f;
+  --header-strong: #f3f6f2;
   --header-foreground: #d9c7a3;
   --header-muted: #8ca98c;
-  --header-hover: #3e5a3f;
+  --header-hover: #2b3b2c;
   --on-header-active: #0b0f0d;
+  --brand-mark: #8ca98c;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
   --background: #0b0f0d;
-  --surface: #1f2a1f;
-  --surface-strong: #3e5a3f;
-  --warning-surface: #353927;
+  --surface: #131a15;
+  --surface-strong: #253327;
+  --warning-surface: #2e2a1b;
+  --field: #101712;
 
-  --line: #3e5a3f;
-  --control: #8ca98c;
-  --foreground: #d9c7a3;
+  --line: #27342a;
+  --control: #7b967b;
+  --foreground: #e7ede5;
   --muted: #8ca98c;
 
   --brand: #8ca98c;
   --brand-hover: #d9c7a3;
   --on-brand: #0b0f0d;
+
+  --growth: #5fa356;
+  --water: #4a8fd0;
+
+  --warning: #d0ab72;
 
   --danger: #e5937f;
   --on-danger: #0b0f0d;
@@ -66,10 +80,13 @@
 }
 
 @theme inline {
+  --font-sans: var(--font-geist), system-ui, "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Consolas, monospace;
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
   --color-warning-surface: var(--warning-surface);
+  --color-field: var(--field);
   --color-line: var(--line);
   --color-control: var(--control);
   --color-foreground: var(--foreground);
@@ -77,21 +94,51 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-on-brand: var(--on-brand);
+  --color-growth: var(--growth);
+  --color-water: var(--water);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
   --color-header: var(--header);
+  --color-header-strong: var(--header-strong);
   --color-header-foreground: var(--header-foreground);
   --color-header-muted: var(--header-muted);
   --color-header-hover: var(--header-hover);
   --color-on-header-active: var(--on-header-active);
+  --color-brand-mark: var(--brand-mark);
+}
+
+@utility panel {
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background-color: var(--surface);
+}
+
+/* Surcos: lo que falta por completar en un medidor */
+@utility furrows {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--control) 32%, transparent) 4px 5px
+  );
+}
+
+/* Portada: marca el color de foco; los surcos se dibujan en Brand.tsx */
+@utility field-cover {
+  background-color: var(--header);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-mono,
+table {
+  font-variant-numeric: tabular-nums;
 }
 
 button:not(:disabled) {
@@ -103,6 +150,13 @@ button:not(:disabled) {
   outline-offset: 2px;
 }
 
-header :focus-visible {
+header :focus-visible,
+.field-cover :focus-visible {
   outline-color: var(--header-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

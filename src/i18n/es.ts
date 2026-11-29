@@ -1,12 +1,18 @@
 export const es = {
   app: {
+    shortName: "Planificador de cosecha",
+    crop: "Caña de azúcar",
     title: "Planificador inteligente de cosecha de caña de azúcar",
     tagline: "De la información agrícola a las decisiones asistidas por IA.",
     disclaimer:
       "Herramienta de apoyo. La decisión final corresponde siempre al productor.",
   },
   language: { label: "Idioma" },
-  nav: { label: "Secciones", home: "Inicio", skip: "Ir al contenido" },
+  map: {
+    title: "Croquis de parcelas",
+    note: "Ubicación por coordenadas. El tamaño indica la superficie; la forma no es el lindero.",
+  },
+  nav: { label: "Secciones", home: "Inicio", skip: "Ir al contenido", groups: { data: "Datos de campo", decide: "Decisión", analyze: "Análisis con IA" } },
   theme: {
     light: "Cambiar a modo claro",
     dark: "Cambiar a modo oscuro",
@@ -35,9 +41,19 @@ export const es = {
     loaded: "Escenario de demostración cargado. Sus datos son simulados.",
   },
   home: {
-    modulesTitle: "Módulos",
-    statusPending: "Pendiente",
-    statusAvailable: "Disponible",
+    question: "¿Qué parcela cosecho primero?",
+    welcome:
+      "Registra tus parcelas y equipos. Verás un orden de cosecha que muestra el porqué de cada puesto, con el clima de los próximos días.",
+    first: "Cosecha primero",
+    seePriorities: "Ver todas las prioridades",
+    week: "Tu semana",
+    weekSummary:
+      "{days} jornadas · {planned} ha programadas · {capacity} ha/jornada disponibles",
+    weekNote:
+      "Barras verdes: hectáreas programadas. Barras azules: mayor lluvia prevista entre las parcelas habilitadas.",
+    alert: "Alerta",
+    attention: "Requiere tu atención",
+    seePlan: "Ver el plan y sus {count} avisos",
   },
   modules: {
     plots: {
@@ -191,6 +207,8 @@ export const es = {
     },
   },
   priorities: {
+    lead: "Qué parcela cosechar primero y por qué. Cada punto se puede comprobar.",
+    methodTitle: "Cómo se calcula",
     intro:
       "Puntaje de 0 a 100 para las parcelas habilitadas: lluvia próxima ({rain} puntos; {days} días, tope de {mm} mm ponderados por probabilidad), tiempo de espera ({wait}; tope de {cap} días) y cuánto cabe en una jornada ({fit}). Pesos y topes son supuestos del proyecto.",
     outOf: "de 100 puntos",

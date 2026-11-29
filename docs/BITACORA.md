@@ -434,3 +434,38 @@ lo cubrían; se corrigió y se agregó el caso.
   nota de La Razón no se pudo leer y no se cita.
 - **Pendiente**: evaluación con Gemini, revisión humana, tiempo manual, entrevistas y confirmar el bono de
   inglés.
+
+## Paso 11 — Rediseño de la interfaz (2026-11-29)
+
+**Realizado**
+
+- Navegación lateral agrupada por el trabajo (datos de campo, decisión, análisis con IA); en móvil, barra
+  superior desplazable.
+- Inicio: pasa de una cuadrícula de módulos a un panel con la primera parcela, el croquis, la semana
+  (hectáreas y lluvia) y los avisos. Sin datos muestra una portada.
+- Prioridades: puntaje destacado y barra de 100 puntos dividida según el peso de cada factor.
+- Croquis de parcelas por coordenadas (`fieldMap.ts`), con superficie proporcional y escala de distancias.
+- Marca gráfica de surcos, tipografía Geist incluida en el proyecto y estilos comunes en los siete módulos.
+
+**Decisiones**
+
+- Se conservan los seis colores oficiales. Se agregan tonos: verde de datos, azul para lluvia y neutros
+  verdosos. El dorado sigue reservado a advertencias.
+- El croquis declara que la forma no es el lindero. No se usan mapas externos.
+- La barra usa un solo color: lo lleno es lo obtenido y lo rayado lo que faltó. Los valores están en texto.
+- Las reglas, los pesos y los datos no cambiaron.
+
+**Autoría**
+
+- Participante: dirección visual (AgriTech moderno, minimalista, verde, agricultura de precisión).
+- Claude Code: diseño, código, textos y verificación.
+
+**Verificación**
+
+- `npm test`: 315 de 315, con contraste en ambos modos. Lint, tipos y build: sin errores.
+- Colores de datos comprobados con un validador de daltonismo en claro y oscuro.
+- Navegador: las ocho pantallas en claro; Inicio sin datos, Prioridades y Planificación en oscuro; Inicio en
+  inglés. A 375 px ninguna pantalla desborda. Se corrigieron el desborde de la semana y la tabla de clima.
+- Open-Meteo respondió 429 por unos instantes durante las pruebas; la aplicación conservó el pronóstico.
+- **No verificado**: resultados de la IA con el diseño nuevo, formularios abiertos, ni muchas parcelas muy
+  juntas en el croquis (las etiquetas podrían superponerse).

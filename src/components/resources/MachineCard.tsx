@@ -40,9 +40,9 @@ export function MachineCard({
   const selectId = `status-${machine.id}`;
 
   return (
-    <li className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm">
+    <li className="space-y-3 panel p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h4 className="mr-auto font-semibold break-words">{machine.name}</h4>
+        <h3 className="mr-auto font-semibold break-words">{machine.name}</h3>
         <Badge tone={tone} icon={icon}>
           {t.resources.status[machine.status]}
         </Badge>
@@ -50,7 +50,7 @@ export function MachineCard({
       </div>
 
       <p className="text-sm">
-        <span className="text-lg font-semibold">
+        <span className="tabular-nums text-2xl font-medium">
           {formatNumber(machine.capacityHaPerDay, locale)}
         </span>{" "}
         {t.resources.haPerDay}
@@ -67,7 +67,7 @@ export function MachineCard({
           onChange={(event) =>
             onStatusChange(event.target.value as MachineStatus)
           }
-          className="mt-1 min-h-11 w-full rounded-md border border-control bg-background px-3 py-2 text-sm"
+          className="mt-1 min-h-11 w-full rounded-lg border border-control bg-surface px-3 py-2 text-sm"
         >
           {MACHINE_STATUSES.map((status) => (
             <option key={status} value={status}>

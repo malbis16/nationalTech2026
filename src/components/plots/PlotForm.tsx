@@ -96,11 +96,11 @@ export function PlotForm({ plot, otherPlots, onSave, onCancel }: PlotFormProps) 
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="plot-form-title"
-      className="space-y-5 rounded-lg border border-line bg-surface p-4"
+      className="space-y-5 panel p-5"
     >
-      <h3 id="plot-form-title" className="font-semibold">
+      <h2 id="plot-form-title" className="font-semibold">
         {plot ? t.plots.editTitle : t.plots.addTitle}
-      </h3>
+      </h2>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {textField("name", { hint: t.plots.hints.name })}

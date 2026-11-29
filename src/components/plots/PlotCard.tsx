@@ -41,18 +41,18 @@ export function PlotCard({ plot, onEdit, onRemove }: PlotCardProps) {
   }
 
   return (
-    <li className="rounded-lg border border-line bg-surface p-4 shadow-sm">
+    <li className="p-5 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="mr-auto font-semibold break-words">{plot.name}</h3>
+        <h2 className="mr-auto text-lg font-semibold tracking-tight break-words">{plot.name}</h2>
         <StatusBadge status={plot.status} />
         {plot.origin === "simulated" && <SimulatedBadge />}
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
         {details.map(([label, value]) => (
           <div key={label}>
             <dt className="text-xs text-muted">{label}</dt>
-            <dd>{value}</dd>
+            <dd className="font-mono">{value}</dd>
           </div>
         ))}
       </dl>

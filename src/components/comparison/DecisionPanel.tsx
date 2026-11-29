@@ -106,7 +106,7 @@ export function DecisionPanel({
           {options.map((option) => (
             <label
               key={option.value}
-              className="flex min-h-11 gap-3 rounded-md border border-line bg-surface p-3 text-sm"
+              className="flex min-h-11 gap-3 panel p-4 text-sm"
             >
               <input
                 type="radio"
@@ -160,12 +160,12 @@ export function DecisionPanel({
 
       {decisions.length > 0 && (
         <section className="space-y-2">
-          <h4 className="font-semibold">{t.comparison.decision.history}</h4>
+          <h3 className="font-semibold">{t.comparison.decision.history}</h3>
           <ul className="space-y-2 text-sm">
             {decisions.map((decision) => (
               <li
                 key={decision.id}
-                className="space-y-1 rounded-md border border-line bg-surface p-3"
+                className="space-y-1 panel p-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="mr-auto font-medium">

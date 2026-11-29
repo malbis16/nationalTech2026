@@ -104,12 +104,12 @@ export function LogisticsPanel({
   return (
     <section
       aria-labelledby="logistics-title"
-      className="space-y-4 rounded-lg border border-line bg-surface p-4 shadow-sm"
+      className="space-y-4 panel p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <h3 id="logistics-title" className="mr-auto font-semibold">
+        <h2 id="logistics-title" className="mr-auto font-semibold">
           {t.resources.logisticsTitle}
-        </h3>
+        </h2>
         {logistics.origin === "simulated" && <SimulatedBadge />}
         {!editing && (
           <Button
@@ -140,7 +140,7 @@ export function LogisticsPanel({
                   <dt className="text-xs text-muted">
                     {t.resources.fields[field]}
                   </dt>
-                  <dd className="text-lg font-semibold">
+                  <dd className="mt-1 tabular-nums text-xl font-medium">
                     {value === null
                       ? t.resources.notDeclared
                       : value === 0

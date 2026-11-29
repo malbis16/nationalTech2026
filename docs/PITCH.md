@@ -27,8 +27,8 @@ spreadsheet.*
 
 | Tiempo | Pantalla | Qué decir |
 |---|---|---|
-| 0:00–0:30 | Portada | «Un cañero tiene tres parcelas, dos cosechadoras y lluvia en camino. ¿Cuál corta primero? En octubre, el presidente de Concabol estimó que al menos el 20 % del área de caña sembrada quedaría sin cosechar este año, entre lluvias y falta de diésel. No resolvemos el diésel. Ayudamos a decidir el orden.» |
-| 0:30–0:45 | Portada | Propuesta de valor, tal cual. |
+| 0:00–0:30 | Inicio | «Un cañero tiene tres parcelas, dos cosechadoras y lluvia en camino. ¿Cuál corta primero? En octubre, el presidente de Concabol estimó que al menos el 20 % del área de caña sembrada quedaría sin cosechar este año, entre lluvias y falta de diésel. No resolvemos el diésel. Ayudamos a decidir el orden.» |
+| 0:30–0:45 | Inicio | Propuesta de valor, tal cual. |
 | 0:45–1:30 | **Prioridades** | «Cada parcela habilitada recibe de 0 a 100 puntos: lluvia próxima, hasta 50; días de espera, hasta 35; y cuánto cabe en una jornada, hasta 15. No es una caja negra: aquí está cada punto. Y Parcela Sur no compite, porque el productor no la habilitó. Eso nunca lo decide la máquina.» |
 | 1:30–2:00 | Parcelas → **Prioridades** | Cambiar «Habilitada desde» de Parcela Centro a 12 días atrás. «Llevaba más tiempo esperando. El orden cambia al instante, y se ve por qué.» |
 | 2:00–2:25 | Planificación | «Esa prioridad se convierte en jornadas, respetando máquinas, transporte e ingenio. Lo que más limita aquí es el transporte.» |
