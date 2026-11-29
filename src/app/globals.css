@@ -47,7 +47,6 @@
   --header-muted: #8ca98c;
   --header-hover: #2b3b2c;
   --on-header-active: #0b0f0d;
-  --brand-mark: #8ca98c;
 }
 
 /* Impreso siempre en claro */
@@ -110,7 +109,6 @@
   --color-header-muted: var(--header-muted);
   --color-header-hover: var(--header-hover);
   --color-on-header-active: var(--on-header-active);
-  --color-brand-mark: var(--brand-mark);
 }
 
 @utility panel {

@@ -1,4 +1,4 @@
-# Pitch: ¿qué parcela cosecho primero?
+# Pitch de Cañalytics: ¿qué parcela cosecho primero?
 
 El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen como respaldo.
 

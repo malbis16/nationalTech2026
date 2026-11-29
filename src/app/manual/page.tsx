@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/Brand";
 import { Icon } from "@/components/icons";
 import { MODULES } from "@/components/modules";
 import { SimulatedBadge, StatusBadge } from "@/components/plots/badges";
@@ -91,6 +92,7 @@ export default function ManualPage() {
 
   return (
     <div className="space-y-8">
+      <Logo className="hidden h-auto w-72 print:block" />
       <PageHeader
         title={manual.title}
         description={manual.lead}

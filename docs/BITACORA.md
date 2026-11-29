@@ -535,3 +535,27 @@ lo cubrían; se corrigió y se agregó el caso.
   errores.
 - Navegador: escritorio en claro y español, móvil a 375 px en oscuro e inglés. PDF generado y revisado.
 - **No verificado**: lectura del manual por un productor.
+
+## Paso 14 — Logo y nombre oficiales: Cañalytics (2026-11-29)
+
+**Realizado**
+
+- Logo oficial en la barra lateral, la portada móvil sin datos, el manual impreso y el README.
+- Logo mini como ícono de pestaña, ícono para teléfonos y marca del encabezado móvil.
+- El nombre de la aplicación pasa a «Cañalytics» en ambos idiomas.
+
+**Decisiones**
+
+- El logo tiene letras oscuras: se muestra siempre sobre un fondo claro, sin cambiar sus colores. Solo se
+  recortaron los márgenes y se quitó el fondo blanco.
+- Reemplaza a la marca provisional de surcos.
+
+**Autoría**
+
+- Participante: nombre, logo y logo mini.
+- Claude Code: preparación de los archivos e integración.
+
+**Verificación**
+
+- `npm test`: 317 de 317 (se quitaron dos comprobaciones del color de la marca anterior). Lint, tipos y build:
+  sin errores. Navegador: claro y oscuro, escritorio y 375 px; los tres íconos se publican.

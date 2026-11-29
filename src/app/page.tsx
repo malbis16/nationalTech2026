@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { FurrowField } from "@/components/Brand";
+import { FurrowField, Logo } from "@/components/Brand";
 import { DemoLoader } from "@/components/DemoLoader";
 import { SatelliteMap } from "@/components/field/SatelliteMap";
 import { ScoreMeter } from "@/components/field/ScoreMeter";
@@ -35,7 +35,10 @@ export default function HomePage() {
       <section className="space-y-8">
         <StorageNotices state={planning.state} />
         <div className="field-cover relative overflow-hidden rounded-2xl px-6 py-12 sm:px-10 sm:py-20">
-          <FurrowField className="absolute inset-y-0 right-0 hidden h-full w-2/5 lg:block" />
+          <FurrowField className="absolute inset-y-0 right-0 hidden h-full w-1/3 xl:block" />
+          <span className="relative mb-8 block w-64 rounded-xl bg-header-strong px-4 py-3 sm:w-80 lg:hidden">
+            <Logo className="h-auto w-full" />
+          </span>
           <h1 className="relative max-w-xl text-3xl font-semibold tracking-tight text-balance text-header-strong sm:text-4xl">
             {t.home.question}
           </h1>

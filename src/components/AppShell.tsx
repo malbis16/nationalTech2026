@@ -68,8 +68,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           {t.nav.skip}
         </a>
-        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-5 lg:pt-6 lg:pb-6">
-          <Link href="/" onClick={close} className="rounded-lg">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-3 lg:pt-4 lg:pb-6">
+          <Link href="/" onClick={close} className="rounded-lg lg:w-full">
             <Brand />
           </Link>
           <button

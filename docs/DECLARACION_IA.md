@@ -1,6 +1,6 @@
 # Declaración de uso de Inteligencia Artificial
 
-Proyecto: Planificador inteligente de cosecha de caña de azúcar. Detalle por paso en
+Proyecto: Cañalytics, planificador inteligente de cosecha de caña de azúcar. Detalle por paso en
 [BITACORA.md](BITACORA.md).
 
 > Para revisar y firmar por el participante. Si se usaron otras herramientas, agregarlas en el punto 1.

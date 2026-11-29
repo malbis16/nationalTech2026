@@ -1,8 +1,8 @@
 export const es = {
   app: {
-    shortName: "Planificador de cosecha",
-    crop: "Caña de azúcar",
-    title: "Planificador inteligente de cosecha de caña de azúcar",
+    shortName: "Cañalytics",
+    crop: "Cosecha de caña",
+    title: "Cañalytics: planificador de cosecha de caña",
     tagline: "De la información agrícola a las decisiones asistidas por IA.",
     disclaimer:
       "Herramienta de apoyo. La decisión final corresponde siempre al productor.",

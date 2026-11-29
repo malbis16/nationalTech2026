@@ -2,9 +2,9 @@ import type { Dictionary } from "./es";
 
 export const en: Dictionary = {
   app: {
-    shortName: "Harvest planner",
-    crop: "Sugarcane",
-    title: "Smart sugarcane harvest planner",
+    shortName: "Cañalytics",
+    crop: "Cane harvest",
+    title: "Cañalytics: sugarcane harvest planner",
     tagline: "From farm data to AI-assisted decisions.",
     disclaimer:
       "Decision-support tool. The final decision always belongs to the grower.",

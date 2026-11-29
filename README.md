@@ -1,4 +1,6 @@
-# Planificador inteligente de cosecha de caña de azúcar
+![Cañalytics](src/assets/canalytics-logo.png)
+
+# Cañalytics: planificador inteligente de cosecha de caña de azúcar
 
 **¿Qué parcela cosecho primero?** Ayudamos a los cañeros que manejan varias parcelas a saber cuál cosechar
 primero mediante una lista de prioridades que muestra el porqué de cada puesto, a diferencia de decidir de
