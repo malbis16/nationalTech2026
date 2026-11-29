@@ -1,1 +1,35 @@
-# nationalTech2026
+# Planificador inteligente de cosecha de soya
+
+Proyecto de hackathon (repositorio `nationalTech2026`). Analiza parcelas de soya, pronóstico
+meteorológico y maquinaria para proponer prioridades y planes de cosecha, combinando un motor de
+reglas determinista con un asistente de IA.
+
+> Estado: en desarrollo. El avance por pasos está en [docs/BITACORA.md](docs/BITACORA.md).
+
+## Ejecutar
+
+Requiere Node.js 20.9 o superior.
+
+```bash
+npm install
+npm run dev
+```
+
+Abrir http://localhost:3000. Otros comandos: `npm run lint`, `npm run build`.
+
+La clave de IA se configurará copiando `.env.example` como `.env.local`, que no se sube a git.
+
+## Estructura
+
+| Carpeta | Contenido | Estado |
+|---|---|---|
+| `src/app` | Páginas y, más adelante, rutas de servidor | Iniciada |
+| `src/components` | Componentes de interfaz | Iniciada |
+| `src/i18n` | Textos en español e inglés | Iniciada |
+| `src/domain` | Modelos, reglas, prioridades y planificador, sin dependencias de interfaz | Prevista |
+| `src/services` | Open-Meteo, proveedor de IA y persistencia local | Prevista |
+| `docs` | Bitácora y documentación | Iniciada |
+
+## Principio de diseño
+
+Las reglas calculan, asignan y validan. La IA interpreta, compara y explica. El productor decide.
