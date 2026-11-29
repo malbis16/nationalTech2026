@@ -8,7 +8,8 @@ export const en: Dictionary = {
       "Decision-support tool. The final decision always belongs to the grower.",
   },
   language: { label: "Language" },
-  nav: { label: "Sections", home: "Home" },
+  nav: { label: "Sections", home: "Home", skip: "Skip to content" },
+  theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
   common: {
     loading: "Loading…",
     save: "Save",

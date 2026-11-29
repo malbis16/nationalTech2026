@@ -6,7 +6,11 @@ export const es = {
       "Herramienta de apoyo. La decisión final corresponde siempre al productor.",
   },
   language: { label: "Idioma" },
-  nav: { label: "Secciones", home: "Inicio" },
+  nav: { label: "Secciones", home: "Inicio", skip: "Ir al contenido" },
+  theme: {
+    light: "Cambiar a modo claro",
+    dark: "Cambiar a modo oscuro",
+  },
   common: {
     loading: "Cargando…",
     save: "Guardar",

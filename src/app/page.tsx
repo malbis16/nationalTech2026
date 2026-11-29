@@ -14,7 +14,7 @@ export default function HomePage() {
       </h2>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {MODULES.map(({ id, href }) => (
-          <li key={id} className="rounded-lg border border-line bg-surface p-4">
+          <li key={id} className="rounded-lg border border-line bg-surface p-4 shadow-sm">
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="font-semibold">
                 {href ? (

@@ -57,7 +57,7 @@ export default function WeatherPage() {
         )}
       </div>
 
-      {state.loadFailed && <Notice>{t.storage.loadFailed}</Notice>}
+      {state.loadFailed && <Notice tone="error">{t.storage.loadFailed}</Notice>}
 
       {plots.length === 0 ? (
         <p className="text-muted">

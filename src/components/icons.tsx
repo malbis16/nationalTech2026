@@ -1,0 +1,39 @@
+/** Íconos decorativos: siempre acompañan a un texto, que es el que se lee en voz alta. */
+const PATHS = {
+  check: "M4 10.5l4 4 8-9",
+  clock: "M10 3a7 7 0 100 14 7 7 0 000-14zM10 6v4l3 2",
+  flag: "M5 17V3M5 4h10l-2.5 3.5L15 11H5",
+  flask: "M8 3h4M9 3v5l-4.5 8h11L11 8V3M6.5 13h7",
+  rain: "M6 11a3 3 0 010-6 4 4 0 017.5-.5A3.3 3.3 0 0114 11H6zM7 14l-1 3M11 14l-1 3M15 14l-1 3",
+  question:
+    "M7.5 7.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M10 15.5v.1M10 2a8 8 0 100 16 8 8 0 000-16z",
+  warning: "M10 3l8 14H2L10 3zM10 8v4M10 14.5v.1",
+  error: "M10 2a8 8 0 100 16 8 8 0 000-16zM7 7l6 6M13 7l-6 6",
+  sun: "M10 6.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4",
+  moon: "M16.5 12A7 7 0 018 3.5a7 7 0 108.5 8.5z",
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({
+  name,
+  className = "size-4",
+}: {
+  name: IconName;
+  className?: string;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`shrink-0 ${className}`}
+    >
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}

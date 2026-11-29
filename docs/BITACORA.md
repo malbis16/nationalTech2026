@@ -186,3 +186,34 @@ lo cubrían; se corrigió y se agregó el caso.
 - Navegador: consulta real (3 ubicaciones, cerca de 0,15 s cada una), falla de red simulada con
   pronóstico guardado, aviso de desactualizado, español e inglés y ancho móvil.
 - Contraste calculado de los pares de color: entre 4,6 y 11,6 (mínimo WCAG AA para texto: 4,5).
+
+## Paso 4b — Modo claro y señales visuales (2026-11-29)
+
+**Realizado**
+
+- Modo claro por defecto y modo oscuro opcional, con selector que recuerda la elección. No depende del
+  tema del sistema operativo y no parpadea al cargar.
+- Señales visuales unificadas: cada tono de etiqueta tiene un solo significado y siempre lleva ícono y
+  texto.
+- Foco visible, enlace para saltar al contenido y botones de al menos 44 px en móvil.
+
+**Decisiones**
+
+- Claro: fondo crema (aclarado de `#D9C7A3`), textos y acciones en verdes, dorado solo para
+  advertencias. El encabezado es verde oscuro en ambos modos.
+- Los fondos claros son aclarados de la paleta. Fuera de ella solo quedan el rojo de error y el blanco
+  cálido de las tarjetas.
+- Antes «Simulado» y «Alerta de lluvia» compartían el dorado y podían confundirse. Ahora la
+  procedencia usa borde discontinuo e ícono de matraz; el dorado queda solo para riesgo.
+
+**Autoría**
+
+- Participante: requisito de modo claro por defecto, paleta y criterios de UI/UX; commits.
+- Claude Code: diseño de ambos temas, íconos, código, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 148 de 148. Incluye contraste WCAG AA en ambos modos (4,5 texto; 3 controles y foco).
+- Lint, tipos y build: sin errores.
+- Navegador: claro con el sistema en oscuro, cambio y persistencia al recargar, formulario con errores,
+  móvil sin desbordes y consola sin errores en una pestaña nueva.

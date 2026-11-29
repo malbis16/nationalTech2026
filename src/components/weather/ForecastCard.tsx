@@ -1,5 +1,6 @@
 "use client";
 
+import { SimulatedBadge, StatusBadge } from "@/components/plots/badges";
 import { Badge, Notice } from "@/components/ui";
 import { useNow } from "@/components/useNow";
 import { todayInBolivia } from "@/domain/dates";
@@ -27,12 +28,12 @@ export function ForecastCard({
     n === null ? t.common.unknown : formatNumber(n, locale);
 
   return (
-    <li className="space-y-3 rounded-lg border border-line bg-surface p-4">
+    <li className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="mr-auto font-semibold break-words">{plot.name}</h3>
-        <Badge>{t.plots.status[plot.status]}</Badge>
+        <StatusBadge status={plot.status} />
         {plot.origin === "simulated" && (
-          <Badge tone="warning">{t.weather.simulatedPlot}</Badge>
+          <SimulatedBadge label={t.weather.simulatedPlot} />
         )}
       </div>
 
@@ -89,22 +90,25 @@ export function ForecastCard({
                       {formatDay(day.date, locale)}
                       {level !== "none" && (
                         <span className="mt-0.5 block sm:mt-0 sm:ml-2 sm:inline">
-                          <Badge tone={level === "alert" ? "warning" : "neutral"}>
+                          <Badge
+                            tone={level === "alert" ? "warning" : "neutral"}
+                            icon={level === "alert" ? "rain" : "question"}
+                          >
                             {t.weather.rain[level]}
                           </Badge>
                         </span>
                       )}
                     </th>
-                    <td className="py-1.5 pr-3 text-right">
+                    <td className="py-1.5 pr-3 text-right tabular-nums">
                       {value(day.precipitationMm)}
                     </td>
-                    <td className="py-1.5 pr-3 text-right">
+                    <td className="py-1.5 pr-3 text-right tabular-nums">
                       {value(day.precipitationProbabilityPct)}
                     </td>
-                    <td className="py-1.5 pr-3 text-right">
+                    <td className="py-1.5 pr-3 text-right tabular-nums">
                       {value(day.temperatureMaxC)}
                     </td>
-                    <td className="py-1.5 text-right">
+                    <td className="py-1.5 text-right tabular-nums">
                       {value(day.windSpeedMaxKmh)}
                     </td>
                   </tr>

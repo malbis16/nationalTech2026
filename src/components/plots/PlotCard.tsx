@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
 import type { Plot } from "@/domain/models";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { SimulatedBadge, StatusBadge } from "./badges";
 
 interface PlotCardProps {
   plot: Plot;
@@ -40,15 +41,11 @@ export function PlotCard({ plot, onEdit, onRemove }: PlotCardProps) {
   }
 
   return (
-    <li className="rounded-lg border border-line bg-surface p-4">
+    <li className="rounded-lg border border-line bg-surface p-4 shadow-sm">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="mr-auto font-semibold break-words">{plot.name}</h3>
-        <Badge tone={plot.status === "enabled" ? "brand" : "neutral"}>
-          {t.plots.status[plot.status]}
-        </Badge>
-        {plot.origin === "simulated" && (
-          <Badge tone="warning">{t.origin.simulated}</Badge>
-        )}
+        <StatusBadge status={plot.status} />
+        {plot.origin === "simulated" && <SimulatedBadge />}
       </div>
 
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">

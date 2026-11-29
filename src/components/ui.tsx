@@ -1,9 +1,11 @@
 import type { ComponentProps, ReactNode } from "react";
+import { Icon, type IconName } from "./icons";
 
 const BUTTON_STYLES = {
-  primary: "bg-brand text-on-brand hover:opacity-90",
-  secondary: "border border-line bg-surface hover:bg-surface-strong",
-  danger: "border border-danger text-danger hover:bg-danger hover:text-on-brand",
+  primary: "bg-brand text-on-brand enabled:hover:bg-brand-hover",
+  secondary: "border border-control enabled:hover:bg-surface-strong",
+  danger:
+    "border border-danger text-danger enabled:hover:bg-danger enabled:hover:text-on-danger",
 };
 
 export function Button({
@@ -14,41 +16,67 @@ export function Button({
   return (
     <button
       type="button"
-      className={`rounded px-3 py-1.5 text-sm font-medium disabled:opacity-60 ${BUTTON_STYLES[variant]} ${className}`}
+      className={`min-h-11 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60 sm:min-h-10 ${BUTTON_STYLES[variant]} ${className}`}
       {...props}
     />
   );
 }
 
+/**
+ * Cada tono significa una sola cosa en toda la aplicación:
+ * success = habilitada · warning = riesgo · neutral = informativo · simulated = procedencia.
+ */
+const BADGE_STYLES = {
+  success: "border-brand bg-brand text-on-brand",
+  warning: "border-accent bg-accent text-on-accent",
+  neutral: "border-surface-strong bg-surface-strong text-foreground",
+  outline: "border-control text-foreground",
+  simulated: "border-dashed border-control text-foreground",
+};
+
 export function Badge({
   tone = "neutral",
+  icon,
   children,
 }: {
-  tone?: "neutral" | "brand" | "warning";
+  tone?: keyof typeof BADGE_STYLES;
+  icon: IconName;
   children: ReactNode;
 }) {
-  const styles = {
-    neutral: "bg-surface-strong text-foreground",
-    brand: "bg-brand text-on-brand",
-    warning: "bg-accent text-on-brand",
-  };
   return (
     <span
-      className={`rounded px-2 py-0.5 text-xs font-medium ${styles[tone]}`}
+      className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium ${BADGE_STYLES[tone]}`}
     >
+      <Icon name={icon} className="size-3.5" />
       {children}
     </span>
   );
 }
 
-export function Notice({ children }: { children: ReactNode }) {
+const NOTICE_STYLES = {
+  warning: { box: "border-accent bg-warning-surface", icon: "warning" },
+  error: { box: "border-danger bg-surface", icon: "error" },
+} as const;
+
+export function Notice({
+  tone = "warning",
+  children,
+}: {
+  tone?: keyof typeof NOTICE_STYLES;
+  children: ReactNode;
+}) {
+  const { box, icon } = NOTICE_STYLES[tone];
   return (
-    <p
+    <div
       role="alert"
-      className="rounded border border-accent bg-surface px-3 py-2 text-sm"
+      className={`flex gap-2 rounded-md border-l-4 px-3 py-2 text-sm ${box}`}
     >
-      {children}
-    </p>
+      <Icon
+        name={icon}
+        className={`mt-0.5 size-4 ${tone === "error" ? "text-danger" : ""}`}
+      />
+      <p>{children}</p>
+    </div>
   );
 }
 
@@ -90,8 +118,8 @@ export function Field({
         id,
         "aria-invalid": Boolean(error),
         "aria-describedby": describedBy || undefined,
-        className: `mt-1 w-full rounded border bg-background px-3 py-2 ${
-          error ? "border-danger" : "border-muted"
+        className: `mt-1 min-h-11 w-full rounded-md border bg-background px-3 py-2 ${
+          error ? "border-2 border-danger" : "border-control"
         }`,
       })}
       {hint && (
@@ -100,7 +128,11 @@ export function Field({
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-danger">
+        <p
+          id={`${id}-error`}
+          className="mt-1 flex items-center gap-1 text-sm text-danger"
+        >
+          <Icon name="error" />
           {error}
         </p>
       )}

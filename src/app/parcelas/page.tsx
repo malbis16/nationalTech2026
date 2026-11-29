@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { DemoLoader } from "@/components/DemoLoader";
+import { Icon } from "@/components/icons";
+import { STATUS_ICONS } from "@/components/plots/badges";
 import { PlotCard } from "@/components/plots/PlotCard";
 import { PlotForm } from "@/components/plots/PlotForm";
 import { Button, Notice } from "@/components/ui";
@@ -67,9 +69,13 @@ export default function PlotsPage() {
         />
       </div>
 
-      {loadFailed && <Notice>{t.storage.loadFailed}</Notice>}
-      {saveFailed && <Notice>{t.storage.saveFailed}</Notice>}
-      <p role="status" className="text-sm text-brand empty:hidden">
+      {loadFailed && <Notice tone="error">{t.storage.loadFailed}</Notice>}
+      {saveFailed && <Notice tone="error">{t.storage.saveFailed}</Notice>}
+      <p
+        role="status"
+        className="flex items-center gap-2 text-sm font-medium text-brand empty:hidden"
+      >
+        {messageText && <Icon name="check" />}
         {messageText}
       </p>
 
@@ -95,9 +101,14 @@ export default function PlotsPage() {
             {PLOT_STATUSES.map((status) => (
               <div
                 key={status}
-                className="rounded-lg border border-line bg-surface p-3"
+                className={`rounded-lg border border-line bg-surface p-3 shadow-sm ${
+                  status === "enabled" ? "border-l-4 border-l-brand" : ""
+                }`}
               >
-                <dt className="text-xs text-muted">{t.plots.status[status]}</dt>
+                <dt className="flex items-center gap-1 text-xs text-muted">
+                  <Icon name={STATUS_ICONS[status]} className="size-3.5" />
+                  {t.plots.status[status]}
+                </dt>
                 <dd className="text-lg font-semibold">
                   {formatNumber(totals[status], locale)} ha
                 </dd>

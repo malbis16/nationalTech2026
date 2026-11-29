@@ -16,8 +16,10 @@ export function LanguageSelector() {
             type="button"
             aria-pressed={active}
             onClick={() => setLocale(option)}
-            className={`rounded px-3 py-1.5 text-sm font-medium uppercase ${
-              active ? "bg-brand text-on-brand" : "hover:bg-surface-strong"
+            className={`min-h-11 min-w-11 rounded-md px-3 text-sm font-medium uppercase transition-colors sm:min-h-10 sm:min-w-10 ${
+              active
+                ? "bg-header-muted text-on-header-active"
+                : "hover:bg-header-hover"
             }`}
           >
             {option}
