@@ -4,7 +4,7 @@ El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen
 
 - **Cultivo:** solo caña de azúcar.
 - **Cliente:** productores cañeros de la zona norte de Santa Cruz.
-- **Usuario:** supervisor de cosecha. **Nombre del cargo por confirmar**: no encontramos una fuente boliviana.
+- **Usuario:** supervisor de cosecha (cargo confirmado por el equipo).
 - **Diapositivas:** [presentación con notas](https://claude.ai/artifact/W3cUmGvJa9y8rkaQkCeAyX) (privada hasta
   compartirla) y copia sin internet en [Canalytics-pitch.pdf](Canalytics-pitch.pdf).
 
@@ -17,7 +17,7 @@ El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen
 | Espacio | Nuestra respuesta | En qué se apoya |
 |---|---|---|
 | Cliente | Productores cañeros del norte de Santa Cruz con varias parcelas | Definido por el equipo |
-| Usuario | Supervisor de cosecha | Definido por el equipo; cargo por confirmar |
+| Usuario | Supervisor de cosecha | Definido y confirmado por el equipo |
 | Problema | Saber cuál cosechar primero | Problema del documento |
 | Solución | Lista de prioridades que muestra el porqué | Funciona en `/prioridades` |
 | Alternativa | De memoria o con una planilla | **Supuesto: falta confirmarlo con cañeros** |

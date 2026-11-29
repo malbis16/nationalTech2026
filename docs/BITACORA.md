@@ -570,7 +570,7 @@ lo cubrían; se corrigió y se agregó el caso.
 **Decisiones**
 
 - Se dice de forma expresa que es solo caña de azúcar.
-- Cliente: productores del norte de Santa Cruz. Usuario: supervisor de cosecha (cargo por confirmar).
+- Cliente: productores del norte de Santa Cruz. Usuario: supervisor de cosecha (cargo confirmado por el equipo).
 - Las imágenes de la aplicación son capturas reales con clima real y parcelas simuladas; se indica en ellas.
 - No se agregaron cifras nuevas: solo las ya citadas en PITCH y COSTOS.
 
@@ -584,4 +584,4 @@ lo cubrían; se corrigió y se agregó el caso.
 - Cada diapositiva se revisó como imagen. Los puntajes coinciden con la aplicación: 76,9 y 62,8; con Centro
   habilitada hace 12 días, 94,3 y primer puesto. Se detectó el error 429 de Open-Meteo y se repitieron las
   capturas cuando respondió.
-- **No verificado**: ensayo con cronómetro, nombre del cargo y lectura por un productor.
+- **No verificado**: ensayo con cronómetro y lectura por un productor.
