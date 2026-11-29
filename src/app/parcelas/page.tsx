@@ -6,7 +6,8 @@ import { Icon } from "@/components/icons";
 import { STATUS_ICONS } from "@/components/plots/badges";
 import { PlotCard } from "@/components/plots/PlotCard";
 import { PlotForm } from "@/components/plots/PlotForm";
-import { Button, Notice } from "@/components/ui";
+import { StorageNotices } from "@/components/StorageNotices";
+import { Button } from "@/components/ui";
 import { PLOT_STATUSES, type Plot } from "@/domain/models";
 import { areaByStatus, removePlot, savePlot } from "@/domain/scenario";
 import { formatNumber } from "@/i18n/format";
@@ -26,7 +27,7 @@ export default function PlotsPage() {
 
   if (!state) return <p>{t.common.loading}</p>;
 
-  const { scenario, loadFailed, saveFailed } = state;
+  const { scenario } = state;
   const totals = areaByStatus(scenario.plots);
   const messageText = message && {
     saved: t.plots.saved,
@@ -69,8 +70,7 @@ export default function PlotsPage() {
         />
       </div>
 
-      {loadFailed && <Notice tone="error">{t.storage.loadFailed}</Notice>}
-      {saveFailed && <Notice tone="error">{t.storage.saveFailed}</Notice>}
+      <StorageNotices state={state} />
       <p
         role="status"
         className="flex items-center gap-2 text-sm font-medium text-brand empty:hidden"

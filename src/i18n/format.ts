@@ -5,6 +5,8 @@ const TAGS: Record<Locale, string> = { es: "es-BO", en: "en-US" };
 export function formatNumber(value: number, locale: Locale): string {
   return new Intl.NumberFormat(TAGS[locale], {
     maximumFractionDigits: 2,
+    // Sin separador de miles, igual que lo piden los formularios.
+    useGrouping: false,
   }).format(value);
 }
 

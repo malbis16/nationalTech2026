@@ -1,10 +1,15 @@
-import { parseDecimal, parseOptionalDecimal } from "./formNumbers";
+import {
+  hasAmbiguousThousands,
+  parseDecimal,
+  parseOptionalDecimal,
+} from "./formNumbers";
 import {
   plotSchema,
   type DataOrigin,
   type Plot,
   type PlotStatus,
 } from "./models";
+import { isNameTaken } from "./names";
 
 /** Valores tal como los escribe el usuario. */
 export interface PlotFormValues {
@@ -96,13 +101,15 @@ export function parsePlotForm(
   });
 
   const errors: PlotFormErrors = {};
+  for (const field of ["areaHa", "estimatedYieldTPerHa"] as const) {
+    if (hasAmbiguousThousands(values[field])) errors[field] = "number_ambiguous";
+  }
   for (const issue of result.error?.issues ?? []) {
     const field = issue.path.at(-1) as PlotFormField;
     errors[field] ??= issue.message;
   }
 
-  const name = normalizeName(values.name);
-  if (otherPlots.some((plot) => normalizeName(plot.name) === name)) {
+  if (isNameTaken(values.name, otherPlots)) {
     errors.name ??= "name_duplicate";
   }
   if (enabledSince !== null && enabledSince > today) {
@@ -112,8 +119,4 @@ export function parsePlotForm(
   return result.success && Object.keys(errors).length === 0
     ? { plot: result.data }
     : { errors };
-}
-
-function normalizeName(name: string) {
-  return name.trim().toLocaleLowerCase("es");
 }

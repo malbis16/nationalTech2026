@@ -227,3 +227,34 @@ lo cubrían; se corrigió y se agregó el caso.
 - La probabilidad es la máxima entre las horas del día, según Open-Meteo. Si falta uno de los datos,
   no se concluye nada.
 - Verificación: 149 de 149 pruebas; lint, tipos y build sin errores; alerta visible en el navegador.
+
+## Paso 5 — Recursos (2026-11-29)
+
+**Realizado**
+
+- Página `/recursos`: cosechadoras (agregar, editar, eliminar y cambiar disponibilidad), transporte y
+  recepción del ingenio.
+- Indicadores del documento: capacidad disponible, superficie habilitada y déficit para una jornada.
+
+**Decisiones**
+
+- Solo los equipos disponibles suman capacidad; en mantenimiento o no disponibles, no.
+- Transporte y recepción: vacío es «no declarada» y 0 es «sin capacidad».
+- Al editar transporte y recepción simulados, siguen como simulados salvo que el usuario marque que
+  son propios.
+- Se rechaza «1.200» en cantidades (también en parcelas), porque puede ser 1200 o 1,2. Los números se
+  muestran sin separador de miles para que coincidan con lo que piden los formularios.
+- El déficit se presenta como cálculo teórico que no equivale a una pérdida agrícola.
+
+**Autoría**
+
+- Participante: requisitos, fórmulas de capacidad y déficit (documento de contexto), aprobación del
+  paso y commits.
+- Claude Code: diseño, código, textos, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 177 de 177. Lint, tipos y build: sin errores.
+- Navegador: alta, baja, disponibilidad, errores de formulario, capacidad 0 y no declarada, cambio de
+  procedencia, inglés, modo oscuro y móvil. Con la cosechadora A en mantenimiento: 12 ha/jornada y
+  déficit de 43 ha.

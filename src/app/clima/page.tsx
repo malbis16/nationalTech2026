@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { Button, Notice } from "@/components/ui";
+import { StorageNotices } from "@/components/StorageNotices";
+import { Button } from "@/components/ui";
 import { ForecastCard } from "@/components/weather/ForecastCard";
 import type { Scenario } from "@/domain/models";
 import { forecastKey, RAIN_ALERT } from "@/domain/weather";
@@ -57,7 +58,7 @@ export default function WeatherPage() {
         )}
       </div>
 
-      {state.loadFailed && <Notice tone="error">{t.storage.loadFailed}</Notice>}
+      <StorageNotices state={state} />
 
       {plots.length === 0 ? (
         <p className="text-muted">
