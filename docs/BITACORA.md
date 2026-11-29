@@ -559,3 +559,81 @@ lo cubrían; se corrigió y se agregó el caso.
 
 - `npm test`: 317 de 317 (se quitaron dos comprobaciones del color de la marca anterior). Lint, tipos y build:
   sin errores. Navegador: claro y oscuro, escritorio y 375 px; los tres íconos se publican.
+
+## Paso 15 — Pitch y diapositivas (2026-11-29)
+
+**Realizado**
+
+- Nueve diapositivas con notas del orador, centradas en Prioridades, y copia en `docs/Canalytics-pitch.pdf`.
+- Guion de 3 minutos ajustado a las diapositivas y a la demostración en vivo.
+
+**Decisiones**
+
+- Se dice de forma expresa que es solo caña de azúcar.
+- Cliente: productores del norte de Santa Cruz. Usuario: supervisor de cosecha (cargo confirmado por el equipo).
+- Las imágenes de la aplicación son capturas reales con clima real y parcelas simuladas; se indica en ellas.
+- No se agregaron cifras nuevas: solo las ya citadas en PITCH y COSTOS.
+
+**Autoría**
+
+- Participante: enfoque, cultivo, cliente y usuario.
+- Claude Code: guion, diapositivas, capturas y PDF.
+
+**Verificación**
+
+- Cada diapositiva se revisó como imagen. Los puntajes coinciden con la aplicación: 76,9 y 62,8; con Centro
+  habilitada hace 12 días, 94,3 y primer puesto. Se detectó el error 429 de Open-Meteo y se repitieron las
+  capturas cuando respondió.
+- **No verificado**: ensayo con cronómetro y lectura por un productor.
+
+## Paso 16 — Video de un minuto (2026-11-29)
+
+**Realizado**
+
+- `docs/Canalytics-video.mp4`: 60 s, 1920 × 1080, sin sonido, con subtítulos en español e inglés a la vista y
+  en archivos `.srt`.
+- Diapositiva de video a pantalla completa. Las tres de Prioridades quedan ocultas como respaldo, para no
+  repetir lo que ya muestra el video.
+- Guion ajustado: voz sobre el video y una demostración en vivo distinta.
+
+**Decisiones**
+
+- Se grabó la aplicación real, con clima real y parcelas simuladas; el video lo dice al final.
+- El asistente se muestra sin respuesta: no se llamó a Gemini ni se simuló su texto.
+- El título y el final del video no repiten la portada ni el cierre de la presentación.
+
+**Autoría**
+
+- Participante: pidió el video, su duración, los idiomas y que no fuera redundante.
+- Claude Code: guion, grabación, edición, subtítulos y diapositiva.
+
+**Verificación**
+
+- Duración de 60,00 s; cuadros revisados a lo largo del video. Puntajes en pantalla: 76,9 y 62,8; luego 94,3.
+  La primera compresión borraba los textos pequeños y se cambió el codificador.
+- **No verificado**: reproducción dentro del modo presentación y ensayo con cronómetro.
+
+## Paso 17 — Presentación en PowerPoint y guion alineado (2026-11-29)
+
+**Realizado**
+
+- `docs/Canalytics-pitch.pptx`: ocho diapositivas y tres de respaldo ocultas, con textos editables, notas y el
+  video incrustado en la diapositiva 4. El PDF se volvió a exportar desde PowerPoint.
+- Diapositiva nueva para la demostración en vivo, que antes estaba en el guion y no en la presentación.
+- El guion va diapositiva por diapositiva, con los mismos datos y frases que se ven.
+
+**Decisiones**
+
+- El `.pptx` es la versión válida; reemplaza a la presentación web.
+- Tipografía Segoe UI, porque Geist no viene instalada en Windows.
+
+**Autoría**
+
+- Participante: pidió el formato, la diapositiva del video y la coherencia con el guion.
+- Claude Code: presentación, notas y guion.
+
+**Verificación**
+
+- Creada y exportada con PowerPoint; las once diapositivas se revisaron como imagen. Reproducción del video
+  comprobada en modo presentación.
+- **No verificado**: ensayo con cronómetro y el equipo donde se presentará.
