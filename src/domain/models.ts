@@ -5,12 +5,8 @@ import { z } from "zod";
  * no puedan divergir. Los mensajes de error son códigos: la interfaz los traduce.
  */
 
-export const PLOT_STATUSES = [
-  "growing",
-  "near_harvest",
-  "ready",
-  "harvested",
-] as const;
+/** Solo el productor o técnico habilita una parcela; el sistema nunca deduce la madurez. */
+export const PLOT_STATUSES = ["follow_up", "enabled", "harvested"] as const;
 export const MACHINE_STATUSES = [
   "available",
   "maintenance",
@@ -45,13 +41,25 @@ export const plotSchema = z
     areaHa: z.number("area_invalid").positive("area_invalid"),
     coordinates: coordinatesSchema,
     status: z.enum(PLOT_STATUSES, "status_invalid"),
-    /** Día en que el productor confirmó que está lista; null si no aplica o se desconoce. */
-    readySince: isoDate.nullable(),
+    /** Día en que se habilitó para cosecha; null si no aplica o se desconoce. */
+    enabledSince: isoDate.nullable(),
+    /** Declarado por el productor; null si no hay un dato confiable. Nunca se estima solo. */
+    estimatedYieldTPerHa: z
+      .number("yield_invalid")
+      .positive("yield_invalid")
+      .nullable(),
+    /** Edad y °Brix son informativos: no habilitan la parcela. */
+    caneAgeMonths: z.number("age_invalid").positive("age_invalid").nullable(),
+    brixDegrees: z
+      .number("brix_invalid")
+      .positive("brix_invalid")
+      .max(100, "brix_invalid")
+      .nullable(),
     origin: z.enum(DATA_ORIGINS, "origin_invalid"),
   })
-  .refine((plot) => plot.status === "ready" || plot.readySince === null, {
-    path: ["readySince"],
-    message: "ready_since_requires_ready",
+  .refine((plot) => plot.status === "enabled" || plot.enabledSince === null, {
+    path: ["enabledSince"],
+    message: "enabled_since_requires_enabled",
   });
 
 export const machineSchema = z.object({
@@ -59,6 +67,18 @@ export const machineSchema = z.object({
   name,
   capacityHaPerDay: z.number("capacity_invalid").positive("capacity_invalid"),
   status: z.enum(MACHINE_STATUSES, "status_invalid"),
+  origin: z.enum(DATA_ORIGINS, "origin_invalid"),
+});
+
+/** Capacidad diaria en toneladas: null es «no declarada»; 0 es «sin capacidad». */
+const dailyTonnes = z
+  .number("daily_tonnes_invalid")
+  .min(0, "daily_tonnes_invalid")
+  .nullable();
+
+export const logisticsSchema = z.object({
+  transportTPerDay: dailyTonnes,
+  millReceptionTPerDay: dailyTonnes,
   origin: z.enum(DATA_ORIGINS, "origin_invalid"),
 });
 
@@ -71,6 +91,7 @@ export const scenarioSchema = z.object({
   version: z.literal(1, "version_unsupported"),
   plots: z.array(plotSchema).refine(hasUniqueIds, "duplicate_ids"),
   machines: z.array(machineSchema).refine(hasUniqueIds, "duplicate_ids"),
+  logistics: logisticsSchema,
 });
 
 /** Un dato que la fuente no entrega es null, nunca cero. */
@@ -100,6 +121,7 @@ export type DataOrigin = (typeof DATA_ORIGINS)[number];
 export type Coordinates = z.infer<typeof coordinatesSchema>;
 export type Plot = z.infer<typeof plotSchema>;
 export type Machine = z.infer<typeof machineSchema>;
+export type Logistics = z.infer<typeof logisticsSchema>;
 export type Scenario = z.infer<typeof scenarioSchema>;
 export type ForecastDay = z.infer<typeof forecastDaySchema>;
 export type Forecast = z.infer<typeof forecastSchema>;

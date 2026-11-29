@@ -89,3 +89,35 @@ número correcto no garantizan que el texto sea correcto: hay que validar tambi�
 **Verificación**
 
 - `npm test`: 31 de 31 pruebas. Lint, tipos y build: sin errores.
+
+## Paso 2b — Cambio de cultivo: de soya a caña de azúcar (2026-11-29)
+
+**Motivo:** el participante actualizó el documento de contexto. Las entradas anteriores se conservan
+como historia; donde dicen soya, describen el enfoque vigente en ese momento.
+
+**Realizado**
+
+- Estados de parcela: en seguimiento, habilitada y cosechada.
+- Datos opcionales de la parcela: fecha de habilitación (reemplaza a `readySince`), rendimiento
+  estimado (t/ha), edad (meses) y °Brix.
+- Transporte y recepción del ingenio como capacidades diarias en toneladas.
+- El módulo «Maquinaria» pasa a «Recursos». Textos, README, nombre del paquete y escenario adaptados.
+
+**Decisiones**
+
+- Maquinaria en ha/jornada; transporte y recepción en t/día. Se comparan solo si el productor declara
+  el rendimiento de la parcela; si falta, se avisará que la restricción no pudo evaluarse.
+- Capacidad no declarada (`null`) y sin capacidad (`0`) son casos distintos.
+- Edad y °Brix son informativos: no habilitan una parcela.
+- Son inventados para la demostración: rendimientos, edades, °Brix, transporte (1200 t/día),
+  recepción (1400 t/día), fechas, clima y coordenadas.
+
+**Autoría**
+
+- Participante: cambio de cultivo, documento actualizado, elección de unidades, estados y datos de
+  condición, y commits.
+- Claude Code: opciones propuestas, adaptación del código, datos ficticios y pruebas.
+
+**Verificación**
+
+- `npm test`: 39 de 39 pruebas. Lint, tipos y build: sin errores.

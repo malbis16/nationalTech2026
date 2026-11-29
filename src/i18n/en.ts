@@ -2,7 +2,7 @@ import type { Dictionary } from "./es";
 
 export const en: Dictionary = {
   app: {
-    title: "Smart soybean harvest planner",
+    title: "Smart sugarcane harvest planner",
     tagline: "From farm data to AI-assisted decisions.",
     disclaimer:
       "Decision-support tool. The final decision always belongs to the grower.",
@@ -15,7 +15,7 @@ export const en: Dictionary = {
   modules: {
     plots: {
       name: "Plots",
-      description: "Register and manage soybean plots.",
+      description: "Register and manage sugarcane plots.",
     },
     weather: {
       name: "Weather",
@@ -25,13 +25,13 @@ export const en: Dictionary = {
       name: "Priorities",
       description: "Deterministic eligibility and scoring engine.",
     },
-    machinery: {
-      name: "Machinery",
-      description: "Harvester records and availability.",
+    resources: {
+      name: "Resources",
+      description: "Harvesters, transport and mill reception.",
     },
     planning: {
       name: "Planning",
-      description: "Machinery allocation by workday.",
+      description: "Allocation by workday and capacity checks.",
     },
     assistant: {
       name: "AI assistant",

@@ -17,7 +17,7 @@ import {
   type Locale,
 } from ".";
 
-const STORAGE_KEY = "planificador-soya:locale";
+const STORAGE_KEY = "planificador-cosecha:locale";
 
 // Respaldo en memoria: el selector sigue funcionando si localStorage está bloqueado.
 let memoryLocale: Locale = DEFAULT_LOCALE;

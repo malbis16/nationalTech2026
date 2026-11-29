@@ -2,9 +2,11 @@ import { addDays } from "./dates";
 import type { Forecast, ForecastDay, Scenario } from "./models";
 
 /**
- * Escenario FICTICIO de demostración. Superficies, estados y capacidades salen del documento de
- * contexto. Las coordenadas son puntos de referencia aproximados en Santa Cruz (Bolivia), no
- * parcelas reales. `today` (AAAA-MM-DD) se recibe como parámetro para que sea reproducible.
+ * Escenario FICTICIO de demostración. Superficies, estados y capacidades de cosechadoras salen del
+ * documento de contexto. Rendimientos, edades, °Brix, transporte, recepción y fechas son inventados;
+ * las coordenadas son puntos aproximados en Santa Cruz (Bolivia), no parcelas reales. Parcela Sur
+ * deja datos en null a propósito, para mostrar cómo se trata la información faltante.
+ * `today` (AAAA-MM-DD) se recibe como parámetro para que sea reproducible.
  */
 export function createDemoScenario(today: string): Scenario {
   return {
@@ -14,27 +16,36 @@ export function createDemoScenario(today: string): Scenario {
         id: "demo-norte",
         name: "Parcela Norte",
         areaHa: 35,
-        coordinates: { latitude: -17.26, longitude: -62.46 },
-        status: "ready",
-        readySince: addDays(today, -4),
+        coordinates: { latitude: -17.1, longitude: -63.24 },
+        status: "enabled",
+        enabledSince: addDays(today, -4),
+        estimatedYieldTPerHa: 55,
+        caneAgeMonths: 12,
+        brixDegrees: 19,
         origin: "simulated",
       },
       {
         id: "demo-centro",
         name: "Parcela Centro",
         areaHa: 20,
-        coordinates: { latitude: -17.33, longitude: -62.46 },
-        status: "ready",
-        readySince: addDays(today, -1),
+        coordinates: { latitude: -17.16, longitude: -63.24 },
+        status: "enabled",
+        enabledSince: addDays(today, -1),
+        estimatedYieldTPerHa: 50,
+        caneAgeMonths: 11,
+        brixDegrees: 18,
         origin: "simulated",
       },
       {
         id: "demo-sur",
         name: "Parcela Sur",
         areaHa: 40,
-        coordinates: { latitude: -17.4, longitude: -62.46 },
-        status: "near_harvest",
-        readySince: null,
+        coordinates: { latitude: -17.22, longitude: -63.24 },
+        status: "follow_up",
+        enabledSince: null,
+        estimatedYieldTPerHa: null,
+        caneAgeMonths: 9,
+        brixDegrees: null,
         origin: "simulated",
       },
     ],
@@ -54,6 +65,11 @@ export function createDemoScenario(today: string): Scenario {
         origin: "simulated",
       },
     ],
+    logistics: {
+      transportTPerDay: 1200,
+      millReceptionTPerDay: 1400,
+      origin: "simulated",
+    },
   };
 }
 
@@ -72,7 +88,7 @@ const DEMO_WEATHER = [
 export function createDemoForecast(today: string): Forecast {
   return {
     source: "simulated",
-    coordinates: { latitude: -17.33, longitude: -62.46 },
+    coordinates: { latitude: -17.16, longitude: -63.24 },
     fetchedAt: `${today}T06:00:00-04:00`,
     days: DEMO_WEATHER.map(
       ([rain, probability, temperature, wind], index): ForecastDay => ({

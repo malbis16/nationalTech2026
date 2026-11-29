@@ -1,7 +1,7 @@
-# Planificador inteligente de cosecha de soya
+# Planificador inteligente de cosecha de caña de azúcar
 
-Proyecto de hackathon (repositorio `nationalTech2026`). Analiza parcelas de soya, pronóstico
-meteorológico y maquinaria para proponer prioridades y planes de cosecha, combinando un motor de
+Proyecto de hackathon (repositorio `nationalTech2026`). Analiza parcelas de caña de azúcar,
+pronóstico meteorológico, maquinaria, transporte y recepción del ingenio para proponer prioridades y planes de cosecha, combinando un motor de
 reglas determinista con un asistente de IA.
 
 > Estado: en desarrollo. El avance por pasos está en [docs/BITACORA.md](docs/BITACORA.md).

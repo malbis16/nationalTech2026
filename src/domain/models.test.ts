@@ -3,6 +3,7 @@ import { addDays } from "./dates";
 import { createDemoForecast, createDemoScenario } from "./demoScenario";
 import {
   forecastSchema,
+  logisticsSchema,
   machineSchema,
   plotSchema,
   scenarioSchema,
@@ -15,7 +16,11 @@ const [plot] = scenario.plots;
 const [machine] = scenario.machines;
 
 function errorCodes(
-  schema: typeof plotSchema | typeof machineSchema | typeof scenarioSchema,
+  schema:
+    | typeof plotSchema
+    | typeof machineSchema
+    | typeof logisticsSchema
+    | typeof scenarioSchema,
   value: unknown,
 ) {
   const result = schema.safeParse(value);
@@ -46,26 +51,62 @@ describe("parcela", () => {
   });
 
   it("rechaza un estado desconocido", () => {
-    expect(errorCodes(plotSchema, { ...plot, status: "lista" })).toEqual([
+    expect(errorCodes(plotSchema, { ...plot, status: "madura" })).toEqual([
       "status_invalid",
     ]);
   });
 
-  it("no admite fecha de lista en una parcela que no está lista", () => {
+  it("no admite fecha de habilitación en una parcela no habilitada", () => {
     expect(
-      errorCodes(plotSchema, { ...plot, status: "near_harvest" }),
-    ).toEqual(["ready_since_requires_ready"]);
+      errorCodes(plotSchema, { ...plot, status: "follow_up" }),
+    ).toEqual(["enabled_since_requires_enabled"]);
   });
 
-  it("admite una parcela lista sin fecha conocida", () => {
-    expect(errorCodes(plotSchema, { ...plot, readySince: null })).toEqual([]);
+  it("admite una parcela habilitada sin fecha conocida", () => {
+    expect(errorCodes(plotSchema, { ...plot, enabledSince: null })).toEqual([]);
   });
 
   it("rechaza una fecha inexistente", () => {
     expect(
-      errorCodes(plotSchema, { ...plot, readySince: "2026-02-30" }),
+      errorCodes(plotSchema, { ...plot, enabledSince: "2026-02-30" }),
     ).toEqual(["date_invalid"]);
   });
+});
+
+describe("condición de la caña", () => {
+  it.each([
+    ["estimatedYieldTPerHa", 0, "yield_invalid"],
+    ["estimatedYieldTPerHa", -10, "yield_invalid"],
+    ["caneAgeMonths", 0, "age_invalid"],
+    ["brixDegrees", 0, "brix_invalid"],
+    ["brixDegrees", 101, "brix_invalid"],
+  ])("rechaza %s = %s", (field, value, code) => {
+    expect(errorCodes(plotSchema, { ...plot, [field]: value })).toEqual([code]);
+  });
+
+  it("admite que el productor no conozca estos datos", () => {
+    expect(
+      errorCodes(plotSchema, {
+        ...plot,
+        estimatedYieldTPerHa: null,
+        caneAgeMonths: null,
+        brixDegrees: null,
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe("transporte y recepción", () => {
+  it.each(["transportTPerDay", "millReceptionTPerDay"])(
+    "%s distingue no declarado (null), sin capacidad (0) e inválido (-1)",
+    (field) => {
+      const codes = (value: number | null) =>
+        errorCodes(logisticsSchema, { ...scenario.logistics, [field]: value });
+      expect(codes(null)).toEqual([]);
+      expect(codes(0)).toEqual([]);
+      expect(codes(-1)).toEqual(["daily_tonnes_invalid"]);
+    },
+  );
 });
 
 describe("maquinaria", () => {
@@ -91,7 +132,16 @@ describe("escenario", () => {
 
   it("el escenario vacío es válido", () => {
     expect(
-      errorCodes(scenarioSchema, { version: 1, plots: [], machines: [] }),
+      errorCodes(scenarioSchema, {
+        version: 1,
+        plots: [],
+        machines: [],
+        logistics: {
+          transportTPerDay: null,
+          millReceptionTPerDay: null,
+          origin: "user",
+        },
+      }),
     ).toEqual([]);
   });
 });
@@ -135,19 +185,23 @@ describe("escenario de demostración", () => {
 
   it("marca todos sus datos como simulados", () => {
     expect(forecast.source).toBe("simulated");
-    for (const item of [...scenario.plots, ...scenario.machines]) {
+    for (const item of [
+      ...scenario.plots,
+      ...scenario.machines,
+      scenario.logistics,
+    ]) {
       expect(item.origin).toBe("simulated");
     }
   });
 
-  it("reproduce las cifras del documento: 55 ha listas y 30 ha por jornada", () => {
-    const readyHa = scenario.plots
-      .filter((p) => p.status === "ready")
+  it("reproduce las cifras del documento: 55 ha habilitadas y 30 ha por jornada", () => {
+    const enabledHa = scenario.plots
+      .filter((p) => p.status === "enabled")
       .reduce((sum, p) => sum + p.areaHa, 0);
     const capacity = scenario.machines
       .filter((m) => m.status === "available")
       .reduce((sum, m) => sum + m.capacityHaPerDay, 0);
-    expect(readyHa).toBe(55);
+    expect(enabledHa).toBe(55);
     expect(capacity).toBe(30);
   });
 });

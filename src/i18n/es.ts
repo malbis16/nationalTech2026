@@ -1,6 +1,6 @@
 export const es = {
   app: {
-    title: "Planificador inteligente de cosecha de soya",
+    title: "Planificador inteligente de cosecha de caña de azúcar",
     tagline: "De la información agrícola a las decisiones asistidas por IA.",
     disclaimer:
       "Herramienta de apoyo. La decisión final corresponde siempre al productor.",
@@ -13,7 +13,7 @@ export const es = {
   modules: {
     plots: {
       name: "Parcelas",
-      description: "Registro y administración de parcelas de soya.",
+      description: "Registro y administración de parcelas de caña de azúcar.",
     },
     weather: {
       name: "Clima",
@@ -23,13 +23,13 @@ export const es = {
       name: "Prioridades",
       description: "Motor determinista de elegibilidad y puntuación.",
     },
-    machinery: {
-      name: "Maquinaria",
-      description: "Registro y disponibilidad de cosechadoras.",
+    resources: {
+      name: "Recursos",
+      description: "Cosechadoras, transporte y recepción del ingenio.",
     },
     planning: {
       name: "Planificación",
-      description: "Asignación de maquinaria por jornadas.",
+      description: "Asignación por jornadas y control de capacidades.",
     },
     assistant: {
       name: "Asistente IA",

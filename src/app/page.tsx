@@ -6,7 +6,7 @@ const MODULES = [
   "plots",
   "weather",
   "priorities",
-  "machinery",
+  "resources",
   "planning",
   "assistant",
 ] as const;
