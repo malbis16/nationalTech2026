@@ -50,33 +50,36 @@
   --brand-mark: #8ca98c;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
+/* Impreso siempre en claro */
+@media not print {
+  [data-theme="dark"] {
+    color-scheme: dark;
 
-  --background: #0b0f0d;
-  --surface: #131a15;
-  --surface-strong: #253327;
-  --warning-surface: #2e2a1b;
-  --field: #101712;
+    --background: #0b0f0d;
+    --surface: #131a15;
+    --surface-strong: #253327;
+    --warning-surface: #2e2a1b;
+    --field: #101712;
 
-  --line: #27342a;
-  --control: #7b967b;
-  --foreground: #e7ede5;
-  --muted: #8ca98c;
+    --line: #27342a;
+    --control: #7b967b;
+    --foreground: #e7ede5;
+    --muted: #8ca98c;
 
-  --brand: #8ca98c;
-  --brand-hover: #d9c7a3;
-  --on-brand: #0b0f0d;
+    --brand: #8ca98c;
+    --brand-hover: #d9c7a3;
+    --on-brand: #0b0f0d;
 
-  --growth: #5fa356;
-  --water: #4a8fd0;
+    --growth: #5fa356;
+    --water: #4a8fd0;
 
-  --warning: #d0ab72;
+    --warning: #d0ab72;
 
-  --danger: #e5937f;
-  --on-danger: #0b0f0d;
+    --danger: #e5937f;
+    --on-danger: #0b0f0d;
 
-  --focus: #b08d57;
+    --focus: #b08d57;
+  }
 }
 
 @theme inline {
@@ -281,6 +284,28 @@ button:not(:disabled) {
 header :focus-visible,
 .field-cover :focus-visible {
   outline-color: var(--header-foreground);
+}
+
+/* Al imprimir se usan los colores claros y no se cortan los bloques */
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+    print-color-adjust: exact;
+  }
+
+  section.panel,
+  li,
+  tr,
+  dl > div {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -38,6 +38,7 @@ Abrir http://localhost:3000 y cargar el escenario de demostración en **Parcelas
 | `/planificacion` | Hasta 7 jornadas con control de capacidades | No |
 | `/asistente` | Explicaciones y alternativas recalculadas | Sí |
 | `/comparacion` | Modos sin IA y con IA; registro de la decisión | Opcional |
+| `/manual` | Manual de usuario, también imprimible en PDF | No |
 
 ### Cómo se calcula la prioridad
 

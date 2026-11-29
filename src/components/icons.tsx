@@ -19,6 +19,7 @@ const PATHS = {
   ranking: "M3 5h14M3 10h9M3 15h5",
   calendar: "M3 5h14v12H3V5zM3 9h14M7 3v4M13 3v4",
   columns: "M3 4h6v12H3V4zM11 4h6v12h-6V4z",
+  book: "M10 5c-2-1.500-4.500-2-7-2v12c2.500 0 5 .5 7 2 2-1.500 4.500-2 7-2V3c-2.500 0-5 .5-7 2zM10 5v12",
   menu: "M3 6h14M3 10h14M3 14h14",
   close: "M5 5l10 10M15 5L5 15",
   arrow: "M4 10h12M11 5l5 5-5 5",

@@ -26,6 +26,7 @@ export const en: Dictionary = {
     closeMenu: "Close menu",
     label: "Sections",
     home: "Home",
+    manual: "User manual",
     skip: "Skip to content",
     groups: {
       data: "Field data",

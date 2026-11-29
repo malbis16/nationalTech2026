@@ -509,3 +509,29 @@ lo cubrían; se corrigió y se agregó el caso.
 - Navegador: Prioridades en claro y oscuro, a 375 y 1440 px, en español e inglés; mapa en Inicio y Parcelas;
   selección desde la lista y el mapa; croquis al bloquear las imágenes. Norte 76,9 y Centro 62,8.
 - **No verificado**: los gestos táctiles en un teléfono real ni la disponibilidad del servicio en la sede.
+
+## Paso 13 — Manual de usuario (2026-11-29)
+
+**Realizado**
+
+- Sección `/manual`, en español e inglés, desde el menú y la portada sin datos: primeros pasos, uso de las
+  siete secciones, datos de una parcela, ejemplo del puntaje, señales, problemas frecuentes, datos y glosario.
+- Botón para imprimir o guardar en PDF, con estilos de impresión siempre en claro.
+
+**Decisiones**
+
+- Los nombres de botones y los valores de las reglas se toman de la aplicación: si cambian, el manual cambia.
+- Las señales se muestran con los mismos componentes que usa la plataforma.
+
+**Autoría**
+
+- Participante: pidió la sección de manual.
+- Claude Code: redacción, diseño, código y verificación.
+
+**Verificación**
+
+- `npm test`: 319 de 319; incluye que ambos idiomas tengan los mismos apartados y que no falte una sección.
+  La prueba detectó un valor sin reemplazar en la regla de alerta, y se corrigió. Lint, tipos y build: sin
+  errores.
+- Navegador: escritorio en claro y español, móvil a 375 px en oscuro e inglés. PDF generado y revisado.
+- **No verificado**: lectura del manual por un productor.

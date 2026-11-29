@@ -52,6 +52,12 @@ export default function HomePage() {
             <div className="text-header-strong">
               <DemoLoader scenario={scenario} onLoaded={() => {}} />
             </div>
+            <Link
+              href="/manual"
+              className="inline-flex min-h-11 items-center text-sm text-header-strong underline underline-offset-4"
+            >
+              {t.nav.manual}
+            </Link>
           </div>
         </div>
       </section>

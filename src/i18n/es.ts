@@ -24,6 +24,7 @@ export const es = {
     closeMenu: "Cerrar menú",
     label: "Secciones",
     home: "Inicio",
+    manual: "Manual de usuario",
     skip: "Ir al contenido",
     groups: {
       data: "Datos de campo",
