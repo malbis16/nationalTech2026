@@ -27,7 +27,7 @@ La clave de IA se configura copiando `.env.example` como `.env.local`, que no se
 | `src/components` | Componentes de interfaz | Iniciada |
 | `src/i18n` | Textos en español e inglés | Iniciada |
 | `src/domain` | Modelos, reglas, prioridades y planificador, sin dependencias de interfaz | Iniciada |
-| `src/services` | Open-Meteo, proveedor de IA y persistencia local | Prevista |
+| `src/services` | Persistencia local; más adelante, Open-Meteo y proveedor de IA | Iniciada |
 | `docs` | Bitácora y documentación | Iniciada |
 
 ## Principio de diseño

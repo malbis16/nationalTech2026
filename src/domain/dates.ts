@@ -4,3 +4,10 @@ export function addDays(isoDate: string, days: number): string {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
+
+/** Fecha AAAA-MM-DD en Bolivia (UTC-4 todo el año), sin importar la zona del equipo. */
+export function todayInBolivia(now: Date = new Date()): string {
+  return new Date(now.getTime() - 4 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+}

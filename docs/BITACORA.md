@@ -121,3 +121,35 @@ como historia; donde dicen soya, describen el enfoque vigente en ese momento.
 **Verificación**
 
 - `npm test`: 39 de 39 pruebas. Lint, tipos y build: sin errores.
+
+## Paso 3 — Gestión de parcelas (2026-11-29)
+
+**Realizado**
+
+- Página `/parcelas`: agregar, editar, eliminar con confirmación y superficie por estado.
+- Carga del escenario de demostración, con confirmación si ya hay datos.
+- Guardado en el navegador (`localStorage`) y navegación entre secciones.
+- La lógica (`src/domain`, `src/services`) está separada de la interfaz (`src/components`).
+
+**Decisiones**
+
+- Un campo opcional vacío se guarda como «sin dato», no como cero.
+- Se acepta punto o coma solo como decimal; «1.200,5» se rechaza en vez de interpretarse.
+- Si una parcela deja de estar habilitada, se descarta su fecha de habilitación. No se admiten fechas
+  futuras ni nombres repetidos. «Hoy» se calcula con la hora de Bolivia.
+- Una parcela simulada sigue marcada como simulada aunque se edite.
+- Si los datos guardados son ilegibles, se avisa y se respaldan antes de sobrescribir. Si no se puede
+  guardar, se avisa y el cambio queda solo en memoria.
+- La interfaz pide no usar nombres de personas para las parcelas (privacidad).
+
+**Autoría**
+
+- Participante: requisitos (documento de contexto), aprobación del paso y commits.
+- Claude Code: diseño, código, textos, pruebas y verificación.
+
+**Verificación**
+
+- `npm test`: 69 de 69 pruebas. Lint, tipos y build: sin errores.
+- Navegador: crear, editar, cancelar, eliminar, cargar demostración, errores de validación, guardado
+  tras recargar, español e inglés y ancho móvil.
+- El aviso de datos ilegibles o no guardados se probó con pruebas automáticas, no en el navegador.

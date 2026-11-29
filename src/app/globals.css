@@ -9,6 +9,9 @@
   --line: #d5dccb;
   --muted: #566152;
   --brand: #2f6b34;
+  --danger: #a32a1c;
+  --warning: #7a4d00;
+  --warning-soft: #fdf1d8;
 }
 
 @theme inline {
@@ -19,6 +22,9 @@
   --color-line: var(--line);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
 }
 
 body {

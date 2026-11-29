@@ -6,9 +6,34 @@ export const es = {
       "Herramienta de apoyo. La decisión final corresponde siempre al productor.",
   },
   language: { label: "Idioma" },
+  nav: { label: "Secciones", home: "Inicio" },
+  common: {
+    loading: "Cargando…",
+    save: "Guardar",
+    cancel: "Cancelar",
+    edit: "Editar",
+    remove: "Eliminar",
+    confirm: "Sí, continuar",
+    unknown: "Sin dato",
+    optional: "opcional",
+  },
+  origin: { user: "Ingresado por el usuario", simulated: "Simulado" },
+  storage: {
+    loadFailed:
+      "Los datos guardados no se pudieron leer. Si guardas cambios, antes se hará una copia de respaldo en este navegador.",
+    saveFailed:
+      "No se pudo guardar en este navegador. Los cambios se perderán al cerrar la página.",
+  },
+  demo: {
+    load: "Cargar escenario de demostración",
+    replaceWarning:
+      "Se reemplazarán todas las parcelas y recursos actuales por datos simulados.",
+    loaded: "Escenario de demostración cargado. Sus datos son simulados.",
+  },
   home: {
     modulesTitle: "Módulos",
     statusPending: "Pendiente",
+    statusAvailable: "Disponible",
   },
   modules: {
     plots: {
@@ -35,6 +60,68 @@ export const es = {
       name: "Asistente IA",
       description: "Análisis de conflictos y comparación de escenarios.",
     },
+  },
+  plots: {
+    add: "Agregar parcela",
+    addTitle: "Nueva parcela",
+    editTitle: "Editar parcela",
+    empty:
+      "Todavía no hay parcelas. Agrega la primera o carga el escenario de demostración.",
+    removeQuestion: "¿Eliminar esta parcela? No se puede deshacer.",
+    saved: "Parcela guardada.",
+    removed: "Parcela eliminada.",
+    summaryLabel: "Superficie por estado",
+    conditionTitle: "Condición de la caña",
+    conditionHint:
+      "Datos declarados por el productor o técnico. Déjalos vacíos si no se conocen.",
+    status: {
+      follow_up: "En seguimiento",
+      enabled: "Habilitada",
+      harvested: "Cosechada",
+    },
+    fields: {
+      name: "Nombre de la parcela",
+      areaHa: "Superficie (ha)",
+      latitude: "Latitud",
+      longitude: "Longitud",
+      status: "Estado",
+      enabledSince: "Habilitada desde",
+      estimatedYieldTPerHa: "Rendimiento estimado (t/ha)",
+      caneAgeMonths: "Edad de la caña (meses)",
+      brixDegrees: "°Brix medido",
+    },
+    hints: {
+      name: "Usa un nombre de campo, no el de una persona.",
+      areaHa: "Punto o coma solo para decimales.",
+      coordinates: "En grados decimales. En Bolivia ambas son negativas.",
+      status:
+        "Solo el productor o técnico habilita una parcela. La edad y el °Brix no la habilitan por sí solos.",
+      estimatedYieldTPerHa:
+        "Permite comparar la cosecha con el transporte y la recepción.",
+    },
+    list: {
+      coordinates: "Coordenadas",
+      yield: "Rendimiento",
+      age: "Edad",
+      months: "meses",
+      brix: "°Brix",
+    },
+  },
+  errors: {
+    unknown: "Revisa este valor.",
+    summary: "Revisa los campos marcados.",
+    name_required: "Escribe un nombre.",
+    name_too_long: "Usa 60 caracteres como máximo.",
+    name_duplicate: "Ya existe una parcela con ese nombre.",
+    area_invalid: "Escribe un número mayor que cero.",
+    latitude_invalid: "Debe estar entre -90 y 90.",
+    longitude_invalid: "Debe estar entre -180 y 180.",
+    status_invalid: "Elige un estado.",
+    date_invalid: "Escribe una fecha válida.",
+    date_in_future: "La fecha no puede ser futura.",
+    yield_invalid: "Escribe un número mayor que cero o déjalo vacío.",
+    age_invalid: "Escribe un número mayor que cero o déjalo vacío.",
+    brix_invalid: "Escribe un número mayor que 0 y hasta 100, o déjalo vacío.",
   },
 };
 

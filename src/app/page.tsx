@@ -1,15 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { MODULES } from "@/components/modules";
 import { useLanguage } from "@/i18n/LanguageProvider";
-
-const MODULES = [
-  "plots",
-  "weather",
-  "priorities",
-  "resources",
-  "planning",
-  "assistant",
-] as const;
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -20,11 +13,21 @@ export default function HomePage() {
         {t.home.modulesTitle}
       </h2>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {MODULES.map((id) => (
+        {MODULES.map(({ id, href }) => (
           <li key={id} className="rounded-lg border border-line bg-surface p-4">
             <div className="flex items-baseline justify-between gap-2">
-              <h3 className="font-semibold">{t.modules[id].name}</h3>
-              <span className="text-xs text-muted">{t.home.statusPending}</span>
+              <h3 className="font-semibold">
+                {href ? (
+                  <Link href={href} className="text-brand underline">
+                    {t.modules[id].name}
+                  </Link>
+                ) : (
+                  t.modules[id].name
+                )}
+              </h3>
+              <span className="text-xs text-muted">
+                {href ? t.home.statusAvailable : t.home.statusPending}
+              </span>
             </div>
             <p className="mt-1 text-sm text-muted">
               {t.modules[id].description}

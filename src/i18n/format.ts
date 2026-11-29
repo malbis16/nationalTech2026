@@ -1,0 +1,23 @@
+import type { Dictionary, Locale } from ".";
+
+const TAGS: Record<Locale, string> = { es: "es-BO", en: "en-US" };
+
+export function formatNumber(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(TAGS[locale], {
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+/** Formatea una fecha AAAA-MM-DD sin desplazarla por la zona horaria. */
+export function formatDate(isoDate: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(TAGS[locale], {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+export function errorText(code: string, t: Dictionary): string {
+  return code in t.errors
+    ? t.errors[code as keyof Dictionary["errors"]]
+    : t.errors.unknown;
+}

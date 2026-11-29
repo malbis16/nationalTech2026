@@ -8,9 +8,34 @@ export const en: Dictionary = {
       "Decision-support tool. The final decision always belongs to the grower.",
   },
   language: { label: "Language" },
+  nav: { label: "Sections", home: "Home" },
+  common: {
+    loading: "Loading…",
+    save: "Save",
+    cancel: "Cancel",
+    edit: "Edit",
+    remove: "Delete",
+    confirm: "Yes, continue",
+    unknown: "No data",
+    optional: "optional",
+  },
+  origin: { user: "Entered by the user", simulated: "Simulated" },
+  storage: {
+    loadFailed:
+      "Saved data could not be read. If you save changes, a backup copy will first be kept in this browser.",
+    saveFailed:
+      "Changes could not be saved in this browser. They will be lost when you close the page.",
+  },
+  demo: {
+    load: "Load demo scenario",
+    replaceWarning:
+      "All current plots and resources will be replaced with simulated data.",
+    loaded: "Demo scenario loaded. Its data is simulated.",
+  },
   home: {
     modulesTitle: "Modules",
     statusPending: "Pending",
+    statusAvailable: "Available",
   },
   modules: {
     plots: {
@@ -37,5 +62,66 @@ export const en: Dictionary = {
       name: "AI assistant",
       description: "Conflict analysis and scenario comparison.",
     },
+  },
+  plots: {
+    add: "Add plot",
+    addTitle: "New plot",
+    editTitle: "Edit plot",
+    empty: "There are no plots yet. Add the first one or load the demo scenario.",
+    removeQuestion: "Delete this plot? This cannot be undone.",
+    saved: "Plot saved.",
+    removed: "Plot deleted.",
+    summaryLabel: "Area by status",
+    conditionTitle: "Cane condition",
+    conditionHint:
+      "Declared by the grower or technician. Leave blank if unknown.",
+    status: {
+      follow_up: "Under follow-up",
+      enabled: "Cleared for harvest",
+      harvested: "Harvested",
+    },
+    fields: {
+      name: "Plot name",
+      areaHa: "Area (ha)",
+      latitude: "Latitude",
+      longitude: "Longitude",
+      status: "Status",
+      enabledSince: "Cleared since",
+      estimatedYieldTPerHa: "Estimated yield (t/ha)",
+      caneAgeMonths: "Cane age (months)",
+      brixDegrees: "Measured °Brix",
+    },
+    hints: {
+      name: "Use a field name, not a person's name.",
+      areaHa: "Use a point or comma only for decimals.",
+      coordinates: "In decimal degrees. In Bolivia both are negative.",
+      status:
+        "Only the grower or technician clears a plot for harvest. Age and °Brix alone do not.",
+      estimatedYieldTPerHa:
+        "Lets the plan be compared with transport and mill reception.",
+    },
+    list: {
+      coordinates: "Coordinates",
+      yield: "Yield",
+      age: "Age",
+      months: "months",
+      brix: "°Brix",
+    },
+  },
+  errors: {
+    unknown: "Check this value.",
+    summary: "Check the highlighted fields.",
+    name_required: "Enter a name.",
+    name_too_long: "Use at most 60 characters.",
+    name_duplicate: "A plot with that name already exists.",
+    area_invalid: "Enter a number greater than zero.",
+    latitude_invalid: "Must be between -90 and 90.",
+    longitude_invalid: "Must be between -180 and 180.",
+    status_invalid: "Choose a status.",
+    date_invalid: "Enter a valid date.",
+    date_in_future: "The date cannot be in the future.",
+    yield_invalid: "Enter a number greater than zero or leave it blank.",
+    age_invalid: "Enter a number greater than zero or leave it blank.",
+    brix_invalid: "Enter a number above 0 and up to 100, or leave it blank.",
   },
 };
