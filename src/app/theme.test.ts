@@ -66,7 +66,6 @@ const CONTROLS: [string, string][] = [
   ["water", "surface"],
   ["water", "surface-strong"],
   ["warning", "background"],
-  ["header", "brand-mark"],
   ["header-foreground", "header"],
 ];
 

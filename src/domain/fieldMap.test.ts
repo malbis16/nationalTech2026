@@ -1,9 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { createDemoScenario } from "./demoScenario";
-import { layoutFieldMap } from "./fieldMap";
+import { layoutFieldMap, plotSquare } from "./fieldMap";
 
 const { plots } = createDemoScenario("2026-11-29");
 const layout = (list = plots) => layoutFieldMap(list, 360, 300, 48)!;
+
+describe("superficie en el mapa", () => {
+  it("el cuadrado mide las hectáreas registradas y está centrado", () => {
+    const { areaHa, coordinates } = plots[0];
+    const [a, , c] = plotSquare(plots[0]);
+    const north = (c[0] - a[0]) * 110.57;
+    const east =
+      (c[1] - a[1]) * 111.32 * Math.cos((coordinates.latitude * Math.PI) / 180);
+    expect(north * east * 100).toBeCloseTo(areaHa, 5);
+    expect((a[0] + c[0]) / 2).toBeCloseTo(coordinates.latitude, 8);
+    expect((a[1] + c[1]) / 2).toBeCloseTo(coordinates.longitude, 8);
+  });
+});
 
 describe("croquis de parcelas", () => {
   it("pone el norte arriba y el este a la derecha", () => {
@@ -28,9 +41,9 @@ describe("croquis de parcelas", () => {
       expect(y).toBeGreaterThanOrEqual(47.9);
       expect(y).toBeLessThanOrEqual(252.1);
     }
-    // 0,12° de latitud son unos 13,3 km.
+    // 0,11475° de latitud son unos 12,7 km.
     const km = ((markers[2].y - markers[0].y) / scalePx) * scaleKm;
-    expect(km).toBeCloseTo(13.27, 1);
+    expect(km).toBeCloseTo(12.69, 1);
     expect(scalePx).toBeLessThanOrEqual(90);
   });
 

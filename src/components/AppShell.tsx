@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           const next = event.relatedTarget;
           if (next && !event.currentTarget.contains(next)) close();
         }}
-        className="sticky top-0 z-20 flex shrink-0 flex-col bg-header text-header-foreground lg:h-dvh lg:w-60"
+        className="sticky top-0 z-20 flex print:hidden shrink-0 flex-col bg-header text-header-foreground lg:h-dvh lg:w-60"
       >
         <a
           href="#contenido"
@@ -68,8 +68,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           {t.nav.skip}
         </a>
-        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-5 lg:pt-6 lg:pb-6">
-          <Link href="/" onClick={close} className="rounded-lg">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-3 lg:pt-4 lg:pb-6">
+          <Link href="/" onClick={close} className="rounded-lg lg:w-full">
             <Brand />
           </Link>
           <button
@@ -118,6 +118,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 )}
               </div>
             ))}
+            <div className="lg:mt-auto lg:pb-3">
+              <NavLink
+                href="/manual"
+                label={t.nav.manual}
+                icon="book"
+                onNavigate={close}
+              />
+            </div>
           </nav>
           <div className="flex items-center justify-between border-t border-header-hover px-3 py-3">
             <LanguageSelector />

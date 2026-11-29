@@ -1,4 +1,6 @@
-# Planificador inteligente de cosecha de caña de azúcar
+![Cañalytics](src/assets/canalytics-logo.png)
+
+# Cañalytics: planificador inteligente de cosecha de caña de azúcar
 
 **¿Qué parcela cosecho primero?** Ayudamos a los cañeros que manejan varias parcelas a saber cuál cosechar
 primero mediante una lista de prioridades que muestra el porqué de cada puesto, a diferencia de decidir de
@@ -38,6 +40,7 @@ Abrir http://localhost:3000 y cargar el escenario de demostración en **Parcelas
 | `/planificacion` | Hasta 7 jornadas con control de capacidades | No |
 | `/asistente` | Explicaciones y alternativas recalculadas | Sí |
 | `/comparacion` | Modos sin IA y con IA; registro de la decisión | Opcional |
+| `/manual` | Manual de usuario, también imprimible en PDF | No |
 
 ### Cómo se calcula la prioridad
 
@@ -74,6 +77,8 @@ Next.js 16, React 19, TypeScript, Tailwind 4, Zod 4 y Vitest 5.
 ## Datos y privacidad
 
 - Parcelas, recursos y decisiones se guardan en el navegador.
+- El mapa pide imágenes de la zona a EOX; con eso EOX conoce el área vista. EOxCloudless 2024, CC BY-NC-SA 4.0,
+  uso no comercial con atribución visible. Sin conexión se muestra un croquis.
 - A Open-Meteo se envían coordenadas con dos decimales. Datos CC BY 4.0; uso gratuito no comercial.
 - A Gemini se envía el plan sin nombres registrados ni ubicaciones, y la pregunta. En su plan gratuito,
   Google usa lo enviado para mejorar sus productos y puede leerlo una persona: no incluir datos privados.

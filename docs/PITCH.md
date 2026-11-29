@@ -1,4 +1,4 @@
-# Pitch: ¿qué parcela cosecho primero?
+# Pitch de Cañalytics: ¿qué parcela cosecho primero?
 
 El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen como respaldo.
 
@@ -29,7 +29,7 @@ spreadsheet.*
 |---|---|---|
 | 0:00–0:30 | Inicio | «Un cañero tiene tres parcelas, dos cosechadoras y lluvia en camino. ¿Cuál corta primero? En octubre, el presidente de Concabol estimó que al menos el 20 % del área de caña sembrada quedaría sin cosechar este año, entre lluvias y falta de diésel. No resolvemos el diésel. Ayudamos a decidir el orden.» |
 | 0:30–0:45 | Inicio | Propuesta de valor, tal cual. |
-| 0:45–1:30 | **Prioridades** | «Cada parcela habilitada recibe de 0 a 100 puntos: lluvia próxima, hasta 50; días de espera, hasta 35; y cuánto cabe en una jornada, hasta 15. No es una caja negra: aquí está cada punto. Y Parcela Sur no compite, porque el productor no la habilitó. Eso nunca lo decide la máquina.» |
+| 0:45–1:30 | **Prioridades** | Tocar Parcela Norte en el mapa. «Esta es la zona cañera vista desde el satélite. Cada parcela habilitada recibe de 0 a 100 puntos: lluvia próxima, hasta 50; días de espera, hasta 35; y cuánto cabe en una jornada, hasta 15. No es una caja negra: cada dibujo muestra cuántos puntos suma. Y Parcela Sur no compite, porque el productor no la habilitó. Eso nunca lo decide la máquina.» |
 | 1:30–2:00 | Parcelas → **Prioridades** | Cambiar «Habilitada desde» de Parcela Centro a 12 días atrás. «Llevaba más tiempo esperando. El orden cambia al instante, y se ve por qué.» |
 | 2:00–2:25 | Planificación | «Esa prioridad se convierte en jornadas, respetando máquinas, transporte e ingenio. Lo que más limita aquí es el transporte.» |
 | 2:25–2:50 | Comparación | «Las reglas calculan. La IA explica el porqué y propone otros escenarios, que las reglas vuelven a calcular. Si contradice un hecho que comprobamos, no se muestra.» |
@@ -46,6 +46,7 @@ final.
    puntajes de la pantalla, no memorizarlos**. El 29/11 eran Norte 76,9 y Centro 62,8.
 2. Ensayar el cambio de fecha. Con 10 días o más, Centro obtiene los 35 puntos de espera y 15 por caber en
    una jornada; Norte tiene 14 y 12,9. Con lluvia parecida en ambas, Centro pasa al primer puesto.
+   Antes, abrir Prioridades con internet para comprobar el mapa; sin red aparece un croquis.
 3. Volver a cargar la demostración antes de presentar.
 4. Decir que las parcelas y capacidades son simuladas. La pantalla también lo indica.
 

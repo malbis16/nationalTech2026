@@ -1,23 +1,15 @@
 "use client";
 
+import Image from "next/image";
+import logo from "@/assets/canalytics-logo.png";
+import mini from "@/assets/canalytics-mini.png";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
-/** Parcela vista desde arriba: surcos que convergen. */
-export function BrandMark({ className = "size-9" }: { className?: string }) {
+/** Logo oficial. Sus letras son oscuras: necesita siempre un fondo claro. */
+export function Logo({ className }: { className?: string }) {
+  const { t } = useLanguage();
   return (
-    <svg aria-hidden="true" viewBox="0 0 36 36" className={className}>
-      <rect width="36" height="36" rx="9" className="fill-brand-mark" />
-      <g
-        fill="none"
-        className="stroke-header"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      >
-        <path d="M9 28C10 19 13 12 19 8" />
-        <path d="M15.5 28c.8-6.500 3-11.500 8-15" />
-        <path d="M22 28c.5-4 2-7 5-9.500" />
-      </g>
-    </svg>
+    <Image src={logo} alt={t.app.shortName} loading="eager" className={className} />
   );
 }
 
@@ -43,17 +35,23 @@ export function FurrowField({ className }: { className?: string }) {
   );
 }
 
+/** Encabezado: logo completo en la barra lateral; ícono y nombre en pantallas pequeñas. */
 export function Brand() {
   const { t } = useLanguage();
   return (
-    <span className="flex items-center gap-3">
-      <BrandMark className="size-9 shrink-0" />
-      <span className="leading-tight">
-        <span className="block font-semibold tracking-tight text-header-strong">
-          {t.app.shortName}
+    <>
+      <span className="flex items-center gap-3 lg:hidden">
+        <Image src={mini} alt="" className="size-10 shrink-0 rounded-lg" />
+        <span className="leading-tight">
+          <span className="block font-semibold tracking-tight text-header-strong">
+            {t.app.shortName}
+          </span>
+          <span className="block text-xs text-header-muted">{t.app.crop}</span>
         </span>
-        <span className="block text-xs text-header-muted">{t.app.crop}</span>
       </span>
-    </span>
+      <span className="hidden rounded-xl bg-header-strong px-3 py-2.5 lg:block">
+        <Logo className="h-auto w-full" />
+      </span>
+    </>
   );
 }

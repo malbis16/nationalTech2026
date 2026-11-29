@@ -478,3 +478,84 @@ lo cubrían; se corrigió y se agregó el caso.
 - **Autoría**: el participante pidió el cambio; Claude Code lo implementó.
 - **Verificación**: a 375 px y en horizontal (700×360) se abre, se desplaza y se cierra; Escape devuelve el
   foco al botón. En escritorio la barra lateral no cambia.
+
+## Paso 12 — Prioridades visual con mapa satelital (2026-11-29)
+
+**Realizado**
+
+- Mapa satelital interactivo (Leaflet, BSD-2) en Prioridades, Inicio y Parcelas: puesto y puntaje sobre cada
+  parcela, acercamiento al elegirla y cuadro con la superficie a escala.
+- Prioridades: lista seleccionable y tres tarjetas dibujadas (lluvia por día, días de espera y parte de la
+  parcela que cabe en una jornada), con la suma que forma el puntaje. Desglose de todas en una tabla.
+
+**Decisiones**
+
+- Imagen EOxCloudless 2024 (Sentinel-2, 10 m): no pide clave. CC BY-NC-SA 4.0, uso no comercial; un producto
+  comercial necesita licencia. Se aclara el brillo solo para la vista.
+- La imagen es de 2024 y el cuadro no es el lindero: ambos avisos están bajo el mapa.
+- Sin imágenes se muestra el croquis anterior.
+- Las coordenadas ficticias se movieron unos cientos de metros para quedar sobre cultivos. Redondeadas a dos
+  decimales son las mismas, así que no cambian el pronóstico ni los puntajes.
+- La fórmula no cambió.
+
+**Autoría**
+
+- Participante: pidió un mapa más realista y una explicación más visual para el jurado.
+- Claude Code: elección de la fuente, diseño, código y verificación.
+
+**Verificación**
+
+- `npm test`: 316 de 316. Lint, tipos y build: sin errores.
+- Navegador: Prioridades en claro y oscuro, a 375 y 1440 px, en español e inglés; mapa en Inicio y Parcelas;
+  selección desde la lista y el mapa; croquis al bloquear las imágenes. Norte 76,9 y Centro 62,8.
+- **No verificado**: los gestos táctiles en un teléfono real ni la disponibilidad del servicio en la sede.
+
+## Paso 13 — Manual de usuario (2026-11-29)
+
+**Realizado**
+
+- Sección `/manual`, en español e inglés, desde el menú y la portada sin datos: primeros pasos, uso de las
+  siete secciones, datos de una parcela, ejemplo del puntaje, señales, problemas frecuentes, datos y glosario.
+- Botón para imprimir o guardar en PDF, con estilos de impresión siempre en claro.
+
+**Decisiones**
+
+- Los nombres de botones y los valores de las reglas se toman de la aplicación: si cambian, el manual cambia.
+- Las señales se muestran con los mismos componentes que usa la plataforma.
+
+**Autoría**
+
+- Participante: pidió la sección de manual.
+- Claude Code: redacción, diseño, código y verificación.
+
+**Verificación**
+
+- `npm test`: 319 de 319; incluye que ambos idiomas tengan los mismos apartados y que no falte una sección.
+  La prueba detectó un valor sin reemplazar en la regla de alerta, y se corrigió. Lint, tipos y build: sin
+  errores.
+- Navegador: escritorio en claro y español, móvil a 375 px en oscuro e inglés. PDF generado y revisado.
+- **No verificado**: lectura del manual por un productor.
+
+## Paso 14 — Logo y nombre oficiales: Cañalytics (2026-11-29)
+
+**Realizado**
+
+- Logo oficial en la barra lateral, la portada móvil sin datos, el manual impreso y el README.
+- Logo mini como ícono de pestaña, ícono para teléfonos y marca del encabezado móvil.
+- El nombre de la aplicación pasa a «Cañalytics» en ambos idiomas.
+
+**Decisiones**
+
+- El logo tiene letras oscuras: se muestra siempre sobre un fondo claro, sin cambiar sus colores. Solo se
+  recortaron los márgenes y se quitó el fondo blanco.
+- Reemplaza a la marca provisional de surcos.
+
+**Autoría**
+
+- Participante: nombre, logo y logo mini.
+- Claude Code: preparación de los archivos e integración.
+
+**Verificación**
+
+- `npm test`: 317 de 317 (se quitaron dos comprobaciones del color de la marca anterior). Lint, tipos y build:
+  sin errores. Navegador: claro y oscuro, escritorio y 375 px; los tres íconos se publican.

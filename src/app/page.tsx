@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FurrowField } from "@/components/Brand";
+import { useState } from "react";
+import { FurrowField, Logo } from "@/components/Brand";
 import { DemoLoader } from "@/components/DemoLoader";
-import { FieldMap } from "@/components/field/FieldMap";
+import { SatelliteMap } from "@/components/field/SatelliteMap";
 import { ScoreMeter } from "@/components/field/ScoreMeter";
 import { WeekStrip } from "@/components/field/WeekStrip";
 import { Icon } from "@/components/icons";
@@ -21,6 +22,7 @@ const MAX_CONFLICTS = 4;
 export default function HomePage() {
   const { locale, t } = useLanguage();
   const planning = usePlanning();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   if (!planning) return <p>{t.common.loading}</p>;
   const { scenario, ranking, plan, forecasts, today } = planning;
@@ -33,7 +35,10 @@ export default function HomePage() {
       <section className="space-y-8">
         <StorageNotices state={planning.state} />
         <div className="field-cover relative overflow-hidden rounded-2xl px-6 py-12 sm:px-10 sm:py-20">
-          <FurrowField className="absolute inset-y-0 right-0 hidden h-full w-2/5 lg:block" />
+          <FurrowField className="absolute inset-y-0 right-0 hidden h-full w-1/3 xl:block" />
+          <span className="relative mb-8 block w-64 rounded-xl bg-header-strong px-4 py-3 sm:w-80 lg:hidden">
+            <Logo className="h-auto w-full" />
+          </span>
           <h1 className="relative max-w-xl text-3xl font-semibold tracking-tight text-balance text-header-strong sm:text-4xl">
             {t.home.question}
           </h1>
@@ -50,6 +55,12 @@ export default function HomePage() {
             <div className="text-header-strong">
               <DemoLoader scenario={scenario} onLoaded={() => {}} />
             </div>
+            <Link
+              href="/manual"
+              className="inline-flex min-h-11 items-center text-sm text-header-strong underline underline-offset-4"
+            >
+              {t.nav.manual}
+            </Link>
           </div>
         </div>
       </section>
@@ -138,11 +149,12 @@ export default function HomePage() {
             </p>
           </div>
         )}
-        <FieldMap
+        <SatelliteMap
           plots={scenario.plots}
-          positions={Object.fromEntries(
-            ranking.ranked.map((item, i) => [item.plot.id, i + 1]),
-          )}
+          ranked={ranking.ranked}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          className="h-80 xl:h-96"
         />
       </div>
 

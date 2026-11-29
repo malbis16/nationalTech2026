@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { DemoLoader } from "@/components/DemoLoader";
-import { FieldMap } from "@/components/field/FieldMap";
+import { SatelliteMap } from "@/components/field/SatelliteMap";
 import { Icon } from "@/components/icons";
 import { STATUS_ICONS } from "@/components/plots/badges";
 import { PlotCard } from "@/components/plots/PlotCard";
@@ -22,6 +22,7 @@ export default function PlotsPage() {
   const { locale, t } = useLanguage();
   const state = useScenarioState();
   const [editing, setEditing] = useState<Editing>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const [message, setMessage] = useState<"saved" | "removed" | "demo" | null>(
     null,
   );
@@ -128,7 +129,12 @@ export default function PlotsPage() {
               />
             ))}
           </ul>
-          <FieldMap plots={scenario.plots} />
+          <SatelliteMap
+            plots={scenario.plots}
+            selectedId={focusedId}
+            onSelect={setFocusedId}
+            className="h-80 xl:h-96"
+          />
           </div>
         </>
       )}

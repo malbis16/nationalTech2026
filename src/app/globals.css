@@ -47,36 +47,38 @@
   --header-muted: #8ca98c;
   --header-hover: #2b3b2c;
   --on-header-active: #0b0f0d;
-  --brand-mark: #8ca98c;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
+/* Impreso siempre en claro */
+@media not print {
+  [data-theme="dark"] {
+    color-scheme: dark;
 
-  --background: #0b0f0d;
-  --surface: #131a15;
-  --surface-strong: #253327;
-  --warning-surface: #2e2a1b;
-  --field: #101712;
+    --background: #0b0f0d;
+    --surface: #131a15;
+    --surface-strong: #253327;
+    --warning-surface: #2e2a1b;
+    --field: #101712;
 
-  --line: #27342a;
-  --control: #7b967b;
-  --foreground: #e7ede5;
-  --muted: #8ca98c;
+    --line: #27342a;
+    --control: #7b967b;
+    --foreground: #e7ede5;
+    --muted: #8ca98c;
 
-  --brand: #8ca98c;
-  --brand-hover: #d9c7a3;
-  --on-brand: #0b0f0d;
+    --brand: #8ca98c;
+    --brand-hover: #d9c7a3;
+    --on-brand: #0b0f0d;
 
-  --growth: #5fa356;
-  --water: #4a8fd0;
+    --growth: #5fa356;
+    --water: #4a8fd0;
 
-  --warning: #d0ab72;
+    --warning: #d0ab72;
 
-  --danger: #e5937f;
-  --on-danger: #0b0f0d;
+    --danger: #e5937f;
+    --on-danger: #0b0f0d;
 
-  --focus: #b08d57;
+    --focus: #b08d57;
+  }
 }
 
 @theme inline {
@@ -107,7 +109,6 @@
   --color-header-muted: var(--header-muted);
   --color-header-hover: var(--header-hover);
   --color-on-header-active: var(--on-header-active);
-  --color-brand-mark: var(--brand-mark);
 }
 
 @utility panel {
@@ -123,6 +124,127 @@
     transparent 0 4px,
     color-mix(in srgb, var(--control) 32%, transparent) 4px 5px
   );
+}
+
+@utility crop-rows {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--surface) 45%, transparent) 9px 11px
+  );
+}
+
+/* Mapa: la imagen satelital es igual en ambos modos, y sus controles también */
+.leaflet-container.satellite {
+  background: var(--header);
+  font-family: var(--font-sans);
+}
+
+.satellite .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  background: var(--header);
+  border-color: var(--header-hover);
+  color: var(--header-strong);
+}
+
+.satellite .leaflet-bar a:hover {
+  background: var(--header-hover);
+}
+
+.satellite .leaflet-tile-pane {
+  filter: brightness(1.35) saturate(1.1);
+}
+
+.leaflet-container.satellite .leaflet-control-attribution,
+.satellite .leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--header) 85%, transparent);
+  border-color: var(--header-muted);
+  color: var(--header-strong);
+  text-shadow: none;
+}
+
+.leaflet-container.satellite .leaflet-control-attribution a {
+  color: var(--header-foreground);
+}
+
+.map-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  transform: translate(-22px, -50%);
+}
+
+.map-pin-mark {
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 3px solid var(--header-strong);
+  border-radius: 50%;
+  background: var(--header);
+  color: var(--header-strong);
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+
+.map-pin-first .map-pin-mark {
+  background: var(--header-strong);
+  color: var(--header);
+}
+
+.map-pin-idle .map-pin-mark {
+  width: 20px;
+  height: 20px;
+  margin: 0 12px;
+  border-color: var(--header-muted);
+}
+
+/* Elegida: el rótulo sube para no tapar la parcela */
+.map-pin-selected {
+  transform: translate(-22px, calc(-50% - 68px));
+}
+
+@media (width < 40rem) {
+  .satellite .leaflet-control-scale {
+    display: none;
+  }
+}
+
+.map-pin-selected .map-pin-mark {
+  outline: 3px solid var(--header-strong);
+  outline-offset: 3px;
+}
+
+.map-pin-label {
+  display: flex;
+  flex-direction: column;
+  max-width: 150px;
+  margin-left: -10px;
+  padding: 4px 12px 4px 18px;
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--header) 90%, transparent);
+  color: var(--header-strong);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.map-pin-idle .map-pin-label {
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
+.map-pin-label strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Portada: marca el color de foco; los surcos se dibujan en Brand.tsx */
@@ -160,6 +282,28 @@ button:not(:disabled) {
 header :focus-visible,
 .field-cover :focus-visible {
   outline-color: var(--header-foreground);
+}
+
+/* Al imprimir se usan los colores claros y no se cortan los bloques */
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+    print-color-adjust: exact;
+  }
+
+  section.panel,
+  li,
+  tr,
+  dl > div {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
