@@ -559,3 +559,29 @@ lo cubrían; se corrigió y se agregó el caso.
 
 - `npm test`: 317 de 317 (se quitaron dos comprobaciones del color de la marca anterior). Lint, tipos y build:
   sin errores. Navegador: claro y oscuro, escritorio y 375 px; los tres íconos se publican.
+
+## Paso 15 — Pitch y diapositivas (2026-11-29)
+
+**Realizado**
+
+- Nueve diapositivas con notas del orador, centradas en Prioridades, y copia en `docs/Canalytics-pitch.pdf`.
+- Guion de 3 minutos ajustado a las diapositivas y a la demostración en vivo.
+
+**Decisiones**
+
+- Se dice de forma expresa que es solo caña de azúcar.
+- Cliente: productores del norte de Santa Cruz. Usuario: supervisor de cosecha (cargo por confirmar).
+- Las imágenes de la aplicación son capturas reales con clima real y parcelas simuladas; se indica en ellas.
+- No se agregaron cifras nuevas: solo las ya citadas en PITCH y COSTOS.
+
+**Autoría**
+
+- Participante: enfoque, cultivo, cliente y usuario.
+- Claude Code: guion, diapositivas, capturas y PDF.
+
+**Verificación**
+
+- Cada diapositiva se revisó como imagen. Los puntajes coinciden con la aplicación: 76,9 y 62,8; con Centro
+  habilitada hace 12 días, 94,3 y primer puesto. Se detectó el error 429 de Open-Meteo y se repitieron las
+  capturas cuando respondió.
+- **No verificado**: ensayo con cronómetro, nombre del cargo y lectura por un productor.

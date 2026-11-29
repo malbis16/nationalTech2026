@@ -2,6 +2,12 @@
 
 El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen como respaldo.
 
+- **Cultivo:** solo caña de azúcar.
+- **Cliente:** productores cañeros de la zona norte de Santa Cruz.
+- **Usuario:** supervisor de cosecha. **Nombre del cargo por confirmar**: no encontramos una fuente boliviana.
+- **Diapositivas:** [presentación con notas](https://claude.ai/artifact/W3cUmGvJa9y8rkaQkCeAyX) (privada hasta
+  compartirla) y copia sin internet en [Canalytics-pitch.pdf](Canalytics-pitch.pdf).
+
 ## Propuesta de valor
 
 > **Ayudamos a** los cañeros que manejan varias parcelas **a** saber cuál cosechar primero **mediante** una
@@ -10,7 +16,8 @@ El foco es el módulo **Prioridades**. El plan, la IA y la comparación aparecen
 
 | Espacio | Nuestra respuesta | En qué se apoya |
 |---|---|---|
-| Cliente | Cañeros y administradores con varias parcelas | Usuario objetivo del documento |
+| Cliente | Productores cañeros del norte de Santa Cruz con varias parcelas | Definido por el equipo |
+| Usuario | Supervisor de cosecha | Definido por el equipo; cargo por confirmar |
 | Problema | Saber cuál cosechar primero | Problema del documento |
 | Solución | Lista de prioridades que muestra el porqué | Funciona en `/prioridades` |
 | Alternativa | De memoria o con una planilla | **Supuesto: falta confirmarlo con cañeros** |
@@ -25,15 +32,19 @@ spreadsheet.*
 
 ## Guion (3 minutos)
 
-| Tiempo | Pantalla | Qué decir |
+| Tiempo | Se ve | Qué decir |
 |---|---|---|
-| 0:00–0:30 | Inicio | «Un cañero tiene tres parcelas, dos cosechadoras y lluvia en camino. ¿Cuál corta primero? En octubre, el presidente de Concabol estimó que al menos el 20 % del área de caña sembrada quedaría sin cosechar este año, entre lluvias y falta de diésel. No resolvemos el diésel. Ayudamos a decidir el orden.» |
-| 0:30–0:45 | Inicio | Propuesta de valor, tal cual. |
-| 0:45–1:30 | **Prioridades** | Tocar Parcela Norte en el mapa. «Esta es la zona cañera vista desde el satélite. Cada parcela habilitada recibe de 0 a 100 puntos: lluvia próxima, hasta 50; días de espera, hasta 35; y cuánto cabe en una jornada, hasta 15. No es una caja negra: cada dibujo muestra cuántos puntos suma. Y Parcela Sur no compite, porque el productor no la habilitó. Eso nunca lo decide la máquina.» |
-| 1:30–2:00 | Parcelas → **Prioridades** | Cambiar «Habilitada desde» de Parcela Centro a 12 días atrás. «Llevaba más tiempo esperando. El orden cambia al instante, y se ve por qué.» |
-| 2:00–2:25 | Planificación | «Esa prioridad se convierte en jornadas, respetando máquinas, transporte e ingenio. Lo que más limita aquí es el transporte.» |
-| 2:25–2:50 | Comparación | «Las reglas calculan. La IA explica el porqué y propone otros escenarios, que las reglas vuelven a calcular. Si contradice un hecho que comprobamos, no se muestra.» |
-| 2:50–3:00 | Prioridades | «Los puntajes ordenan. La IA explica. El productor decide.» |
+| 0:00–0:25 | Diapositivas 1 y 2 | «Trabajamos solo con caña de azúcar, en el norte de Santa Cruz. Un productor tiene varias parcelas, pocas máquinas y lluvia en camino. ¿Cuál corta primero? En octubre, el presidente de Concabol estimó que al menos el 20 % del área sembrada quedaría sin cosechar este año. No resolvemos el diésel. Ayudamos a decidir el orden.» |
+| 0:25–0:45 | Diapositiva 3 | «El cliente es el productor, que habilita cada parcela. Quien abre Cañalytics cada día es el supervisor de cosecha.» Propuesta de valor. |
+| 0:45–1:05 | **Aplicación: Prioridades** (respaldo: 4) | Tocar Parcela Norte. «Esta es la zona cañera desde el satélite. Cada parcela habilitada recibe de 0 a 100 puntos. Parcela Sur no compite, porque el productor no la habilitó. Eso nunca lo decide la máquina.» |
+| 1:05–1:30 | **Aplicación: porqué del puesto** (respaldo: 5) | «No es una caja negra: la lluvia suma hasta 50, la espera hasta 35 y cuánto cabe en una jornada hasta 15. Cada dibujo muestra sus puntos.» |
+| 1:30–2:00 | **Parcelas → Prioridades** (respaldo: 6) | Cambiar «Habilitada desde» de Parcela Centro a 12 días atrás. «Llevaba más tiempo esperando. El orden cambia al instante, y se ve por qué.» |
+| 2:00–2:15 | Planificación | «Esa prioridad se convierte en jornadas. Lo que más limita aquí es el transporte.» |
+| 2:15–2:40 | Diapositiva 7 | «Las reglas calculan. La IA explica y propone escenarios, que las reglas vuelven a calcular. Si contradice un hecho que comprobamos, no se muestra.» |
+| 2:40–2:50 | Diapositiva 8 | «Ordenar no cuesta por uso. La IA, menos de tres centavos de dólar por análisis. El siguiente paso es validar los pesos con técnicos cañeros.» |
+| 2:50–3:00 | Diapositiva 9 | «Los puntajes ordenan. La IA explica. El productor decide.» |
+
+Los tiempos son una propuesta: **falta ensayarlos en voz alta**.
 
 ### Versión de 60 segundos
 
@@ -47,13 +58,14 @@ final.
 2. Ensayar el cambio de fecha. Con 10 días o más, Centro obtiene los 35 puntos de espera y 15 por caber en
    una jornada; Norte tiene 14 y 12,9. Con lluvia parecida en ambas, Centro pasa al primer puesto.
    Antes, abrir Prioridades con internet para comprobar el mapa; sin red aparece un croquis.
-3. Volver a cargar la demostración antes de presentar.
+3. Volver a cargar la demostración antes de presentar, y abrir Prioridades una vez con internet: el clima
+   queda guardado. Open-Meteo rechazó consultas hoy por límite de uso por hora (error 429).
 4. Decir que las parcelas y capacidades son simuladas. La pantalla también lo indica.
 
 ### Si la IA no tiene cuota
 
-Prioridades y Planificación no la necesitan: el guion se mantiene hasta 2:25. En Comparación se muestra el
-modo A y se dice: «El plan gratuito permite 20 consultas por día y hoy las usamos probando. Sin IA, el
+Prioridades y Planificación no la necesitan: el guion se mantiene completo. Si piden ver la IA, en
+Comparación se muestra el modo A y se dice: «El plan gratuito permite 20 consultas por día y hoy las usamos probando. Sin IA, el
 productor igual tiene su plan». No mostrar respuestas simuladas como si fueran de Gemini.
 
 ## Qué podemos afirmar y qué no
@@ -75,6 +87,12 @@ a la parcela. La lluvia advierte, pero no bloquea el plan. Hay que validarlo en 
 
 **¿Por qué la edad y el °Brix no puntúan?** Son informativos. Habilitar una parcela es decisión del
 productor o técnico, no de una fórmula.
+
+**¿Por qué solo caña?** Los datos, los estados y los supuestos son de la cosecha de caña. Otro cultivo
+necesitaría otras reglas.
+
+**¿Quién lo usa y quién lo mantiene?** Lo usa el supervisor de cosecha. Hoy lo mantiene el equipo; el costo de
+mantenimiento no está estimado.
 
 **¿Para qué la IA si las reglas ya ordenan?** Las reglas dan el puntaje. La IA lo explica en palabras,
 responde preguntas y propone escenarios. No cambia el orden.
