@@ -9,8 +9,8 @@ interface AppModule {
 export const MODULES: AppModule[] = [
   { id: "plots", href: "/parcelas" },
   { id: "weather", href: "/clima" },
-  { id: "priorities" },
+  { id: "priorities", href: "/prioridades" },
   { id: "resources", href: "/recursos" },
-  { id: "planning" },
+  { id: "planning", href: "/planificacion" },
   { id: "assistant" },
 ];

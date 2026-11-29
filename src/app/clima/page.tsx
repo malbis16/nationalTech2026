@@ -5,23 +5,11 @@ import { useEffect } from "react";
 import { StorageNotices } from "@/components/StorageNotices";
 import { Button } from "@/components/ui";
 import { ForecastCard } from "@/components/weather/ForecastCard";
-import type { Scenario } from "@/domain/models";
 import { forecastKey, RAIN_ALERT } from "@/domain/weather";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { forecastStore } from "@/services/forecastStore";
 import { useForecasts } from "@/services/useForecasts";
+import { refreshForecasts } from "@/services/usePlanning";
 import { useScenarioState } from "@/services/useScenario";
-
-function refreshAll(scenario: Scenario, force: boolean) {
-  const pending = new Map(
-    scenario.plots
-      .filter((plot) => plot.status !== "harvested")
-      .map((plot) => [forecastKey(plot.coordinates), plot.coordinates]),
-  );
-  for (const coordinates of pending.values()) {
-    void forecastStore.refresh(coordinates, force);
-  }
-}
 
 export default function WeatherPage() {
   const { t } = useLanguage();
@@ -30,7 +18,7 @@ export default function WeatherPage() {
   const scenario = state?.scenario;
 
   useEffect(() => {
-    if (scenario) refreshAll(scenario, false);
+    if (scenario) refreshForecasts(scenario, false);
   }, [scenario]);
 
   if (!state || !scenario) return <p>{t.common.loading}</p>;
@@ -51,7 +39,7 @@ export default function WeatherPage() {
           <Button
             variant="primary"
             disabled={loading}
-            onClick={() => refreshAll(scenario, true)}
+            onClick={() => refreshForecasts(scenario, true)}
           >
             {loading ? t.weather.updating : t.weather.refresh}
           </Button>

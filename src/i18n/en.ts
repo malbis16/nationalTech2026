@@ -183,6 +183,76 @@ export const en: Dictionary = {
       note: "Theoretical figure: it ignores weather, transport and reception. The shortfall is not a crop loss.",
     },
   },
+  priorities: {
+    intro:
+      "Score from 0 to 100 for plots cleared for harvest: upcoming rain ({rain} points; {days} days, capped at {mm} mm weighted by probability), waiting time ({wait}; capped at {cap} days) and how much fits in one workday ({fit}). Weights and caps are project assumptions.",
+    outOf: "out of 100 points",
+    breakdown: "Score breakdown",
+    factor: "Factor",
+    value: "Value",
+    points: "Points",
+    factors: {
+      rain: "Upcoming rain",
+      wait: "Waiting time",
+      fit: "Fits in one workday",
+    },
+    values: {
+      rain: "{value} mm expected",
+      wait: "{value} days",
+      fit: "{value}%",
+    },
+    missing: "Some data is missing and those factors score 0: {factors}.",
+    blockedTitle: "Not ranked",
+    blockedHint:
+      "Only plots cleared by the grower or technician are prioritized.",
+  },
+  planning: {
+    intro:
+      "Proposal calculated with rules, without AI. It assumes full workdays, no travel time between plots, and cane transported and received the same day. Rain is flagged, not blocked.",
+    weatherLoading: "Checking the forecast; results may change.",
+    noEnabled: "No plots are cleared for harvest. Review them in",
+    simulatedData: "Includes simulated data",
+    summary: {
+      days: "Workdays",
+      planned: "Planned area",
+      pending: "Pending area",
+    },
+    conflictsTitle: "Conflicts and warnings",
+    daysTitle: "Proposed workdays",
+    noDays: "No workday can be planned with the registered resources.",
+    day: "Workday {number}",
+    harvested: "Harvest",
+    transport: "Transport",
+    reception: "Reception",
+    tonnesUnknown: "tonnes unknown",
+    unverified:
+      "Some plots have no yield: transport and reception could not be fully checked.",
+    limitedBy: {
+      transport: "Limited by transport",
+      reception: "Limited by reception",
+    },
+    weather: { alert: "Rain alert", unknown: "No weather data" },
+    conflicts: {
+      no_machines: "No harvesters are available.",
+      machinery_deficit:
+        "Machinery: {enabled} ha are cleared and capacity is {available} ha per workday; {deficit} ha short of finishing in one.",
+      transport_deficit:
+        "Transport: the first workday could cut {potential} t, but {limit} t/day were declared. Difference: {deficit} t.",
+      reception_deficit:
+        "Mill reception: the first workday could cut {potential} t, but {limit} t/day were declared. Difference: {deficit} t.",
+      partial: "The figure is partial because some yields are missing.",
+      transport_not_declared:
+        "Transport not declared: that limit was not checked.",
+      reception_not_declared:
+        "Reception not declared: that limit was not checked.",
+      machine_out: "{machine} is not used: it is {status}.",
+      yield_missing:
+        "{plot} has no declared yield: its tonnes were not checked.",
+      rain_alert: "{plot}: rain alert on planned days ({dates}).",
+      weather_unknown: "{plot}: no weather data on planned days ({dates}).",
+      pending_area: "{plot}: {ha} ha remain unplanned within 7 workdays.",
+    },
+  },
   errors: {
     unknown: "Check this value.",
     summary: "Check the highlighted fields.",

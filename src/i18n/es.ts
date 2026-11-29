@@ -186,6 +186,76 @@ export const es = {
       note: "Cálculo teórico: no considera clima, transporte ni recepción. El déficit no equivale a una pérdida agrícola.",
     },
   },
+  priorities: {
+    intro:
+      "Puntaje de 0 a 100 para las parcelas habilitadas: lluvia próxima ({rain} puntos; {days} días, tope de {mm} mm ponderados por probabilidad), tiempo de espera ({wait}; tope de {cap} días) y cuánto cabe en una jornada ({fit}). Pesos y topes son supuestos del proyecto.",
+    outOf: "de 100 puntos",
+    breakdown: "Desglose del puntaje",
+    factor: "Factor",
+    value: "Valor",
+    points: "Puntos",
+    factors: {
+      rain: "Lluvia próxima",
+      wait: "Tiempo de espera",
+      fit: "Cabe en una jornada",
+    },
+    values: {
+      rain: "{value} mm esperados",
+      wait: "{value} días",
+      fit: "{value} %",
+    },
+    missing: "Faltan datos y esos factores suman 0: {factors}.",
+    blockedTitle: "No compiten",
+    blockedHint:
+      "Solo se priorizan parcelas habilitadas por el productor o técnico.",
+  },
+  planning: {
+    intro:
+      "Propuesta calculada con reglas, sin IA. Supone jornadas completas, sin tiempo de traslado entre parcelas, y que la caña se transporta y recibe el mismo día. La lluvia se advierte, no bloquea.",
+    weatherLoading: "Consultando el pronóstico; los resultados pueden cambiar.",
+    noEnabled: "No hay parcelas habilitadas para cosecha. Revísalas en",
+    simulatedData: "Incluye datos simulados",
+    summary: {
+      days: "Jornadas",
+      planned: "Superficie programada",
+      pending: "Superficie pendiente",
+    },
+    conflictsTitle: "Conflictos y advertencias",
+    daysTitle: "Jornadas propuestas",
+    noDays: "Con los recursos registrados no se puede programar ninguna jornada.",
+    day: "Jornada {number}",
+    harvested: "Cosecha",
+    transport: "Transporte",
+    reception: "Recepción",
+    tonnesUnknown: "toneladas sin dato",
+    unverified:
+      "Hay parcelas sin rendimiento: no se pudo comprobar por completo transporte ni recepción.",
+    limitedBy: {
+      transport: "Limita el transporte",
+      reception: "Limita la recepción",
+    },
+    weather: { alert: "Alerta de lluvia", unknown: "Clima sin dato" },
+    conflicts: {
+      no_machines: "No hay cosechadoras disponibles.",
+      machinery_deficit:
+        "Maquinaria: hay {enabled} ha habilitadas y {available} ha de capacidad por jornada; faltan {deficit} ha para hacerlo en una sola.",
+      transport_deficit:
+        "Transporte: la primera jornada podría cortar {potential} t, pero se declararon {limit} t/día. Diferencia: {deficit} t.",
+      reception_deficit:
+        "Recepción del ingenio: la primera jornada podría cortar {potential} t, pero se declararon {limit} t/día. Diferencia: {deficit} t.",
+      partial: "La cifra es parcial porque faltan rendimientos.",
+      transport_not_declared:
+        "Transporte no declarado: no se comprobó esa restricción.",
+      reception_not_declared:
+        "Recepción no declarada: no se comprobó esa restricción.",
+      machine_out: "{machine} no se usa: está {status}.",
+      yield_missing:
+        "{plot} no tiene rendimiento declarado: sus toneladas no se comprobaron.",
+      rain_alert: "{plot}: alerta de lluvia en días programados ({dates}).",
+      weather_unknown: "{plot}: clima sin dato en días programados ({dates}).",
+      pending_area: "{plot}: quedan {ha} ha sin programar en 7 jornadas.",
+    },
+  },
   errors: {
     unknown: "Revisa este valor.",
     summary: "Revisa los campos marcados.",

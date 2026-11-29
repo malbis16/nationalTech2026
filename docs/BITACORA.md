@@ -258,3 +258,41 @@ lo cubrían; se corrigió y se agregó el caso.
 - Navegador: alta, baja, disponibilidad, errores de formulario, capacidad 0 y no declarada, cambio de
   procedencia, inglés, modo oscuro y móvil. Con la cosechadora A en mantenimiento: 12 ha/jornada y
   déficit de 43 ha.
+
+## Paso 6 — Prioridades y planificación deterministas (2026-11-29)
+
+**Realizado**
+
+- `src/domain/priority.ts` y página `/prioridades`: puntaje con desglose y lista de parcelas que no
+  compiten.
+- `src/domain/planner.ts` y página `/planificacion` (modo A, sin IA): hasta 7 jornadas, conflictos con
+  cifras y explicaciones predefinidas.
+- `src/domain/planValidation.ts`: validador que no reutiliza el planificador; servirá también para
+  comprobar propuestas de la IA.
+
+**Decisiones**
+
+- Fórmula aprobada por el participante: lluvia próxima 50 (3 días, tope 30 mm ponderados por
+  probabilidad), espera 35 (tope 10 días) y cabe en una jornada 15. Un dato faltante suma 0 y se avisa.
+  Pesos y topes son supuestos sin respaldo agronómico.
+- El plan empieza hoy y usa días corridos, incluidos domingos y feriados.
+- Supone jornadas completas, sin traslados, y que la caña se transporta y recibe el mismo día.
+- La lluvia se advierte, no bloquea. Más lluvia próxima se interpreta como más urgencia.
+- Sin rendimiento declarado se programa la parcela, se marca que no se comprobaron sus toneladas y no
+  se inventan. Con transporte o recepción en 0 no se programa nada.
+
+**Autoría**
+
+- Participante: aprobación de la fórmula y del paso; requisitos e indicadores del documento; commits.
+- Claude Code: propuesta de la fórmula, algoritmo de asignación, validador, interfaz y pruebas.
+
+**Verificación**
+
+- `npm test`: 211 de 211. Incluye 500 escenarios aleatorios reproducibles: 270 generan jornadas y
+  ninguno incumple restricciones según el validador. El resto no tiene equipos, parcelas habilitadas
+  o capacidad.
+- La primera versión de esa prueba solo generaba 140 planes con contenido; se mejoró el generador.
+- Lint, tipos y build: sin errores.
+- Navegador, con el escenario de demostración y pronóstico real: Norte 76,9 y Centro 62,8 puntos; 3
+  jornadas; limita el transporte. También: equipo en mantenimiento (5 jornadas), rendimiento faltante,
+  transporte en 0, ninguna habilitada, inglés y móvil.
