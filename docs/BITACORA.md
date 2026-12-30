@@ -637,3 +637,16 @@ lo cubrían; se corrigió y se agregó el caso.
 - Creada y exportada con PowerPoint; las once diapositivas se revisaron como imagen. Reproducción del video
   comprobada en modo presentación.
 - **No verificado**: ensayo con cronómetro y el equipo donde se presentará.
+
+## Paso 18 — Segundo lugar en la etapa departamental (registrado el 2026-12-30)
+
+**Realizado**
+
+- El proyecto obtuvo el segundo lugar en la etapa departamental. Se agregó el reconocimiento al inicio del `README.md`.
+- Se agregaron a la declaración de IA dos usos que faltaban, informados por el participante: Gemini para
+  investigación de mercado y ChatGPT para branding. El `README.md` resume las tres herramientas.
+
+**Autoría**
+
+- Participante: informó el resultado y las herramientas usadas, y pidió publicarlo.
+- Claude Code: redacción.
