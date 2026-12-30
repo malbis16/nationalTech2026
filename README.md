@@ -2,6 +2,8 @@
 
 # Cañalytics: planificador inteligente de cosecha de caña de azúcar
 
+> 🥈 **Segundo lugar** en la etapa departamental de la hackathon (29 de noviembre de 2026).
+
 **¿Qué parcela cosecho primero?** Ayudamos a los cañeros que manejan varias parcelas a saber cuál cosechar
 primero mediante una lista de prioridades que muestra el porqué de cada puesto, a diferencia de decidir de
 memoria o con una planilla.
@@ -102,6 +104,19 @@ Next.js 16, React 19, TypeScript, Tailwind 4, Zod 4 y Vitest 5.
 | Recepción del ingenio | Mill reception |
 | Rendimiento (t/ha) | Yield (t/ha) |
 | Déficit | Shortfall |
+
+## Equipo y herramientas de IA
+
+El equipo definió el problema, el alcance, las reglas de negocio y las decisiones, y aprobó cada paso. Se
+trabajó con el apoyo de:
+
+| Herramienta | Uso |
+|---|---|
+| Claude Code | Código, pruebas y documentación |
+| Gemini | Investigación de mercado; también es la IA del Asistente |
+| ChatGPT | Branding |
+
+Detalle en la [declaración de IA](docs/DECLARACION_IA.md).
 
 ## Documentación
 

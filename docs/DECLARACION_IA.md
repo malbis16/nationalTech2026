@@ -10,7 +10,9 @@ Proyecto: Cañalytics, planificador inteligente de cosecha de caña de azúcar. 
 - **Claude Code** (Anthropic): propuesta de pasos, diseño técnico, código, textos, pruebas, documentación y
   verificación. Escribió prácticamente todo el código del repositorio. También buscó y leyó las fuentes
   citadas en el pitch y los costos.
-- **Gemini** (Google): probado durante el desarrollo como servicio del producto, no para programar.
+- **Gemini** (Google): investigación de mercado. También se probó como servicio del producto; no se usó para
+  programar.
+- **ChatGPT** (OpenAI): branding.
 
 ## 2. Aporte del participante
 
